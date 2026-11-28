@@ -96,6 +96,7 @@ async function main() {
       .replace(/<header class="site-header">[\s\S]*?<\/header>/, '<header class="site-header"><a class="brand" href="index.html">Kreativ Offline Converters PRO</a><button id="themeToggle" type="button" class="icon-toggle" aria-label="Toggle dark mode">Theme</button></header>')
       .replace(/<nav class="breadcrumbs[\s\S]*?<\/nav>/, '')
       .replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, '')
+      .replace(/<p class="status" data-online-pro-link>[\s\S]*?<\/p>/g, '')
       .replace(/<a\b([^>]*href="([^"]+)"[^>]*)>([\s\S]*?)<\/a>/g, (match, attributes, href, body) => {
         if (href === 'index.html' || href.startsWith('#')) return match;
         if (routeMap.has(href)) return `<a href="${routeMap.get(href)}">${body}</a>`;

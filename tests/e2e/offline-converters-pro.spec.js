@@ -4,7 +4,8 @@ const path = require('node:path');
 
 test('PRO information presents the price without a fake checkout', async ({ page }) => {
   await page.goto('/offline-converters-pro/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Convert files on your computer.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Offline Converters PRO' })).toBeVisible();
+  await expect(page.getByText('Planned offline bundle')).toBeVisible();
   await expect(page.getByText('€24', { exact: true })).toBeVisible();
   await expect(page.getByText(/Payment and delivery are not yet available/)).toBeVisible();
   await expect(page.getByText(/do not retain audio/).first()).toBeVisible();
@@ -16,6 +17,16 @@ test('PRO information presents the price without a fake checkout', async ({ page
   await expect(page.getByRole('link', { name: 'See the free toolkit' })).toHaveAttribute('href', '/tools/#offlineToolkitTitle');
   await expect(page.getByText(/not the free toolkit's PDF Merge/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Read about the app idea' })).toHaveAttribute('href', '/offline-app/');
+});
+
+test('converter pages link to the planned bundle', async ({ page }) => {
+  for (const route of ['/image/to-webp/', '/audio/to-mp3/', '/video/convert-webm/', '/fonts/webfont-convert/']) {
+    await page.goto(route);
+    const link = page.getByRole('link', { name: 'Offline Converters PRO bundle' });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', '/offline-converters-pro/');
+    await expect(page.locator('[data-online-pro-link]')).toContainText('planned');
+  }
 });
 
 test('contact page uses the same address', async ({ page }) => {

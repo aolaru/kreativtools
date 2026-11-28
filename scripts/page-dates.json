@@ -11,8 +11,8 @@
   },
   "/audio/to-mp3/": {
     "published": "2026-03-08",
-    "modified": "2026-11-19",
-    "hash": "b2d789dc5c95f4e56d833aa5a4210a0fbab8b4069c88d6941ddc3d5f701b9415"
+    "modified": "2026-11-28",
+    "hash": "64434ff6dfa4e7228cc62475115338a5a6be1b3f355c566123a1ae4631d27358"
   },
   "/audio/to-wav/": {
     "published": "2026-03-08",
@@ -76,8 +76,8 @@
   },
   "/fonts/webfont-convert/": {
     "published": "2026-03-08",
-    "modified": "2026-11-19",
-    "hash": "a005f8db43292d60372e65c59022fc0c72d0e14591d54ae2c2714e4c213ab3c7"
+    "modified": "2026-11-28",
+    "hash": "1425b7f97f548c8aa38f98ad6657f64f42be1e78ce812eaa81397d587e89cbda"
   },
   "/image/compress/": {
     "published": "2026-03-09",
@@ -101,8 +101,8 @@
   },
   "/image/to-webp/": {
     "published": "2026-03-09",
-    "modified": "2026-11-19",
-    "hash": "17341679583ff2235bd4ca2bec7f4897e81ada935836bbbe010c73e14b93846e"
+    "modified": "2026-11-28",
+    "hash": "ba2cf32d5ac5c7e813dd7d0baae785550a75d21fec93d11b92b5a2feca76f26f"
   },
   "/": {
     "published": "2026-03-07",
@@ -332,12 +332,12 @@
   "/tools/": {
     "published": "2026-03-09",
     "modified": "2026-11-28",
-    "hash": "0bc52c96c87a1ed6b99bbffae47f47468b98640ed8ddbe8a22a19a6d2d5f409e"
+    "hash": "a646a470a0c354907e57791026e9052096f7cae957ae9f3ecf510c4db32b70fd"
   },
   "/video/convert-webm/": {
     "published": "2026-03-08",
-    "modified": "2026-11-19",
-    "hash": "ec565a3fb58e08cc9f305e9c389e82415aad195f7515784a83a5bb7b6c1b8715"
+    "modified": "2026-11-28",
+    "hash": "e4856a451b90622068a01cfe0f6b73a5f04f6f47b9d0b2b304ccdb22ba2b8240"
   },
   "/video/": {
     "published": "2026-03-09",
@@ -437,6 +437,6 @@
   "/offline-converters-pro/": {
     "published": "2026-11-21",
     "modified": "2026-11-28",
-    "hash": "3a839bbdbdc01a9548b6406cb4a80015c615a7e790d3adcdf6b5e8f0dd4c74cf"
+    "hash": "814930ce37e74d839267f4283f3ee995fb705bdfad86eef94585548e9c712db8"
   }
 }
