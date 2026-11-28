@@ -10,6 +10,8 @@ test('PRO information presents the price without a fake checkout', async ({ page
   const contact = page.getByRole('link', { name: 'Ask about availability' });
   await expect(contact).toHaveAttribute('href', /^mailto:hello@madebykreativ\.com\?/);
   await expect(page.getByRole('link', { name: 'See the free toolkit' })).toHaveAttribute('href', '/tools/#offlineToolkitTitle');
+  await expect(page.getByText(/not the free toolkit's PDF Merge/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Read about the app idea' })).toHaveAttribute('href', '/offline-app/');
 });
 
 test('PRO information fits a mobile viewport and works without scripts', async ({ browser }) => {
