@@ -4078,6 +4078,12 @@ input[type='range'] {
 .offline-app-features article { padding: 1.35rem; border: 1px solid var(--outline); border-radius: 18px; background: var(--panel); }
 .offline-app-features h3 { margin: 1rem 0 .55rem; font-size: 1.05rem; }
 .offline-app-features p { margin: 0; color: var(--muted); line-height: 1.55; }
+.offline-pro-tool-details { margin-top: 1rem; padding: 1.25rem; border: 1px solid var(--outline); border-radius: 18px; background: var(--panel); }
+.offline-pro-tool-details summary { font-weight: 700; cursor: pointer; }
+.offline-pro-tool-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 1rem; margin-top: 1rem; }
+.offline-pro-tool-groups h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.offline-pro-tool-groups ul { margin: 0; padding-left: 1.2rem; line-height: 1.7; }
+.offline-pro-tool-groups a { color: var(--accent-dark); }
 .offline-app-icon { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 12px; background: color-mix(in srgb, var(--accent) 12%, var(--panel)); color: var(--accent-dark); }
 .offline-app-workflow, .offline-app-signup, .offline-app-free { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 2rem; align-items: center; padding: clamp(1.5rem, 4vw, 3rem); margin-bottom: 1.25rem; border: 1px solid var(--outline); border-radius: 22px; background: var(--panel); }
 .offline-app-workflow { background: color-mix(in srgb, var(--accent) 6%, var(--panel)); }
