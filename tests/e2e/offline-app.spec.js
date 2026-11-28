@@ -12,11 +12,12 @@ test('app idea is distinct from the primary PRO bundle and retains its email wai
   await expect(links).toHaveCount(1);
   for (const link of await links.all()) {
     const href = await link.getAttribute('href');
-    expect(href).toMatch(/^mailto:hello@madebykreativ\.com\?/);
+    expect(href).toMatch(/^mailto:info@kreativtools\.com\?/);
     const params = new URLSearchParams(href.split('?')[1]);
     expect(params.get('subject')).toBe('Kreativ Tools Offline waitlist');
     expect(params.get('body')).toContain('Please add me');
   }
+  await expect(page.getByRole('link', { name: 'info@kreativtools.com' })).toHaveAttribute('href', 'mailto:info@kreativtools.com');
   await expect(page.getByRole('link', { name: 'privacy policy', exact: true })).toHaveAttribute('href', '/privacy/');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://kreativtools.com/offline-app/');
 });

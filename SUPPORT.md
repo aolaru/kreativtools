@@ -4,7 +4,7 @@
 
 For a broken tool, browser compatibility issue, or documentation error, open a GitHub issue using the available templates. Include the affected URL, browser and version, expected result, actual result, and safe reproduction steps.
 
-For a private question, email [hello@madebykreativ.com](mailto:hello@madebykreativ.com). Do not send sensitive documents or real client files.
+For a private question, email [info@kreativtools.com](mailto:info@kreativtools.com). Do not send sensitive documents or real client files.
 
 ## Security issues
 

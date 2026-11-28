@@ -15,4 +15,4 @@ Harassment, threats, discriminatory language, deliberate disruption, sharing pri
 
 ## Reporting
 
-Report a conduct concern privately to [hello@madebykreativ.com](mailto:hello@madebykreativ.com). Reports will be handled as confidentially as practical. Maintainers may remove comments, close issues or pull requests, or restrict participation when this policy is violated.
+Report a conduct concern privately to [info@kreativtools.com](mailto:info@kreativtools.com). Reports will be handled as confidentially as practical. Maintainers may remove comments, close issues or pull requests, or restrict participation when this policy is violated.

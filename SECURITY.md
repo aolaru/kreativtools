@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Do not open a public issue for a suspected security problem. Email [hello@madebykreativ.com](mailto:hello@madebykreativ.com) with:
+Do not open a public issue for a suspected security problem. Email [info@kreativtools.com](mailto:info@kreativtools.com) with:
 
 - A short description of the issue and its potential impact.
 - The affected page or file path.

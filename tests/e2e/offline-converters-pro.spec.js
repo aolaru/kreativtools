@@ -10,10 +10,17 @@ test('PRO information presents the price without a fake checkout', async ({ page
   await expect(page.getByText(/do not retain audio/).first()).toBeVisible();
   await expect(page.getByRole('link', { name: /buy|checkout|purchase/i })).toHaveCount(0);
   const contact = page.getByRole('link', { name: 'Ask about availability' });
-  await expect(contact).toHaveAttribute('href', /^mailto:hello@madebykreativ\.com\?/);
+  await expect(contact).toHaveAttribute('href', /^mailto:info@kreativtools\.com\?/);
+  const inquiryAddresses = await page.locator('main a[href^="mailto:"]').evaluateAll((links) => links.map((link) => link.getAttribute('href').split('?')[0]));
+  expect(inquiryAddresses).toEqual(['mailto:info@kreativtools.com', 'mailto:info@kreativtools.com', 'mailto:info@kreativtools.com']);
   await expect(page.getByRole('link', { name: 'See the free toolkit' })).toHaveAttribute('href', '/tools/#offlineToolkitTitle');
   await expect(page.getByText(/not the free toolkit's PDF Merge/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Read about the app idea' })).toHaveAttribute('href', '/offline-app/');
+});
+
+test('contact page uses the same address', async ({ page }) => {
+  await page.goto('/contact/');
+  await expect(page.getByRole('link', { name: 'info@kreativtools.com' })).toHaveAttribute('href', 'mailto:info@kreativtools.com');
 });
 
 test('listed tools match the actual PRO bundle and disclose online links', async ({ page }) => {
