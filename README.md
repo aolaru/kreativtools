@@ -162,6 +162,10 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. In short:
 
 Cloudflare Web Analytics shows visits to tool pages. Offline toolkit download-link clicks send an empty, best-effort request to the dedicated `kreativtools-offline-click-counter` Worker; view its request metrics in Cloudflare under Workers & Pages. The metrics are private to the account and are estimates: requests can be blocked, lost, repeated, or made directly by bots, and a click does not guarantee a completed download. The counter has no database and does not collect filenames or file content. Its code and Wrangler configuration are in `worker/`. Wrangler's Worker request metrics include invalid requests, too. Offline packages exclude this counter and remain usable without network access.
 
+The Worker checks the request origin to reject accidental cross-site browser requests, not to authenticate visitors. Non-browser clients can forge that header, so request counts are not suitable for billing, access control, or decisions requiring verified downloads.
+
+Both the web analytics loader and download-click counter run only on `https://kreativtools.com`. Local development, other domains, and offline packages do not send data to these services. Existing reports may still include historical local traffic; filter by the live hostname when comparing older results. Forks must configure their own analytics if desired.
+
 ## Privacy
 
 Kreativ Tools does not load Google Analytics. Cloudflare Web Analytics measures aggregate page visits and performance. Kreativ Tools does not add uploaded files, file contents, or conversion results to its analytics implementation. Theme selection and some workflow settings can be stored locally in the visitor's browser. Saving a signature in PDF Fill & Sign also stores its image on that device until the visitor removes it or clears site storage; Start Over does not delete saved signatures.

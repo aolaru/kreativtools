@@ -22,6 +22,8 @@ const pages = [
   '/file/xml-to-csv',
   '/file/json-to-csv',
   '/file/json-validator',
+  '/file/xml-validator',
+  '/file/base64',
   '/file/csv-to-json',
   '/changes',
   '/workflows',
@@ -38,7 +40,7 @@ const pages = [
 test('all tools directory shows cards that link to tools', async ({ page }) => {
   await page.goto('/tools');
   const cards = page.locator('.tool-card');
-  await expect(cards).toHaveCount(26);
+  await expect(cards).toHaveCount(28);
 
   await expect(page.locator('.tools-upsell').getByRole('link', { name: 'Read the chooser guide' })).toBeVisible();
   await expect(page.locator('.tool-card[href="/image/crop/"]')).toBeVisible();
@@ -64,6 +66,7 @@ test('all tools directory shows cards that link to tools', async ({ page }) => {
   await expect(page.locator('.tool-card[href="/file/xml-to-csv/"]')).toBeVisible();
   await expect(page.locator('.tool-card[href="/file/json-to-csv/"]')).toBeVisible();
   await expect(page.locator('.tool-card[href="/file/json-validator/"]')).toBeVisible();
+  await expect(page.locator('.tool-card[href="/file/xml-validator/"]')).toBeVisible();
   await expect(page.locator('.tool-card[href="/file/csv-to-json/"]')).toBeVisible();
 });
 
@@ -71,14 +74,14 @@ test('all tools directory supports search and media filters', async ({ page }) =
   await page.goto('/tools');
   const visibleCards = page.locator('.category-grid .tool-card:not([hidden])');
 
-  await expect(visibleCards).toHaveCount(26);
-  await expect(page.locator('.tool-filter-button')).toHaveCount(7);
-  await page.getByRole('button', { name: 'Image' }).click();
-  await expect(visibleCards).toHaveCount(4);
+  await expect(visibleCards).toHaveCount(28);
+  await expect(page.locator('.tool-filter-button')).toHaveCount(4);
+  await page.getByRole('button', { name: 'Images & Media' }).click();
+  await expect(visibleCards).toHaveCount(14);
   await expect(page.locator('.tool-card[href="/image/compress/"]')).toBeVisible();
   await expect(page.locator('.tool-card[href="/pdf/merge/"]')).toBeHidden();
 
-  await page.getByRole('button', { name: 'PDF' }).click();
+  await page.getByRole('button', { name: 'PDF & Documents' }).click();
   await expect(visibleCards).toHaveCount(8);
   await expect(page.locator('.tool-card[href="/pdf/merge/"]')).toBeVisible();
   await expect(page.locator('.tool-card[href="/audio/to-mp3/"]')).toBeHidden();
@@ -86,7 +89,7 @@ test('all tools directory supports search and media filters', async ({ page }) =
   await page.fill('#toolDirectorySearch', 'signature');
   await expect(visibleCards).toHaveCount(1);
   await expect(page.locator('.tool-card[href="/pdf/fill-sign/"]')).toBeVisible();
-  await expect(page.locator('#toolDirectorySummary')).toContainText('Showing 1 of 26');
+  await expect(page.locator('#toolDirectorySummary')).toContainText('Showing 1 of 28');
 
   await page.getByRole('button', { name: 'All' }).click();
   await page.fill('#toolDirectorySearch', 'zzz-no-match');

@@ -24,3 +24,13 @@ test('validate, format, minify, upload and download JSON', async ({ page }) => {
   await page.getByRole('button', { name: 'Clear', exact: true }).click();
   await expect(editor).toHaveValue('');
 });
+
+test('example is available and does not overwrite existing JSON without confirmation', async ({ page }) => {
+  await page.goto('/file/json-validator/');
+  await page.getByRole('button', { name: 'Load example' }).click();
+  await expect(page.locator('#jsonEditor')).toHaveValue(/"project":"Kreativ Tools"/);
+  await page.locator('#jsonEditor').fill('{"keep":true}');
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await page.getByRole('button', { name: 'Load example' }).click();
+  await expect(page.locator('#jsonEditor')).toHaveValue('{"keep":true}');
+});

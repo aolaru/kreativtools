@@ -14,8 +14,6 @@ const {
 const ROOT = process.cwd();
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
 const OG_IMAGE_ALT = 'Kreativ Tools social preview card with the K mark and focused browser-based creative tools';
-const CLOUDFLARE_WEB_ANALYTICS_SRC = 'https://static.cloudflareinsights.com/beacon.min.js';
-const CLOUDFLARE_WEB_ANALYTICS_TOKEN = 'f7acecd16c454cfbbb4704b4e665a173';
 const RUN_DATE = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(new Date());
 const CONTENT_STATE_PATH = path.join(ROOT, 'scripts/page-dates.json');
 const PAGE_DATES = fs.existsSync(CONTENT_STATE_PATH) ? JSON.parse(fs.readFileSync(CONTENT_STATE_PATH, 'utf8')) : {};
@@ -446,14 +444,14 @@ function buildHead({ title, description, route, prefix }) {
   <link rel="stylesheet" href="${prefix}vendor/fontawesome/css/all.min.css" />
   <link rel="stylesheet" href="${prefix}styles.css" />
   ${structuredData}
-  <script type="module" src="${CLOUDFLARE_WEB_ANALYTICS_SRC}" data-cf-beacon='{"token":"${CLOUDFLARE_WEB_ANALYTICS_TOKEN}"}'></script>
+  <script src="${prefix}cloudflare-analytics.js" defer></script>
 </head>`;
 }
 
 function buildHeader(route) {
   const activeKey = navKeyForRoute(route);
   const directory = fs.readFileSync(path.join(ROOT, 'tools/index.html'), 'utf8');
-  const groups = new Map([['PDF Tools', 'PDF'], ['Image Tools', 'Image'], ['Audio Tools', 'Audio'], ['Video Tools', 'Video'], ['Font Tools', 'Fonts'], ['File Tools', 'Data']].map(([category, label]) => [category, { label, tools: [] }]));
+  const groups = new Map([['PDF Tools', 'PDF'], ['Image Tools', 'Images'], ['Audio Tools', 'Audio'], ['Video Tools', 'Video'], ['Font Tools', 'Fonts'], ['File Tools', 'Data']].map(([category, label]) => [category, { label, tools: [] }]));
   const cards = directory.matchAll(/<a class="tool-card" data-category="([^"]+)" href="([^"]+)">[\s\S]*?<h3>([^<]+)<\/h3>/g);
   for (const [, category, href, title] of cards) {
     const group = groups.get(category);
@@ -463,7 +461,15 @@ function buildHeader(route) {
     group.tools.push({ href, title: decodeHtmlEntities(title) });
   }
   if ([...groups.values()].some((group) => group.tools.length === 0)) throw new Error('A tool directory category has no tools.');
-  const toolGroups = [...groups.values()].map((group) => `        <section class="tools-menu-group"><h2>${escapeHtml(group.label)}</h2><ul>${group.tools.map((tool) => `<li><a href="${escapeAttr(tool.href)}">${escapeHtml(tool.title)}</a></li>`).join('')}</ul></section>`).join('\n');
+  const sections = [
+    ['PDF & Documents', ['PDF Tools']],
+    ['Images & Media', ['Image Tools', 'Audio Tools', 'Video Tools', 'Font Tools']],
+    ['Developer & QA', ['File Tools']],
+  ];
+  const toolGroups = sections.map(([title, categories]) => `        <section class="tools-menu-group"><h2>${escapeHtml(title)}</h2>${categories.map((category) => {
+    const group = groups.get(category);
+    return `<h3>${escapeHtml(group.label)}</h3><ul>${group.tools.map((tool) => `<li><a href="${escapeAttr(tool.href)}">${escapeHtml(tool.title)}</a></li>`).join('')}</ul>`;
+  }).join('')}${title === 'Developer & QA' ? '<h3>QA resources</h3><p class="tools-menu-resources"><a href="/resources/sample-files/">Sample files</a></p>' : ''}</section>`).join('\n');
   const navLinks = NAV_ITEMS.map((item) => {
     const current = item.key === activeKey ? ' aria-current="page"' : '';
     if (item.key === 'tools') return `      <div class="tools-nav" data-tools-nav><div class="tools-nav-trigger"><a href="${item.href}"${current}><i class="fa-solid ${item.icon}" aria-hidden="true"></i><span>${item.label}</span></a><button class="tools-menu-toggle" type="button" aria-label="Show tools menu" aria-expanded="false" aria-controls="toolsMenu" hidden><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div><div class="tools-menu" id="toolsMenu" hidden><div class="tools-menu-grid">\n${toolGroups}\n      </div><a class="tools-menu-all" href="/tools/">View all tools <span aria-hidden="true">&rarr;</span></a></div></div>`;

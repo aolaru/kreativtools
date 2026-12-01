@@ -7,8 +7,12 @@ test('hover reveals every directory tool and closes after leaving', async ({ pag
   await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Tools', exact: true }).hover();
   const menu = page.locator('#toolsMenu');
   await expect(menu).toBeVisible();
-  const menuLinks = await menu.locator('.tools-menu-group a').evaluateAll((links) => links.map((link) => link.getAttribute('href')).sort());
+  const menuLinks = await menu.locator('.tools-menu-group ul a').evaluateAll((links) => links.map((link) => link.getAttribute('href')).sort());
   expect(menuLinks).toEqual(directory);
+  await expect(menu.getByRole('heading', { name: 'PDF & Documents' })).toBeVisible();
+  await expect(menu.getByRole('heading', { name: 'Images & Media' })).toBeVisible();
+  await expect(menu.getByRole('heading', { name: 'Developer & QA' })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Sample files' })).toHaveAttribute('href', '/resources/sample-files/');
   await expect(menu.getByRole('link', { name: 'View all tools' })).toHaveAttribute('href', '/tools/');
   await page.mouse.move(1, 500);
   await expect(menu).toBeHidden();

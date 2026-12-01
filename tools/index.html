@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-RdTp7Brl4p5BJ3pmDosFoM/m6ibtuRYbTEYbVdx2jRk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://kreativtools-offline-click-counter.andrei-olaru.workers.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-o4F0pUfHnicoV2UVjSto6tc6knjdHHhj+B+NbGTfaTI='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://kreativtools-offline-click-counter.andrei-olaru.workers.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Kreativ Tools Directory | Focused Browser Tools</title>
@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"Kreativ Tools Directory | Focused Browser Tools","url":"https://kreativtools.com/tools/","description":"Search and filter focused browser tools for image, PDF, audio, video, font, and data jobs."},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kreativtools.com"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://kreativtools.com/tools/"}]}]</script>
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f7acecd16c454cfbbb4704b4e665a173"}'></script>
+  <script src="../cloudflare-analytics.js" defer></script>
 </head>
 <body>
   <div class="bg-glow bg-glow-1"></div>
@@ -44,12 +44,9 @@
 
     <nav class="top-nav" aria-label="Primary">
       <div class="tools-nav" data-tools-nav><div class="tools-nav-trigger"><a href="/tools/" aria-current="page"><i class="fa-solid fa-toolbox" aria-hidden="true"></i><span>Tools</span></a><button class="tools-menu-toggle" type="button" aria-label="Show tools menu" aria-expanded="false" aria-controls="toolsMenu" hidden><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div><div class="tools-menu" id="toolsMenu" hidden><div class="tools-menu-grid">
-        <section class="tools-menu-group"><h2>PDF</h2><ul><li><a href="/pdf/image-to-pdf/">Image to PDF</a></li><li><a href="/pdf/to-docx/">PDF Text to DOCX</a></li><li><a href="/pdf/fill-sign/">PDF Fill &amp; Sign</a></li><li><a href="/pdf/split/">PDF Split</a></li><li><a href="/pdf/merge/">PDF Merge</a></li><li><a href="/pdf/compress/">PDF Compress</a></li><li><a href="/pdf/organize/">PDF Page Organizer</a></li><li><a href="/pdf/to-images/">PDF to Images</a></li></ul></section>
-        <section class="tools-menu-group"><h2>Image</h2><ul><li><a href="/image/crop/">Image Crop</a></li><li><a href="/image/compress/">Image Compress</a></li><li><a href="/image/resize/">Image Resize &amp; Convert</a></li><li><a href="/image/to-webp/">Image to WebP</a></li></ul></section>
-        <section class="tools-menu-group"><h2>Audio</h2><ul><li><a href="/audio/to-wav/">Audio to WAV</a></li><li><a href="/audio/to-mp3/">Audio to MP3</a></li><li><a href="/audio/trim/">Audio Trim</a></li><li><a href="/audio/volume/">Audio Volume Booster</a></li></ul></section>
-        <section class="tools-menu-group"><h2>Video</h2><ul><li><a href="/video/convert-webm/">Video to WEBM</a></li><li><a href="/video/thumbnail/">Video Thumbnail</a></li><li><a href="/video/trim/">Video Trim</a></li></ul></section>
-        <section class="tools-menu-group"><h2>Fonts</h2><ul><li><a href="/fonts/webfont-convert/">Font to Webfont</a></li><li><a href="/fonts/preview/">Font Preview</a></li><li><a href="/fonts/css-generator/">Font CSS Generator</a></li></ul></section>
-        <section class="tools-menu-group"><h2>Data</h2><ul><li><a href="/file/json-validator/">JSON Validator and Formatter</a></li><li><a href="/file/xml-to-csv/">XML to CSV</a></li><li><a href="/file/json-to-csv/">JSON to CSV</a></li><li><a href="/file/csv-to-json/">CSV to JSON</a></li></ul></section>
+        <section class="tools-menu-group"><h2>PDF &amp; Documents</h2><h3>PDF</h3><ul><li><a href="/pdf/image-to-pdf/">Image to PDF</a></li><li><a href="/pdf/to-docx/">PDF Text to DOCX</a></li><li><a href="/pdf/fill-sign/">PDF Fill &amp; Sign</a></li><li><a href="/pdf/split/">PDF Split</a></li><li><a href="/pdf/merge/">PDF Merge</a></li><li><a href="/pdf/compress/">PDF Compress</a></li><li><a href="/pdf/organize/">PDF Page Organizer</a></li><li><a href="/pdf/to-images/">PDF to Images</a></li></ul></section>
+        <section class="tools-menu-group"><h2>Images &amp; Media</h2><h3>Images</h3><ul><li><a href="/image/crop/">Image Crop</a></li><li><a href="/image/compress/">Image Compress</a></li><li><a href="/image/resize/">Image Resize &amp; Convert</a></li><li><a href="/image/to-webp/">Image to WebP</a></li></ul><h3>Audio</h3><ul><li><a href="/audio/to-wav/">Audio to WAV</a></li><li><a href="/audio/to-mp3/">Audio to MP3</a></li><li><a href="/audio/trim/">Audio Trim</a></li><li><a href="/audio/volume/">Audio Volume Booster</a></li></ul><h3>Video</h3><ul><li><a href="/video/convert-webm/">Video to WEBM</a></li><li><a href="/video/thumbnail/">Video Thumbnail</a></li><li><a href="/video/trim/">Video Trim</a></li></ul><h3>Fonts</h3><ul><li><a href="/fonts/webfont-convert/">Font to Webfont</a></li><li><a href="/fonts/preview/">Font Preview</a></li><li><a href="/fonts/css-generator/">Font CSS Generator</a></li></ul></section>
+        <section class="tools-menu-group"><h2>Developer &amp; QA</h2><h3>Data</h3><ul><li><a href="/file/base64/">Base64 Encoder and Decoder</a></li><li><a href="/file/xml-validator/">XML Validator and Formatter</a></li><li><a href="/file/json-validator/">JSON Validator and Formatter</a></li><li><a href="/file/xml-to-csv/">XML to CSV</a></li><li><a href="/file/json-to-csv/">JSON to CSV</a></li><li><a href="/file/csv-to-json/">CSV to JSON</a></li></ul><h3>QA resources</h3><p class="tools-menu-resources"><a href="/resources/sample-files/">Sample files</a></p></section>
       </div><a class="tools-menu-all" href="/tools/">View all tools <span aria-hidden="true">&rarr;</span></a></div></div>
       <a href="/resources/sample-files/"><i class="fa-solid fa-flask" aria-hidden="true"></i><span>QA</span></a>
       <a href="/learn/"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Learn</span></a>
@@ -80,16 +77,13 @@
         </div>
         <div class="tool-directory-search-row">
           <input id="toolDirectorySearch" class="tool-directory-search" type="search" placeholder="Search PDF, image, MP3, WebP, CSV..." aria-label="Search browser tools" />
-          <p id="toolDirectorySummary" class="tool-directory-summary">Showing all 25 tools.</p>
+          <p id="toolDirectorySummary" class="tool-directory-summary">Showing all 28 tools.</p>
         </div>
         <div class="tool-filter-row" role="group" aria-label="Filter tools by type">
           <button class="tool-filter-button is-active" type="button" data-tool-filter="all" aria-pressed="true">All</button>
-          <button class="tool-filter-button" type="button" data-tool-filter="image" aria-pressed="false">Image</button>
-          <button class="tool-filter-button" type="button" data-tool-filter="pdf" aria-pressed="false">PDF</button>
-          <button class="tool-filter-button" type="button" data-tool-filter="audio" aria-pressed="false">Audio</button>
-          <button class="tool-filter-button" type="button" data-tool-filter="video" aria-pressed="false">Video</button>
-          <button class="tool-filter-button" type="button" data-tool-filter="font" aria-pressed="false">Fonts</button>
-          <button class="tool-filter-button" type="button" data-tool-filter="data" aria-pressed="false">Data</button>
+          <button class="tool-filter-button" type="button" data-tool-filter="pdf" aria-pressed="false">PDF &amp; Documents</button>
+          <button class="tool-filter-button" type="button" data-tool-filter="media" aria-pressed="false">Images &amp; Media</button>
+          <button class="tool-filter-button" type="button" data-tool-filter="data" aria-pressed="false">Developer &amp; QA</button>
           <button id="toolDirectoryReset" class="ghost" type="button" hidden>Clear search and filters</button>
         </div>
         <p id="toolsEmptyState" class="tools-empty-state" hidden>No tools matched that filter. Try another keyword or reset back to all.</p>
@@ -124,34 +118,10 @@
 
     <section id="imagePdfTools" class="home-section category-block">
       <div class="category-heading">
-        <p class="eyebrow">Image &amp; PDF</p>
-        <h2>Images and PDFs</h2>
+        <p class="eyebrow">PDF &amp; Documents</p>
+        <h2>PDF &amp; Documents</h2>
       </div>
-      <div class="tools-grid category-grid" aria-label="Image and PDF tools">
-        <a class="tool-card" data-category="Image Tools" href="/image/crop/">
-        <div class="tool-thumb thumb-image thumb-image-crop" aria-hidden="true"><i class="fa-solid fa-crop-simple tool-thumb-icon"></i></div>
-        <h3>Image Crop</h3>
-        <p>Crop images with freeform selection, aspect presets, and direct browser export.</p>
-        </a>
-
-        <a class="tool-card" data-category="Image Tools" href="/image/compress/">
-        <div class="tool-thumb thumb-image thumb-image-compress" aria-hidden="true"><i class="fa-solid fa-file-image tool-thumb-icon"></i></div>
-        <h3>Image Compress</h3>
-        <p>Reduce image file size with adjustable quality and instant browser export.</p>
-        </a>
-
-        <a class="tool-card" data-category="Image Tools" href="/image/resize/">
-        <div class="tool-thumb thumb-image thumb-image-resize" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center tool-thumb-icon"></i></div>
-        <h3>Image Resize & Convert</h3>
-        <p>Resize images by dimensions, convert formats, and control output quality.</p>
-        </a>
-
-        <a class="tool-card" data-category="Image Tools" href="/image/to-webp/">
-        <div class="tool-thumb thumb-image thumb-image-webp" aria-hidden="true"><i class="fa-solid fa-file-export tool-thumb-icon"></i></div>
-        <h3>Image to WebP</h3>
-        <p>Convert JPG, PNG, and other image formats into compact WebP files.</p>
-        </a>
-
+      <div class="tools-grid category-grid" aria-label="PDF and document tools">
         <a class="tool-card" data-category="PDF Tools" href="/pdf/image-to-pdf/">
         <div class="tool-thumb thumb-pdf thumb-pdf-image" aria-hidden="true"><i class="fa-solid fa-file-pdf tool-thumb-icon"></i></div>
         <h3>Image to PDF</h3>
@@ -198,10 +168,14 @@
 
     <section id="mediaFontTools" class="home-section category-block">
       <div class="category-heading">
-        <p class="eyebrow">Audio, Video &amp; Fonts</p>
-        <h2>Media and web-delivery utilities</h2>
+        <p class="eyebrow">Images &amp; Media</p>
+        <h2>Images &amp; Media</h2>
       </div>
-      <div class="tools-grid category-grid" aria-label="Audio, video, and font tools">
+      <div class="tools-grid category-grid" aria-label="Image, audio, video, and font tools">
+        <a class="tool-card" data-category="Image Tools" href="/image/crop/"><div class="tool-thumb thumb-image thumb-image-crop" aria-hidden="true"><i class="fa-solid fa-crop-simple tool-thumb-icon"></i></div><h3>Image Crop</h3><p>Crop images with freeform selection, aspect presets, and direct browser export.</p></a>
+        <a class="tool-card" data-category="Image Tools" href="/image/compress/"><div class="tool-thumb thumb-image thumb-image-compress" aria-hidden="true"><i class="fa-solid fa-file-image tool-thumb-icon"></i></div><h3>Image Compress</h3><p>Reduce image file size with adjustable quality and instant browser export.</p></a>
+        <a class="tool-card" data-category="Image Tools" href="/image/resize/"><div class="tool-thumb thumb-image thumb-image-resize" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center tool-thumb-icon"></i></div><h3>Image Resize &amp; Convert</h3><p>Resize images by dimensions, convert formats, and control output quality.</p></a>
+        <a class="tool-card" data-category="Image Tools" href="/image/to-webp/"><div class="tool-thumb thumb-image thumb-image-webp" aria-hidden="true"><i class="fa-solid fa-file-export tool-thumb-icon"></i></div><h3>Image to WebP</h3><p>Convert JPG, PNG, and other image formats into compact WebP files.</p></a>
         <a class="tool-card" data-category="Video Tools" href="/video/convert-webm/">
         <div class="tool-thumb thumb-video thumb-video-convert" aria-hidden="true"><i class="fa-solid fa-film tool-thumb-icon"></i></div>
         <h3>Video to WEBM</h3>
@@ -266,10 +240,12 @@
 
     <section id="dataTools" class="home-section category-block">
       <div class="category-heading">
-        <p class="eyebrow">Data Tools</p>
-        <h2>Structured data tools</h2>
+        <p class="eyebrow">Developer &amp; QA</p>
+        <h2>Developer &amp; QA</h2>
       </div>
       <div class="tools-grid category-grid" aria-label="Data tools">
+        <a class="tool-card" data-category="File Tools" href="/file/base64/"><div class="tool-thumb thumb-file thumb-file-xml" aria-hidden="true"><i class="fa-solid fa-code tool-thumb-icon"></i></div><h3>Base64 Encoder and Decoder</h3><p>Encode and decode UTF-8 text in your browser.</p></a>
+        <a class="tool-card" data-category="File Tools" href="/file/xml-validator/"><div class="tool-thumb thumb-file thumb-file-xml" aria-hidden="true"><i class="fa-solid fa-code tool-thumb-icon"></i></div><h3>XML Validator and Formatter</h3><p>Check XML syntax and format it in your browser.</p></a>
         <a class="tool-card" data-category="File Tools" href="/file/json-validator/">
         <div class="tool-thumb thumb-file thumb-file-xml" aria-hidden="true"><i class="fa-solid fa-code tool-thumb-icon"></i></div>
         <h3>JSON Validator and Formatter</h3>
@@ -386,11 +362,11 @@
 
       const inferGroup = (card) => {
         const href = card.getAttribute('href') || '';
-        if (href.startsWith('/image/')) return 'image';
+        if (href.startsWith('/image/')) return 'media';
         if (href.startsWith('/pdf/')) return 'pdf';
-        if (href.startsWith('/audio/')) return 'audio';
-        if (href.startsWith('/video/')) return 'video';
-        if (href.startsWith('/fonts/')) return 'font';
+        if (href.startsWith('/audio/')) return 'media';
+        if (href.startsWith('/video/')) return 'media';
+        if (href.startsWith('/fonts/')) return 'media';
         if (href.startsWith('/file/')) return 'data';
         return 'other';
       };

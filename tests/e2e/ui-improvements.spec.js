@@ -19,19 +19,19 @@ test('mobile directory starts with search, short breadcrumbs, and every category
   expect(await page.locator('#toolDirectorySearch').evaluate((element) => element.getBoundingClientRect().top)).toBeLessThan(400);
   await expect(page.locator('.breadcrumbs')).toHaveText(/Home\s*\/\s*Tools/);
   await expect(page.locator('.common-jobs-section')).not.toHaveAttribute('open', '');
-  for (const name of ['Video', 'Fonts', 'Data']) {
+  for (const [name, count] of [['PDF & Documents', 8], ['Images & Media', 14], ['Developer & QA', 6]]) {
     const filter = page.getByRole('button', { name, exact: true });
     const bounds = await filter.boundingBox();
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(391);
     await filter.click();
-    await expect(page.locator('.category-grid .tool-card:not([hidden])')).toHaveCount(name === 'Data' ? 4 : 3);
+    await expect(page.locator('.category-grid .tool-card:not([hidden])')).toHaveCount(count);
     await expect(filter).toHaveAttribute('aria-pressed', 'true');
   }
   await page.fill('#toolDirectorySearch', 'no-results');
   await expect(page.locator('#toolsEmptyState')).toBeVisible();
   await page.click('#toolDirectoryReset');
   await expect(page.locator('#toolDirectorySearch')).toBeFocused();
-  await expect(page.locator('.category-grid .tool-card:not([hidden])')).toHaveCount(26);
+  await expect(page.locator('.category-grid .tool-card:not([hidden])')).toHaveCount(28);
 });
 
 test('mobile PDF editor has a reachable preview, collapsible settings, and stable zoomed placements', async ({ page }) => {
@@ -164,7 +164,7 @@ for (const route of ['/video/convert-webm/', '/video/trim/']) {
 
 test('every exporting tool has separate prepare and download controls', async ({ page }) => {
   await page.goto('/tools/');
-  const routes = await page.locator('.category-grid .tool-card').evaluateAll((cards) => cards.map((card) => card.getAttribute('href')).filter((route) => !['/fonts/preview/', '/file/json-validator/'].includes(route)));
+  const routes = await page.locator('.category-grid .tool-card').evaluateAll((cards) => cards.map((card) => card.getAttribute('href')).filter((route) => !['/fonts/preview/', '/file/json-validator/', '/file/xml-validator/', '/file/base64/'].includes(route)));
   expect(routes).toHaveLength(24);
   for (const route of routes) {
     await page.goto(route);

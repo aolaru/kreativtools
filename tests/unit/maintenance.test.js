@@ -57,6 +57,16 @@ test('publishing depends on successful tests and Lighthouse, with limited deploy
   }
 });
 
+test('external GitHub Actions are pinned to full commit hashes', () => {
+  for (const workflow of fs.readdirSync(path.join(root, '.github/workflows')).filter((name) => /\.ya?ml$/.test(name))) {
+    const text = fs.readFileSync(path.join(root, '.github/workflows', workflow), 'utf8');
+    for (const [, action] of text.matchAll(/^\s*(?:-\s*)?uses:\s*([^\s#]+)/gm)) {
+      if (action.startsWith('./')) continue;
+      assert.match(action, /^[^@]+@[0-9a-f]{40}$/, `${workflow}: ${action}`);
+    }
+  }
+});
+
 test('generation is repeatable and only changed content receives a new modification date', () => {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'kreativ-dates-'));
   try {

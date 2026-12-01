@@ -528,6 +528,8 @@ body {
 }
 .tools-menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 28px; }
 .tools-menu-group h2 { margin: 0 0 8px; color: var(--accent-dark); font-size: .85rem; }
+.tools-menu-group h3 { margin: 12px 0 4px; font-size: .76rem; color: var(--muted); }
+.tools-menu-resources { margin: 0; }
 .tools-menu-group ul { list-style: none; padding: 0; margin: 0; }
 .top-nav .tools-menu a { display: block; padding: 6px 8px; border-radius: 8px; font-size: .9rem; line-height: 1.3; transform: none; }
 .top-nav .tools-menu-all { margin-top: 16px; width: fit-content; color: var(--accent-dark); font-weight: 700; }

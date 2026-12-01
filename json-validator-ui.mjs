@@ -24,6 +24,13 @@ document.getElementById('validateJson').addEventListener('click', () => check('v
 document.getElementById('formatJson').addEventListener('click', () => check('format'));
 document.getElementById('minifyJson').addEventListener('click', () => check('minify'));
 document.getElementById('openJson').addEventListener('click', () => fileInput.click());
+document.getElementById('exampleJson').addEventListener('click', () => {
+  if (editor.value && !window.confirm('Replace the current JSON with an example?')) return;
+  revision += 1;
+  editor.value = '{"project":"Kreativ Tools","formats":["JSON","XML"],"private":true}';
+  filename = 'example.json';
+  message('Example loaded. Select Validate or Format.');
+});
 fileInput.addEventListener('change', async () => {
   const file = fileInput.files?.[0];
   fileInput.value = '';

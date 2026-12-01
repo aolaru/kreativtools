@@ -18,8 +18,15 @@ test('download counter sends an empty beacon only on click and tolerates failure
   let calls = 0;
   const document = { querySelectorAll: () => [{ addEventListener: (name, fn) => { assert.equal(name, 'click'); listener = fn; } }] };
   const navigator = { sendBeacon: (...args) => { calls++; assert.deepEqual(args, ['https://kreativtools-offline-click-counter.andrei-olaru.workers.dev/click']); throw new Error('blocked'); } };
-  vm.runInNewContext(source, { document, navigator });
+  vm.runInNewContext(source, { document, navigator, location: { protocol: 'https:', hostname: 'kreativtools.com' } });
   assert.equal(calls, 0);
   assert.doesNotThrow(() => listener());
   assert.equal(calls, 1);
+});
+
+test('download counter ignores local, offline and other hosts', () => {
+  const source = fs.readFileSync('offline-download-count.js', 'utf8');
+  for (const location of [{ protocol: 'http:', hostname: '127.0.0.1' }, { protocol: 'http:', hostname: 'localhost' }, { protocol: 'file:', hostname: '' }, { protocol: 'https:', hostname: 'example.com' }]) {
+    vm.runInNewContext(source, { location, document: { querySelectorAll: () => { throw new Error('unexpected tracking'); } } });
+  }
 });

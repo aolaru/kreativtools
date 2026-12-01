@@ -61,7 +61,7 @@ async function main() {
     for (const [, attributes, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
       if (/application\/ld\+json/.test(attributes)) continue;
       const src = attributes.match(/src="([^"]+)"/)?.[1];
-      if (src?.startsWith('https:') || src?.includes('github-pages-prefix') || src?.includes('offline-download-count')) continue;
+      if (src?.startsWith('https:') || src?.includes('github-pages-prefix') || src?.includes('offline-download-count') || src?.includes('cloudflare-analytics')) continue;
       if (src) {
         const relative = path.relative(root, path.resolve(path.dirname(file), src));
         scripts.push(script(/type="module"/.test(attributes) ? await bundle(relative) : read(relative)));
@@ -72,6 +72,7 @@ async function main() {
       .replace(/<header class="site-header">[\s\S]*?<\/header>/, '<header class="site-header"><a class="brand" href="index.html">Kreativ Tools Offline</a><button id="themeToggle" type="button" class="icon-toggle" aria-label="Toggle dark mode">Theme</button></header>')
       .replace(/<nav class="breadcrumbs[\s\S]*?<\/nav>/, '')
       .replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, '')
+      .replace(/<p data-online-sample-link>[\s\S]*?<\/p>/g, '')
       .replace(/<p><a href="[^"]*downloads\/kreativ-pdf-offline\.zip"[\s\S]*?<\/p>/, '')
       .replace(/<a\b([^>]*href="([^"]+)"[^>]*)>([\s\S]*?)<\/a>/g, (match, attributes, href, body) => {
         if (href === 'index.html' || href.startsWith('#')) return match;
