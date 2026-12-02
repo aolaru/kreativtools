@@ -43,16 +43,14 @@ expect_pattern() {
 
 expect_nav_order() {
   local file="$1"
-  local pdf_line media_line data_line learn_line changes_line
+  local pdf_line media_line data_line learn_line
   pdf_line="$(first_match_line "$file" '<a href="/tools/#imagePdfTools"')"
   media_line="$(first_match_line "$file" '<a href="/tools/#mediaFontTools"')"
   data_line="$(first_match_line "$file" '<a href="/tools/#dataTools"')"
   learn_line="$(first_match_line "$file" '<a href="/learn/?\"')"
-  changes_line="$(first_match_line "$file" '<a href="/changes/?\"')"
 
-  [[ -n "$pdf_line" && -n "$media_line" && -n "$data_line" && -n "$learn_line" && -n "$changes_line" ]] || fail "Could not read nav order markers in $file"
+  [[ -n "$pdf_line" && -n "$media_line" && -n "$data_line" && -n "$learn_line" ]] || fail "Could not read nav order markers in $file"
   (( pdf_line < media_line && media_line < data_line && data_line < learn_line )) || fail "Expected categories before learn in nav for $file"
-  (( learn_line < changes_line )) || fail "Expected changes after learn in nav for $file"
 }
 
 main() {

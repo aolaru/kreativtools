@@ -105,7 +105,6 @@ const NAV_ITEMS = [
   { label: 'Developer & QA', href: '/tools/#dataTools', key: 'data', icon: 'fa-code', categories: ['File Tools'] },
   { label: 'QA', href: '/resources/sample-files/', key: 'qa', icon: 'fa-flask' },
   { label: 'Learn', href: '/learn/', key: 'learn', icon: 'fa-book-open' },
-  { label: 'Updates', href: '/changes/', key: 'changes', icon: 'fa-clock-rotate-left' },
 ];
 
 function escapeAttr(value) {

@@ -30,12 +30,20 @@ test('main pages load and keep primary navigation in the expected order', async 
     await expect(page.locator('nav.top-nav')).toBeVisible();
     const labels = await page.locator('nav.top-nav > a, nav.top-nav .tools-nav-trigger > a').allTextContents();
     const normalized = labels.map((label) => label.trim());
-    expect(normalized).toEqual(['PDF & Documents', 'Images & Media', 'Developer & QA', 'QA', 'Learn', 'Updates']);
-    expect(normalized[normalized.length - 1]).toBe('Updates');
+    expect(normalized).toEqual(['PDF & Documents', 'Images & Media', 'Developer & QA', 'QA', 'Learn']);
+    expect(normalized[normalized.length - 1]).toBe('Learn');
     expect(normalized).toContain('Learn');
     expect(normalized.indexOf('QA')).toBe(normalized.indexOf('Learn') - 1);
-    expect(normalized.indexOf('Learn')).toBe(normalized.indexOf('Updates') - 1);
   }
+});
+
+test('updates remain available from the footer, not primary navigation', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Updates', exact: true })).toHaveCount(0);
+  await page.locator('footer').getByRole('link', { name: 'Updates', exact: true }).click();
+  await expect(page).toHaveURL(/\/changes\/$/);
+  await expect(page.getByRole('heading', { name: 'Latest Updates' })).toBeVisible();
+  await expect(page.locator('.changelog-list').first()).toContainText('Base64 Encoder and Decoder');
 });
 
 test('QA navigation opens the sample library and remains active on its pages', async ({ page }) => {
