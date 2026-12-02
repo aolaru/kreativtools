@@ -30,11 +30,9 @@ test('main pages load and keep primary navigation in the expected order', async 
     await expect(page.locator('nav.top-nav')).toBeVisible();
     const labels = await page.locator('nav.top-nav > a, nav.top-nav .tools-nav-trigger > a').allTextContents();
     const normalized = labels.map((label) => label.trim());
-    expect(normalized).toEqual(['Tools', 'QA', 'Learn', 'Updates']);
+    expect(normalized).toEqual(['PDF & Documents', 'Images & Media', 'Developer & QA', 'QA', 'Learn', 'Updates']);
     expect(normalized[normalized.length - 1]).toBe('Updates');
-    expect(normalized).toContain('Tools');
     expect(normalized).toContain('Learn');
-    expect(normalized.indexOf('Tools')).toBe(normalized.indexOf('QA') - 1);
     expect(normalized.indexOf('QA')).toBe(normalized.indexOf('Learn') - 1);
     expect(normalized.indexOf('Learn')).toBe(normalized.indexOf('Updates') - 1);
   }
@@ -49,17 +47,17 @@ test('QA navigation opens the sample library and remains active on its pages', a
   await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'QA', exact: true })).toHaveAttribute('aria-current', 'page');
 });
 
-test('tools nav item points to the directory and stays active on workflow routes', async ({ page }) => {
+test('category links point to directory sections and indicate the active tool category', async ({ page }) => {
   await page.goto('/');
-  const toolsLink = page.locator('nav.top-nav a[href="/tools/"]').first();
-  await expect(toolsLink).toBeVisible();
-  await expect(toolsLink).toHaveText('Tools');
-  await toolsLink.click();
+  const categoryLink = page.locator('nav.top-nav .tools-nav-trigger a[href="/tools/#imagePdfTools"]');
+  await expect(categoryLink).toBeVisible();
+  await categoryLink.click();
   await expect.poll(() => new URL(page.url()).pathname).toBe('/tools/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Tools', exact: true })).toBeVisible();
-
-  await page.goto('/workflows/image-prep');
-  await expect(page.locator('nav.top-nav .tools-nav-trigger a[href="/tools/"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page).toHaveURL(/#imagePdfTools$/);
+  for (const [route, name] of [['/pdf/merge/', 'PDF & Documents'], ['/image/resize/', 'Images & Media'], ['/file/base64/', 'Developer & QA']]) {
+    await page.goto(route);
+    await expect(page.locator('.tools-nav-trigger').getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', 'page');
+  }
 });
 
 test('theme toggle switches data-theme attribute', async ({ page }) => {

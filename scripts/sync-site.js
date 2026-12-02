@@ -100,7 +100,9 @@ const LEGACY_DIRECTORY_REDIRECTS = {
 };
 
 const NAV_ITEMS = [
-  { label: 'Tools', href: '/tools/', key: 'tools', icon: 'fa-toolbox' },
+  { label: 'PDF & Documents', href: '/tools/#imagePdfTools', key: 'pdf', icon: 'fa-file-pdf', categories: ['PDF Tools'] },
+  { label: 'Images & Media', href: '/tools/#mediaFontTools', key: 'media', icon: 'fa-image', categories: ['Image Tools', 'Audio Tools', 'Video Tools', 'Font Tools'] },
+  { label: 'Developer & QA', href: '/tools/#dataTools', key: 'data', icon: 'fa-code', categories: ['File Tools'] },
   { label: 'QA', href: '/resources/sample-files/', key: 'qa', icon: 'fa-flask' },
   { label: 'Learn', href: '/learn/', key: 'learn', icon: 'fa-book-open' },
   { label: 'Updates', href: '/changes/', key: 'changes', icon: 'fa-clock-rotate-left' },
@@ -179,17 +181,10 @@ function navKeyForRoute(route) {
   if (route.startsWith('/resources/sample-files/')) return 'qa';
   if (route.startsWith('/resources/')) return '';
   if (route === '/changes/') return 'changes';
-  if (route.startsWith('/workflows')) return 'tools';
-  if (route.startsWith('/tools')) return 'tools';
   if (route.startsWith('/learn')) return 'learn';
-  if (
-    route.startsWith('/image') ||
-    route.startsWith('/pdf') ||
-    route.startsWith('/video') ||
-    route.startsWith('/fonts') ||
-    route.startsWith('/audio') ||
-    route.startsWith('/file')
-  ) return 'tools';
+  if (route.startsWith('/pdf/')) return 'pdf';
+  if (['/image/', '/video/', '/fonts/', '/audio/'].some((prefix) => route.startsWith(prefix))) return 'media';
+  if (route.startsWith('/file/')) return 'data';
   return '';
 }
 
@@ -461,19 +456,18 @@ function buildHeader(route) {
     group.tools.push({ href, title: decodeHtmlEntities(title) });
   }
   if ([...groups.values()].some((group) => group.tools.length === 0)) throw new Error('A tool directory category has no tools.');
-  const sections = [
-    ['PDF & Documents', ['PDF Tools']],
-    ['Images & Media', ['Image Tools', 'Audio Tools', 'Video Tools', 'Font Tools']],
-    ['Developer & QA', ['File Tools']],
-  ];
-  const toolGroups = sections.map(([title, categories]) => `        <section class="tools-menu-group"><h2>${escapeHtml(title)}</h2>${categories.map((category) => {
-    const group = groups.get(category);
-    return `<h3>${escapeHtml(group.label)}</h3><ul>${group.tools.map((tool) => `<li><a href="${escapeAttr(tool.href)}">${escapeHtml(tool.title)}</a></li>`).join('')}</ul>`;
-  }).join('')}${title === 'Developer & QA' ? '<h3>QA resources</h3><p class="tools-menu-resources"><a href="/resources/sample-files/">Sample files</a></p>' : ''}</section>`).join('\n');
   const navLinks = NAV_ITEMS.map((item) => {
     const current = item.key === activeKey ? ' aria-current="page"' : '';
-    if (item.key === 'tools') return `      <div class="tools-nav" data-tools-nav><div class="tools-nav-trigger"><a href="${item.href}"${current}><i class="fa-solid ${item.icon}" aria-hidden="true"></i><span>${item.label}</span></a><button class="tools-menu-toggle" type="button" aria-label="Show tools menu" aria-expanded="false" aria-controls="toolsMenu" hidden><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div><div class="tools-menu" id="toolsMenu" hidden><div class="tools-menu-grid">\n${toolGroups}\n      </div><a class="tools-menu-all" href="/tools/">View all tools <span aria-hidden="true">&rarr;</span></a></div></div>`;
-    return `      <a href="${item.href}"${current}><i class="fa-solid ${item.icon}" aria-hidden="true"></i><span>${item.label}</span></a>`;
+    if (item.categories) {
+      const menuId = `toolsMenu-${item.key}`;
+      const toolGroups = item.categories.map((category) => {
+        const group = groups.get(category);
+        return `<section class="tools-menu-group"><h2>${escapeHtml(group.label)}</h2><ul>${group.tools.map((tool) => `<li><a href="${escapeAttr(tool.href)}">${escapeHtml(tool.title)}</a></li>`).join('')}</ul></section>`;
+      }).join('\n');
+      const qa = item.key === 'data' ? '<section class="tools-menu-group"><h2>QA resources</h2><p class="tools-menu-resources"><a href="/resources/sample-files/">Sample files</a></p></section>' : '';
+      return `      <div class="tools-nav" data-tools-nav data-menu-label="${escapeAttr(item.label)}"><div class="tools-nav-trigger"><a href="${item.href}"${current}><i class="fa-solid ${item.icon}" aria-hidden="true"></i><span>${escapeHtml(item.label)}</span></a><button class="tools-menu-toggle" type="button" aria-label="Show ${escapeAttr(item.label)} menu" aria-expanded="false" aria-controls="${menuId}" hidden><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div><div class="tools-menu" id="${menuId}" hidden><div class="tools-menu-grid">${toolGroups}${qa}</div><a class="tools-menu-all" href="/tools/">View all tools <span aria-hidden="true">&rarr;</span></a></div></div>`;
+    }
+    return `      <a href="${item.href}"${current}><i class="fa-solid ${item.icon}" aria-hidden="true"></i><span>${escapeHtml(item.label)}</span></a>`;
   }).join('\n');
 
   return `<header class="site-header">

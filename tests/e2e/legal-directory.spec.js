@@ -76,12 +76,12 @@ test('all tools directory supports search and media filters', async ({ page }) =
 
   await expect(visibleCards).toHaveCount(28);
   await expect(page.locator('.tool-filter-button')).toHaveCount(4);
-  await page.getByRole('button', { name: 'Images & Media' }).click();
+  await page.getByRole('button', { name: 'Images & Media', exact: true }).click();
   await expect(visibleCards).toHaveCount(14);
   await expect(page.locator('.tool-card[href="/image/compress/"]')).toBeVisible();
   await expect(page.locator('.tool-card[href="/pdf/merge/"]')).toBeHidden();
 
-  await page.getByRole('button', { name: 'PDF & Documents' }).click();
+  await page.getByRole('button', { name: 'PDF & Documents', exact: true }).click();
   await expect(visibleCards).toHaveCount(8);
   await expect(page.locator('.tool-card[href="/pdf/merge/"]')).toBeVisible();
   await expect(page.locator('.tool-card[href="/audio/to-mp3/"]')).toBeHidden();

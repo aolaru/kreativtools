@@ -249,38 +249,33 @@
   };
 
   const setupToolsMenu = () => {
-    const nav = document.querySelector('[data-tools-nav]');
-    const toggle = nav?.querySelector('.tools-menu-toggle');
-    const menu = nav?.querySelector('.tools-menu');
-    if (!nav || !toggle || !menu) return;
-    let closeTimer;
-    const setOpen = (open) => {
-      clearTimeout(closeTimer);
+    const menus = Array.from(document.querySelectorAll('[data-tools-nav]')).map((nav) => ({
+      nav, toggle: nav.querySelector('.tools-menu-toggle'), menu: nav.querySelector('.tools-menu'), timer: null,
+    })).filter(({ toggle, menu }) => toggle && menu);
+    const setOpen = (entry, open) => {
+      const { nav, toggle, menu } = entry;
+      clearTimeout(entry.timer);
+      if (open) menus.filter((other) => other !== entry).forEach((other) => setOpen(other, false));
       menu.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Hide tools menu' : 'Show tools menu');
+      toggle.setAttribute('aria-label', `${open ? 'Hide' : 'Show'} ${nav.dataset.menuLabel} menu`);
     };
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => setOpen(menu.hidden));
-    nav.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse') setOpen(true);
+    menus.forEach((entry) => {
+      const { nav, toggle, menu } = entry;
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => setOpen(entry, menu.hidden));
+      nav.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') setOpen(entry, true); });
+      nav.addEventListener('pointerleave', (event) => {
+        if (event.pointerType === 'mouse') entry.timer = setTimeout(() => { if (!nav.contains(document.activeElement)) setOpen(entry, false); }, 200);
+      });
+      nav.addEventListener('focusout', () => setTimeout(() => { if (!nav.contains(document.activeElement) && !nav.matches(':hover')) setOpen(entry, false); }, 0));
     });
-    nav.addEventListener('pointerleave', (event) => {
-      if (event.pointerType === 'mouse') closeTimer = setTimeout(() => {
-        if (!nav.contains(document.activeElement)) setOpen(false);
-      }, 200);
-    });
-    nav.addEventListener('focusout', () => setTimeout(() => {
-      if (!nav.contains(document.activeElement) && !nav.matches(':hover')) setOpen(false);
-    }, 0));
     document.addEventListener('click', (event) => {
-      if (!nav.contains(event.target)) setOpen(false);
+      menus.forEach((entry) => { if (!entry.nav.contains(event.target)) setOpen(entry, false); });
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !menu.hidden) {
-        setOpen(false);
-        toggle.focus();
-      }
+      const open = menus.find((entry) => !entry.menu.hidden);
+      if (event.key === 'Escape' && open) { setOpen(open, false); open.toggle.focus(); }
     });
   };
 

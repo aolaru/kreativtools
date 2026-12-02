@@ -459,14 +459,14 @@ body {
   display: inline-flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 4px;
 }
 
 .top-nav a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: 5px;
+  padding: 8px 7px;
   border-radius: 999px;
   text-decoration: none;
   color: var(--text);
@@ -498,7 +498,7 @@ body {
 
 .tools-nav-trigger { display: flex; align-items: center; }
 .tools-menu-toggle {
-  width: 32px;
+  width: 28px;
   height: 32px;
   display: inline-grid;
   place-items: center;
@@ -3869,14 +3869,17 @@ input[type='range'] {
 
   .top-nav {
     grid-area: nav;
-    gap: 6px;
+    gap: 2px;
     width: 100%;
   }
 
   .top-nav a {
-    padding: 7px 9px;
-    font-size: 0.92rem;
+    padding: 7px 5px;
+    gap: 4px;
+    font-size: 0.8rem;
   }
+
+  .tools-menu-toggle { width: 26px; }
 
   .header-actions {
     grid-area: actions;
