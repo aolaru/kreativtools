@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 test('homepage highlights privacy, offline tools and popular tasks', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Your files stay in your browser.' })).toBeVisible();
+  await expect(page.locator('.home-privacy')).toContainText('Files stay on your device');
   await expect(page.getByRole('link', { name: 'Get the offline toolkit' })).toHaveAttribute('href', '/tools/#offlineToolkitTitle');
   await expect(page.locator('.job-router-card')).toHaveCount(6);
 });

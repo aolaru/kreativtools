@@ -68,7 +68,9 @@
     group.className = 'saved-row';
     const label = document.createElement('h3');
     label.textContent = title;
-    group.append(label);
+    const links = document.createElement('div');
+    links.className = 'saved-links';
+    group.append(label, links);
     for (const id of ids) {
       const tool = tools.get(id);
       const item = document.createElement('span');
@@ -81,7 +83,7 @@
         item.append(remove);
       }
       item.append(link);
-      group.append(item);
+      links.append(item);
     }
     if (!favorites) {
       const clear = document.createElement('button');

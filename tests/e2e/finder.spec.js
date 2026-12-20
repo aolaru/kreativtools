@@ -1,5 +1,66 @@
 const { test, expect } = require('@playwright/test');
 
+test('keyboard search uses inline fields or a dismissible tool picker', async ({page}) => {
+  for (const [path, selector] of [['/', '#homeSearch'], ['/tools/', '#toolDirectorySearch']]) {
+    await page.goto(path);
+    await page.keyboard.press('Control+k');
+    await expect(page.locator(selector)).toBeFocused();
+  }
+  await page.goto('/file/json-validator/');
+  const editor = page.locator('#jsonEditor');
+  await editor.fill('{"untouched":true}');
+  await page.keyboard.press('Control+k');
+  const picker = page.getByRole('dialog', { name: 'Find a tool' });
+  await expect(picker.locator('input')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(picker).toBeHidden();
+  await expect(editor).toBeFocused();
+  await expect(editor).toHaveValue('{"untouched":true}');
+  await page.click('#quickSearch');
+  await picker.locator('input').fill('merge pdf');
+  await page.keyboard.press('ArrowDown');
+  await expect(picker.getByRole('link', {name:'PDF Merge', exact:true})).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/pdf\/merge\/$/);
+});
+
+test('directory keeps layout and favorites and filters from the sticky toolbar', async ({page}) => {
+  await page.setViewportSize({width:390,height:700});
+  await page.goto('/tools/');
+  await page.click('[data-view="list"]');
+  await page.click('[data-tool-filter="pdf"]');
+  const star = page.locator('.starred-card:has([href="/pdf/merge/"]) .tool-star');
+  await star.click();
+  await page.reload();
+  await expect(star).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-view="list"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.evaluate(() => window.scrollTo(0, 900));
+  await expect(page.locator('#toolDirectorySearch')).toBeInViewport();
+  await page.click('[data-tool-filter="data"]');
+  await expect(page.locator('.category-grid .tool-card:visible').first()).toBeInViewport();
+  await expect(star).toBeHidden();
+  await page.click('[data-view="grid"]');
+  await expect(page.locator('.tools-directory')).toHaveAttribute('data-layout', 'grid');
+});
+
+test('compact menu closes with Escape without wrapping the header', async ({page}) => {
+  await page.goto('/');
+  for (const width of [320, 390, 1090, 1160]) {
+    await page.setViewportSize({width,height:720});
+    const toggle = page.locator('#navToggle');
+    await toggle.click();
+    await expect(page.locator('#primaryNav')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(toggle).toBeFocused();
+    await expect(page.locator('#primaryNav')).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await page.setViewportSize({width:1161,height:800});
+  await expect(page.locator('#primaryNav')).toBeVisible();
+  const items = await page.locator('#primaryNav > *').evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().top));
+  expect(Math.max(...items) - Math.min(...items)).toBeLessThan(12);
+});
+
 async function openSuggestion(page, name) {
   const popup = page.waitForEvent('popup');
   await page.locator('#fileSuggestions').getByRole('button', { name, exact: true }).click();

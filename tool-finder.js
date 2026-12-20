@@ -57,10 +57,73 @@
   }
 
   window.kreativFinder = { tools, matches };
+  const trigger = document.getElementById('quickSearch');
+  const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+  document.querySelectorAll('[data-search-key]').forEach(key => { key.textContent = shortcut; });
+  function showFinder() {
+    const inline = document.querySelector('#homeSearch, #toolDirectorySearch');
+    if (inline) {
+      inline.focus();
+      inline.select();
+      inline.scrollIntoView({ block: 'center' });
+      return;
+    }
+    if (document.querySelector('dialog[open]')) return;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'quick-finder';
+    dialog.setAttribute('aria-label', 'Find a tool');
+    dialog.innerHTML = `<div class="finder-field">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" aria-label="Search tools" placeholder="Search tools or file types" autocomplete="off" autofocus />
+      <button class="icon-toggle" type="button" aria-label="Close search"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div><div class="quick-results" aria-live="polite"></div>`;
+    const field = dialog.querySelector('input');
+    const list = dialog.querySelector('.quick-results');
+    const update = () => {
+      list.replaceChildren();
+      for (const tool of tools.filter(item => matches(item, field.value))) {
+        const link = document.createElement('a');
+        link.href = tool.href;
+        link.textContent = tool.name;
+        list.append(link);
+      }
+      if (!list.childElementCount) list.textContent = 'No match. Try another task or format.';
+      list.scrollTop = 0;
+    };
+    field.addEventListener('input', update);
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && event.target === field && !event.isComposing) {
+        list.firstElementChild?.click();
+      }
+      if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+      event.preventDefault();
+      const active = list.querySelector('a:focus');
+      if (event.key === 'ArrowDown') (active ? active.nextElementSibling || field : list.firstElementChild)?.focus();
+      else (active ? active.previousElementSibling || field : list.lastElementChild)?.focus();
+    });
+    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => dialog.remove());
+    document.body.append(dialog);
+    update();
+    dialog.showModal();
+  }
+  if (trigger) {
+    trigger.hidden = false;
+    trigger.title = 'Find a tool (' + shortcut + ')';
+    if (document.querySelector('#homeSearch, #toolDirectorySearch')) trigger.removeAttribute('aria-haspopup');
+    trigger.addEventListener('click', showFinder);
+    document.addEventListener('keydown', event => {
+      if ((event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        showFinder();
+      }
+    });
+  }
   const search = document.getElementById('homeSearch');
   if (!search) return;
   const results = document.getElementById('homeMatches');
-  search.parentElement.hidden = false;
+  search.closest('.home-finder').hidden = false;
   search.addEventListener('input', () => {
     results.replaceChildren();
     if (!search.value.trim()) return;

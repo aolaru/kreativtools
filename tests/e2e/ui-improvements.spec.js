@@ -18,7 +18,7 @@ test('mobile directory starts with search, short breadcrumbs, and every category
   await page.goto('/tools/');
   expect(await page.locator('#toolDirectorySearch').evaluate((element) => element.getBoundingClientRect().top)).toBeLessThan(400);
   await expect(page.locator('.breadcrumbs')).toHaveText(/Home\s*\/\s*Tools/);
-  await expect(page.locator('.common-jobs-section')).not.toHaveAttribute('open', '');
+  await expect(page.locator('.category-grid .tool-card').first()).toBeInViewport();
   for (const [name, count] of [['PDF & Documents', 8], ['Images & Media', 14], ['Developer & QA', 6]]) {
     const filter = page.getByRole('button', { name, exact: true });
     const bounds = await filter.boundingBox();

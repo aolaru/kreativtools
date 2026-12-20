@@ -10,13 +10,13 @@ const compressPdf = path.join(fixturesDir, 'compress-sample.pdf');
 
 test('homepage routes users through one job-first decision path', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: /Get your files ready/i })).toBeVisible();
-  await expect(page.locator('.hero-actions a[href="#homeJobRouterTitle"]')).toBeVisible();
-  await expect(page.locator('.hero-actions a[href="/tools/"]')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'What do you need to do?' })).toBeVisible();
+  await expect(page.locator('#homeSearch')).toBeInViewport();
+  await expect(page.locator('#fileTarget')).toBeInViewport();
   await expect(page.locator('.job-router-card')).toHaveCount(6);
   await expect(page.locator('.job-router-card[href="/image/resize/"]')).toBeVisible();
-  await expect(page.locator('.home-panel').getByRole('link', { name: 'Open Tools Directory' })).toBeVisible();
-  await expect(page.locator('.home-panel').getByRole('link', { name: 'How browser tools work' })).toBeVisible();
+  await expect(page.locator('main').getByRole('link', { name: 'View all tools' })).toHaveAttribute('href','/tools/');
+  await expect(page.locator('main').getByRole('link', { name: 'How browser tools work' })).toBeVisible();
   await expect(page.locator('.tool-card')).toHaveCount(0);
 });
 

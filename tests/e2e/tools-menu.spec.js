@@ -40,6 +40,9 @@ test('keyboard toggle, escape and outside click work independently', async ({ pa
 test('touch opens a mobile category menu and navigates to a tool', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
   const page = await context.newPage(); await page.goto('http://127.0.0.1:4173/');
+  await expect(page.locator('nav.top-nav')).toBeHidden();
+  expect((await page.locator('.site-header').boundingBox()).height).toBeLessThanOrEqual(70);
+  await page.getByRole('button', {name:'Open navigation'}).tap();
   await page.getByRole('button', { name: 'Show PDF & Documents menu' }).tap();
   const menu = page.locator('#toolsMenu-pdf'); await expect(menu).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);

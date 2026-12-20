@@ -2,451 +2,451 @@
   "/about/": {
     "published": "2026-03-09",
     "modified": "2026-12-02",
-    "hash": "0013e15f61512f7b1430eca4a0a595ba6526d05fa531797dd86ec4c51f20f9de"
+    "hash": "d79bf5d6d2699217e84367c1b326b94f632f3211631d870ee1d527cd1c8e722e"
   },
   "/audio/": {
     "published": "2026-03-09",
     "modified": "2026-12-20",
-    "hash": "c6ef1424bce0ee2751a42347ed0b080c29071688771f419d67eaedc3cbdb51df"
+    "hash": "ae484ff0710802db42068b7636970273df0caff30d931cb82c0bc9e924ac1048"
   },
   "/audio/to-mp3/": {
     "published": "2026-03-08",
     "modified": "2026-12-02",
-    "hash": "16fee593f5767f2d18b67e6da248e2cde3248e3c0b7f9fca260aa7d2394be116"
+    "hash": "a7fb6c1c814e13d02a86b5168ee98a280e0096f46b208f97b1a5179ecd357f36"
   },
   "/audio/to-wav/": {
     "published": "2026-03-08",
     "modified": "2026-12-02",
-    "hash": "15ab8d0435ebe06b05bc444453bfac3a7c233bf98d525fd02183ee7c3c6e1afb"
+    "hash": "1aef6d117e20ca2ed2c15aa9598c2d0f6dc855d6cf6fb05c090ce998a1e2a93d"
   },
   "/audio/trim/": {
     "published": "2026-03-11",
     "modified": "2026-12-02",
-    "hash": "bf4e98b04ae5b2aabecbe08ee0cff571df967e7a39259361de574131330d8943"
+    "hash": "85c28ea8185ad9a16c91c0b6b863f6669f13eb9dde78eef3b853d57b778105a1"
   },
   "/audio/volume/": {
     "published": "2026-03-11",
     "modified": "2026-12-02",
-    "hash": "2ff1a2c907a8f97d984eb5b10d3f872eb1ecda4007fb1cf3e5bc9a451de5cbe8"
+    "hash": "8bc10edaa8ad43f33a417bd114e7e79d2b1c5ca472a01488a891dd39036a25a8"
   },
   "/changes/": {
     "published": "2026-03-09",
     "modified": "2026-12-02",
-    "hash": "3245de7a83c57cdf8406ec07d72d77f207caaf979e5abfcbde2f4ded49087a22"
+    "hash": "d965afca6d013be832fdb792b9b94790bcd17a7a2c52483edcdfeb09c278e3b9"
   },
   "/contact/": {
     "published": "2026-03-09",
     "modified": "2026-12-02",
-    "hash": "007dbc50611d7b1c01c102f8af70857d410c51328569a474661470fadbe3c717"
+    "hash": "4ddb98d4ffe89714ab592f78dc0aa5710a0a2e1d5ce9a41cc9326ea2e6de46b2"
   },
   "/file/csv-to-json/": {
     "published": "2026-03-11",
     "modified": "2026-12-20",
-    "hash": "fa63807014572486d5116e53c329a2376fabba1574f190f5890ccc0f4c9ff047"
+    "hash": "7786ef9d0ae3f6c64551d73b84900de60baaaa7f1ac564b9d64aa30e6b5e0ab6"
   },
   "/file/": {
     "published": "2026-03-09",
     "modified": "2026-12-20",
-    "hash": "162eeac2b7e0194d134e3b36168fe3b05c89d6985c62d500db0d6cfcce43d510"
+    "hash": "d40e7d9f395f6729b7ae058ed22b89b88ff168b7253eb88d47f1574bbd59e571"
   },
   "/file/json-to-csv/": {
     "published": "2026-03-11",
     "modified": "2026-12-20",
-    "hash": "7f010999dc78de9c020081a5cf0a4a7c09491d98acb99d4ce7e638f8a5ef39cc"
+    "hash": "2a6a7261a69ba84ab44d170e88880201b795d99d96ca51354a02a60cbe00a6d3"
   },
   "/file/xml-to-csv/": {
     "published": "2026-03-08",
     "modified": "2026-12-02",
-    "hash": "3bf1e6334758d52acc91bda3977406665a3765566585556f7239bd05a9ca2c9f"
+    "hash": "b6cf066509b93a42794850365e62f4fb7b1cb18761cb647b4f5cfdab1d630c78"
   },
   "/fonts/css-generator/": {
     "published": "2026-03-11",
     "modified": "2026-12-02",
-    "hash": "c66ba0519ed9f112bd9bbe33bfd17ad97df3657d0a6d623173c3f76126990158"
+    "hash": "f83d048255b3c8762e701be9ef893c6ad3b069bcb10f0085027781a65f113ff2"
   },
   "/fonts/": {
     "published": "2026-03-09",
     "modified": "2026-12-20",
-    "hash": "9799f029f03cb00a69e690149e3cc965924cc9b432a5ea6dbc4493169cbad19e"
+    "hash": "c96d9a787803c36c007a34c8f91318dd99d55656dd14eec4819871860691ce07"
   },
   "/fonts/preview/": {
     "published": "2026-03-11",
     "modified": "2026-12-02",
-    "hash": "07bb2a0565a76cffb766ffa6c9a0e4f756d6c8ea02d2327d78fee2697908a1ef"
+    "hash": "fffcdb9614c0087338cc130d573b2b987f5b194554d15dddeb4bc7cd79ebf2d9"
   },
   "/fonts/webfont-convert/": {
     "published": "2026-03-08",
     "modified": "2026-12-02",
-    "hash": "f8f83ca4a3cd28fa7ef8b93273e288091480cd686f39fb1b7d0cbcc8d3fa2122"
+    "hash": "90732ece4e74916357f4aaa9d5db69c5185f3fbef771b0bcca31f84c46e40c1a"
   },
   "/image/compress/": {
     "published": "2026-03-09",
     "modified": "2026-12-20",
-    "hash": "1fe7acd67f4b884ef348ef3e80b5221bde425061c2bce72fe8f51238afc57b1f"
+    "hash": "f42e6bfb119ea0a6f12fb2637ef5f0d76eecef9ad4336aea1bd766e008afb8b2"
   },
   "/image/crop/": {
     "published": "2026-03-22",
     "modified": "2026-12-20",
-    "hash": "1149f843826832b16bb9cc69c35085897daa257fd5956bf0268606d165edb7db"
+    "hash": "45149dcf80eb1cfae8dbb905fa41828135250d929722f7762760acf2e6cb1273"
   },
   "/image/": {
     "published": "2026-03-09",
     "modified": "2026-12-20",
-    "hash": "7e26fc0689355fd38b2298e6f83c92d2a13e55a0ea62030b4a76203e843847fb"
+    "hash": "472cd45dae45d7f4503d2c9b08287e5c208191828f37551e29194471b1504896"
   },
   "/image/resize/": {
     "published": "2026-03-07",
     "modified": "2026-12-20",
-    "hash": "75ad93378f8296785c342f38e381a14265127bf95f868ae4a24ce0e2c3b9868d"
+    "hash": "1832f181c62c2cef55707d91b6915c12b4304efa26fc1da31824a260e8a2bbb3"
   },
   "/image/to-webp/": {
     "published": "2026-03-09",
     "modified": "2026-12-02",
-    "hash": "1dd697d60aa50195224e594b28e490967646f421f7e95f9c7182783a738d2c56"
+    "hash": "07d99327b0c736c277b4a86c9563dc78ce5c8795d6d0ebef17e048aa597ee731"
   },
   "/": {
     "published": "2026-03-07",
     "modified": "2026-12-20",
-    "hash": "d2c051c61f06c10c1ef463cdd65b98829b87e311818b5921b19493c0b3631739"
+    "hash": "d643536e8f929689b08fe7db238ef40c720fa5beb195476772da15e49cba7934"
   },
   "/learn/choose-kreativ-workflows-or-single-tools/": {
     "published": "2026-03-13",
     "modified": "2026-12-02",
-    "hash": "6256a20b7c2a718726b13cbfa3cb17e11ab71b7aef37c21d891384458c65a19d"
+    "hash": "a1c361af0c2dc22415634e9551cf1387a515b4fe0c7c3378cf165a4c567bca3d"
   },
   "/learn/choosing-the-right-kreativ-tool/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "54ab3f7b593c4add8639ef8e31a76b2f299d5ac139de18f27593dc9550b8aaac"
+    "hash": "71cb822cae44b6ae1e65e578a8383ca601a34ffdcc58988b3035d075e5f3a276"
   },
   "/learn/clean-csv-before-import/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "1265cc7cfebe3040c8b0b039f29cb974d226249298771b669a727a604bd965f5"
+    "hash": "fa59aa163f31a40baa7ab668739466c35c86c0e98b063d201499e3ea90dd0e47"
   },
   "/learn/compress-images-for-faster-websites/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "f06e5a64eda38d87379f1b41ed817b9037a55456a392ac68c1c65c264cf12b25"
+    "hash": "47a7e0d306a22076319e138110eb114cc11c533f66f6940b6d369d7b00dd9ee4"
   },
   "/learn/compress-pdf-for-email/": {
     "published": "2026-03-13",
     "modified": "2026-12-02",
-    "hash": "d14d3c7a9146a5207ea473b746c5be5463547db99810aab828a95923d0c130da"
+    "hash": "3cffc2471dd8d2483c9fe5d703b24e4b17b898b941b29596c658ea8b2c5c9558"
   },
   "/learn/convert-otf-or-ttf-to-woff2/": {
     "published": "2026-03-13",
     "modified": "2026-12-02",
-    "hash": "4637e27feb2496e7d953dad37cc2e32c536691dc16fc7c8c7ad1157394b8e13a"
+    "hash": "224c146c4dc855fe6ff5604f952d226890bb5faeafade321770fcbda2da66581"
   },
   "/learn/convert-png-to-webp-without-obvious-quality-loss/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "a1137f25dac5e0a35a8f3505259a4efdceaeaf3f98307322ec8edb29479bff81"
+    "hash": "5840c70edbe23434aecfd4fe1676006b210399842715919918a5d6464ba0ff5d"
   },
   "/learn/convert-wav-to-mp3-and-choose-the-right-bitrate/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "8bdc5e69056789c8a2d4b58a3a069b0a5bb221e6cec58124f60e28754e5e0afe"
+    "hash": "94ef4e6d1409cc6bc9cdad4cfb89451ce38f7ac86f88cafbf9beba59f95f3209"
   },
   "/learn/crop-images-for-clean-thumbnails-and-social-posts/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "65fc760d7ea28ad1148a33f8f6662fc5bda41601152162a92c0f171f6648902e"
+    "hash": "ebabe0cf4a5e164950674b2ee0ae2ba4142217b52101165a5807953fd74af1a5"
   },
   "/learn/file-privacy-limits/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "1cdfd584b4db6ce0f9eb403235f4130f53947d79a84212e2934f454bff622c97"
+    "hash": "b6eded481e2b9dee758cd67f3716c452d79a5bf841e79ba235279c7e06ddb1fd"
   },
   "/learn/fill-and-sign-pdf-forms-without-upload-limits/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "71766cce8d3b3374bdbb96ec7c7aeed85ab68064b6f5563ed3b2a449f20d6400"
+    "hash": "ce65189cfc1b4bf11bfa7f8905416613bd2bd90af224daf5fffbdebfb4a4065b"
   },
   "/learn/font-display-css-choices/": {
     "published": "2026-03-13",
     "modified": "2026-12-02",
-    "hash": "c2f8bf8a93a2e2de2dc9db0e6f639b737f074280b226e23d26e09c12a90d03eb"
+    "hash": "ead9eee0ac2176eb454155e9d1611d0566edcecae51abd0a0c3e79010e6fe88a"
   },
   "/learn/font-licensing-checklist/": {
     "published": "2026-03-13",
     "modified": "2026-12-02",
-    "hash": "00c290e5a7ac7f2b849fc6ebfc99a5880dfd441058c1b78a84e3144d327ff7f8"
+    "hash": "d48a2117c43c269016a9efe54a0c7d51ad77a235d41f1394ea6114e04f74c54b"
   },
   "/learn/how-browser-based-file-tools-work/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "47f3496e7d6a1f5ebc07778db4204825f4c447577298bb774dcc671163b969bf"
+    "hash": "b17d629228ad604f3dbb8a7825c367ae85f53efac6fff596b43852a317f03b35"
   },
   "/learn/": {
     "published": "2026-03-08",
     "modified": "2026-12-02",
-    "hash": "bc082bc837b00c1efcbb847d18756557071001ab7ea8dcf0ed952587563530fb"
+    "hash": "47732f605022dc88cd7cea3b8860e3eed4b5acfa63be45778598e497822e5a88"
   },
   "/learn/json-to-csv-common-mistakes/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "869bdc8418b2a71cd3e7414532c3c62a4aaeb56d4b95e5bad471f663e18ef0a8"
+    "hash": "afd6934f891c8b2d4f6a3482727dca55dafff336d135a55c34704958d7d1fd3b"
   },
   "/learn/merge-pdf-files-in-order/": {
     "published": "2026-03-13",
     "modified": "2026-12-02",
-    "hash": "55fd948cd9b3a554f4f09de87296bb313d7d6e0189fe2fb27ed7c614e42aaeec"
+    "hash": "add07b521158ca35a5fbf42b038fae9a64ee161367fcc973b73152ecbf75e21e"
   },
   "/learn/organize-pdf-handoff-files-before-sending/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "9c01a614b86d6ab6ea8da97f9e80353dae7f2a301e130d0fc755cf0415dfaec1"
+    "hash": "9543bb9810b3343ee9e09a76addf1fbec39031abd5d12359fcd4a02715708204"
   },
   "/learn/prepare-a-sendable-pdf-in-kreativ-workflows/": {
     "published": "2026-03-13",
     "modified": "2026-12-02",
-    "hash": "2d7e411064e1a119f86cb6bd24eeeadfeed2b1ff903aa61ee26d7f7c33ea97f9"
+    "hash": "aa7041f0a9f6243f43a74e067bb02ecc5e42e3aef745929fb2f2a522479d7ef2"
   },
   "/learn/prepare-pdfs-for-email-without-breaking-layout/": {
     "published": "2026-03-13",
     "modified": "2026-12-02",
-    "hash": "4c773e6b5fbc1bd6fa538d057ce1232841802f3983c09e2597196935610afc08"
+    "hash": "57de1686adca23f3c853bbb8b08f4ae4fe5119d4158ddd7910f5eab652c6060e"
   },
   "/learn/prepare-webfonts-for-fast-frontend-delivery/": {
     "published": "2026-03-13",
     "modified": "2026-12-02",
-    "hash": "623a75340b2b1ded9535b206f0eb35a4655d0a7f594cfd79f56018a8d2c653fd"
+    "hash": "3c9fb23d483412012c4a1a590f9081e37f44a1b8fb8c7b44c5577c3fbfcddd05"
   },
   "/learn/resize-before-compressing-images/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "126f74baccc99dc87294268ba5f113d40e5a8623d9519074b02cb22b19088a6f"
+    "hash": "b09e64879c2c37f56438f5d89a34df4495bfdbf0f2f458b41743060d8663769c"
   },
   "/learn/resize-images-for-shopify-or-woocommerce/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "5df98c734e85d51047b2dc5fa1bd432201f16011b0b2399ff64cf11774d7e172"
+    "hash": "508dde109243026b6511cf4b088d0e904fb3033c6bf5d38e392c862251fbf6b9"
   },
   "/learn/save-time-with-kreativ-workflows-defaults/": {
     "published": "2026-03-13",
     "modified": "2026-12-02",
-    "hash": "5fce23e4995d46cb2ac7444fdec28fbd2247acf6ad9b031c278a5d71ec6a66c2"
+    "hash": "173efabf808985592ad029f3b4214c84661c33fe28430080f30de38c51c47078"
   },
   "/learn/split-pdf-pages-without-rebuilding-document/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "4a6ec5b504959c353cb7df61cdd58c3c27305c664b13f14c4d15ed31d9ce4530"
+    "hash": "024546bf3ccc0025e606bd519760a683c3c7ec5cd8f5bd45a85430d077d19685"
   },
   "/learn/trim-video-clips-for-email-and-social/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "9516e390deedc52cf1b98cec82f2dc9656ff19f0863d3117e051872108656ed6"
+    "hash": "c3bbc5ad26570dd732cb079b18842cc325f32c795f1c4737c36ca2feca3b6ff8"
   },
   "/learn/update-labels/": {
     "published": "2026-03-07",
     "modified": "2026-12-02",
-    "hash": "f8338e607686ae5b74bfce6318477b39046a067fc688e2259f2f117cb65ec8dd"
+    "hash": "e7cdfa8f0851f3b588a7d59cffd817c4e0d63b9525bb92520593c5a2f21c6720"
   },
   "/learn/use-kreativ-workflows-audio-delivery-for-shareable-audio/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "137dcea0f23a45997f7bb40f2e9906405d57be94f8423da5cf80bfc25ec3fccf"
+    "hash": "8503b534ca514b3a2dd1a2fab5d93e494fd155ab6d0c8053a693e398d0959852"
   },
   "/learn/use-kreativ-workflows-image-prep-for-web-ready-images/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "f6ddcb3c0306dd26adf3b9d48aeb67903d75d7c4a4b400f3aa13eac76059496c"
+    "hash": "721c7952736d16c9eb602dc059a2f9009619c362813bc28d4a32ff9b09e89aba"
   },
   "/learn/video-thumbnail-best-practices/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "03d7d4e376a530dbd6ff2938b792800c2150934a28fdf782b9ff4bb7bc181c38"
+    "hash": "0a08db9712fc06327e881b22794fa81351c6cbc28c64f902b7a1e2bc81494c4c"
   },
   "/learn/webm-vs-mp4-for-browser-video/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "98114e1a9fc3bdf85b1371a5041db4f875827e1f90723a3d357e6cdfa9be8763"
+    "hash": "c0d72915440c2c868eed78d90ee9b2a964b92431a62d31b140cd13b5438f0a2e"
   },
   "/learn/what-are-kreativ-workflows/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "57dfa35fe7aa9b5883d5bb694dcf133b4cbd3861442b5cc5128e305361f27f80"
+    "hash": "45d1f784b4815bd8c6ee8b0bf5c201068e51825a4686a65829d537c2f874fb13"
   },
   "/learn/when-pdf-compression-does-not-help/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "a146f9a8b02d59c324c936475264400fe48a432dfa8c71103ffee79d28e7c5df"
+    "hash": "08bddfd9264a426801f8c46abd0d13a1957e06bdf91547c803faad8daa773ca7"
   },
   "/learn/woff2-vs-woff-font-formats/": {
     "published": "2026-03-13",
     "modified": "2026-12-02",
-    "hash": "6ea6bfb9ead8d6d8ecfb5025245b6a1010f546475d2e35ac710e7b70aedbe6fc"
+    "hash": "a953d29baae1842eef299eed400ea8359a3d16864d8efb0cb724dd8bd41945b8"
   },
   "/learn/xml-export-troubleshooting/": {
     "published": "2026-03-19",
     "modified": "2026-12-02",
-    "hash": "9aabb11da1949d7bbf0374c46b4bfe909af3ce4a452c2c0ad5dcf0628a458277"
+    "hash": "70b337b0eab373b4a07165c8285022e7a54e5a3862833dff6792461c37d82a44"
   },
   "/pdf/compress/": {
     "published": "2026-03-09",
     "modified": "2026-12-02",
-    "hash": "879b557bafa37a6ec7829fec7006ed896e8356ceb91f442442fa3db4f764de9e"
+    "hash": "4faf0234a9a682805fae5da637ef171c2b4dde9ff28021690ffef219ebd2375b"
   },
   "/pdf/fill-sign/": {
     "published": "2026-04-24",
     "modified": "2026-12-20",
-    "hash": "4f865584cac8a3c24254e704ee5cdcdaea862e000cda32eeb012f014415782de"
+    "hash": "3620f07dc6d1b23b7f0234b9211a395f5afb7798fb82c7914583eb497380cf04"
   },
   "/pdf/image-to-pdf/": {
     "published": "2026-03-09",
     "modified": "2026-12-20",
-    "hash": "44f98ef1946ed1db49e1e4cca4591dbf24a04cee2f54b2ce5431d893cc554030"
+    "hash": "15b6abbe5c1b7f89f517d8030481ec22182cb6a358e481af14fec521bc230069"
   },
   "/pdf/": {
     "published": "2026-03-09",
     "modified": "2026-12-20",
-    "hash": "4879c8e7ac2f98189a92ae7cfef44dc8155011addb99f7c69e453dc5165d6392"
+    "hash": "c5cc2b8b0a21e551b003ba68a5d95a652ce5cb18de9c09adb6aa7945e4a7fe31"
   },
   "/pdf/merge/": {
     "published": "2026-03-09",
     "modified": "2026-12-02",
-    "hash": "2edf85bcbfeea01ee59b3633b722a30f0bbc7009f15ae56ad1d95678d2984b88"
+    "hash": "3c4a6765e4df27076f05ec7d099eb880a6d1f12558949301953e7f980f345e1c"
   },
   "/pdf/split/": {
     "published": "2026-03-23",
     "modified": "2026-12-02",
-    "hash": "9aedf5bdd5957760f2018e309ce2e22aabad52622bf05102c9fe086406223d80"
+    "hash": "d3c5f5e476c8bfdb8e3336fdb149b6ec729efaec558b1eafc66854e18716732c"
   },
   "/pdf/to-docx/": {
     "published": "2026-04-30",
     "modified": "2026-12-02",
-    "hash": "9c4d77d8246343c4818e205d5d3f21bfe70e494047bc8aed945752189f6859aa"
+    "hash": "7714c82e48c5e82298bf6408f5143f0a7484a3b9ea49cf51dcf2783a95e2ff45"
   },
   "/privacy/": {
     "published": "2026-03-09",
     "modified": "2026-12-20",
-    "hash": "89c4a2be87935d997f5197332ecbbe698c7042f70b783976cff26f910f93b59a"
+    "hash": "154ef0b8ba7c6cc62dde2bf804e3d202d682733b8e6c85f912f135f2cb344d3a"
   },
   "/terms/": {
     "published": "2026-03-09",
     "modified": "2026-12-02",
-    "hash": "0abdaaf74226adb3cb6f993af288ec87a943e952fe45ba07fb05abfa64543eb3"
+    "hash": "1a3d7ce06e8255fc95d1eccc989a0285148739d9060c9c4e0a2c06528c2a303b"
   },
   "/tools/": {
     "published": "2026-03-09",
     "modified": "2026-12-20",
-    "hash": "f393f932413b3504c9a79bcac790dcfd258a03032a930686f2bfcbba0e3968d7"
+    "hash": "14b4132b946b17a7ec04e0caea5e717341b2aa063acd621d426f6f8ce13e1f1b"
   },
   "/video/convert-webm/": {
     "published": "2026-03-08",
     "modified": "2026-12-02",
-    "hash": "4c454e5cedc9ba8874b18c81e961e522466063a09075483286939dccb6ddda3c"
+    "hash": "b298fff56675442689abd216c05057a6671540a2ead766136822d08d67dc83b7"
   },
   "/video/": {
     "published": "2026-03-09",
     "modified": "2026-12-20",
-    "hash": "41f6ac10e891a037e1cadec30bd7cf2376438d667155dd3343e6945e00e5ea80"
+    "hash": "def0db7a5e0da786714dee91bbb7ab678d0ab4442d181482f5c1fcf20e5e2d87"
   },
   "/video/thumbnail/": {
     "published": "2026-03-08",
     "modified": "2026-12-02",
-    "hash": "2eb58982f2561f060dc4d60f102d5d2792c71a2c2a31843cd3c49ab707d1c8b9"
+    "hash": "3915f778ba475ee806cd155b3a97888006bb211d161b1e4438158c791b1e5a68"
   },
   "/video/trim/": {
     "published": "2026-03-11",
     "modified": "2026-12-02",
-    "hash": "e889259dc74a227b8bbbb124a7fd3ce0a03fa2717d7493e6fa0da63b19af373a"
+    "hash": "60720a335b1b438c504e0ab6c2571df42031771ab20d1a491393c9a48a9dd99a"
   },
   "/workflows/audio-delivery/": {
     "published": "2026-03-31",
     "modified": "2026-12-02",
-    "hash": "d443ffb5f536fad15c634d8279323b9f3d04a0461b70c36db9fe50adc87e1a71"
+    "hash": "70c0486a9fef7c0ac0071872f418975f8e078e870aedfc549388ddfdbf370d66"
   },
   "/workflows/image-prep/": {
     "published": "2026-03-26",
     "modified": "2026-12-02",
-    "hash": "aa3c165e46ed7e1f7d3562f800460609b32c90a043997f1b7f89565d67c55aad"
+    "hash": "44c7701447a981073d78da68c660633c48d2d29cae2962501b6593d6a096fa14"
   },
   "/workflows/": {
     "published": "2026-03-26",
     "modified": "2026-12-02",
-    "hash": "361d1a28c56de64d08c9df6094f6f33c37a1a7d1de51b07eaabc9c91199c88fa"
+    "hash": "971ca839500dcd4c7fa7d48fa15e83e09ac494698f49c7a8c7501c866d1a94ee"
   },
   "/workflows/pdf-delivery/": {
     "published": "2026-03-26",
     "modified": "2026-12-02",
-    "hash": "3724217d165ce4c26202468c6cec0c84f45d2d7506736bf01fd071f5ce0f4296"
+    "hash": "0c8a23aafe96bac9e87f2ae3a4143e3cd0be7f842213e13d734bc7a2aae29080"
   },
   "/pdf/organize/": {
     "published": "2026-10-28",
     "modified": "2026-12-02",
-    "hash": "3b26d0b1ee5d89591afe32198835f3825f4371040e6b02e0d592b34d9ab8e77a"
+    "hash": "e1c4c0e29f04c0c6b5bb143b91b953f1fb5090f22a3136e723be58b633b63320"
   },
   "/pdf/to-images/": {
     "published": "2026-10-28",
     "modified": "2026-12-02",
-    "hash": "74005bdd673e067865f960b2213e90adebece09ebcd7b891d79f1838f72c2822"
+    "hash": "65a7fe9ded77f1ab2b028cfb7c97794820027b74dc36e4a51e2f81dd8f9f3f4a"
   },
   "/file/json-validator/": {
     "published": "2026-11-11",
     "modified": "2026-12-02",
-    "hash": "7ce947b818f42366f29f778459956a447d8ca931312078593059efe721583e45"
+    "hash": "e387c542c63c45bcff5b6703c300e9c55abc5a812877a3e2753aceaca46b610a"
   },
   "/resources/sample-files/archives/": {
     "published": "2026-11-18",
     "modified": "2026-12-02",
-    "hash": "e9e7d3337b6b0dd0f14057fc839654259557f642fe15d7a0d237f3bee46d88c8"
+    "hash": "60ed4671abaa21738bdd82cc34153266b4958a487286e8a0a5bac636dbd05895"
   },
   "/resources/sample-files/audio-video/": {
     "published": "2026-11-18",
     "modified": "2026-12-02",
-    "hash": "750dcec44d391c329fe0e57a059f199faaab8412988b5f99ab4cefe552a2b157"
+    "hash": "9db1a45974a24a2e2668379d39b43ced56d6a4eafcaa6f06f3904347f6ee3007"
   },
   "/resources/sample-files/data/": {
     "published": "2026-11-18",
     "modified": "2026-12-02",
-    "hash": "3f8d578432c075874cc4352f67dbb63099d4d33384d6f0b935282a2b255844ff"
+    "hash": "b5da9cc90a9052441081cfe3c5ad838e74d2c63bbc7d487a767d1d0344369b3c"
   },
   "/resources/sample-files/documents/": {
     "published": "2026-11-18",
     "modified": "2026-12-02",
-    "hash": "ea465f22b8681f7e52da34d495999d36ce8bd3fe6906abafb264662808460d89"
+    "hash": "218b996e1b8042ccc06d6fb2335b10d6fd9703add4326a81f8cec45f21411800"
   },
   "/resources/sample-files/images/": {
     "published": "2026-11-18",
     "modified": "2026-12-02",
-    "hash": "e512b208eee87da1a73a9be9a0826ffe6f010edbe10d329c2eb68006eb48fa61"
+    "hash": "7587b5acaa6ada51890ae90fa1ff85f6648a16d6b988f243e0c4c78f51901b35"
   },
   "/resources/sample-files/": {
     "published": "2026-11-18",
     "modified": "2026-12-02",
-    "hash": "1f7766c2b8c29db86da9ef7d2dbc324222ba0955e4e34495bddef7ee76588a65"
+    "hash": "64d6fc8851ee14565c0ae700f64efe0b7ef0af5c430db7a80f0a4189ef87360d"
   },
   "/resources/sample-files/pdf/": {
     "published": "2026-11-18",
     "modified": "2026-12-02",
-    "hash": "de3b7c0f87ba7b6545b45d03ce32f5224d278079443a360f73055d0162584f83"
+    "hash": "37c6458dca18efc02739113d6d557434e22ce3859dea7b0c15af316a5edb7efd"
   },
   "/resources/sample-files/pro/": {
     "published": "2026-11-18",
     "modified": "2026-12-02",
-    "hash": "c259ebe337f7141c09e0c2b1aec3d04111bf264fd37248d0da2fd44c5f7eac3f"
+    "hash": "7f6dd8520c39babb0ef990f17aee4370932797b05e87c10a553641647aa226e9"
   },
   "/offline-app/": {
     "published": "2026-11-19",
     "modified": "2026-12-02",
-    "hash": "624a71ac038291d8137c1e4fdeec5a6fdf9d6045903c0319819f80667271da4b"
+    "hash": "23b22790861188a3cb2d0a5301a5bdb45633d5237866e665e7c074af28467d4f"
   },
   "/offline-converters-pro/": {
     "published": "2026-11-21",
     "modified": "2026-12-02",
-    "hash": "5a3e2a53f8344255819cc619c2665c08f126b5f0eed84c9175fbf0535f749401"
+    "hash": "4eeb48f23029851bd3f9adfe1ca8155e3fcec564cae25ed4d1fc860d9cb0151f"
   },
   "/file/xml-validator/": {
     "published": "2026-12-01",
     "modified": "2026-12-02",
-    "hash": "684cd45683655861eec1ac65855fe5f80340dc03f7747666498ae8d7320621be"
+    "hash": "5829163724d2419bddbde488f235ab3b655a4d3777dea6cac7ffbc3dce5c0956"
   },
   "/file/base64/": {
     "published": "2026-12-01",
     "modified": "2026-12-02",
-    "hash": "f25ae39775d530b97dde6760d0606933faa5a2b32c0b4c63570625e991be11b4"
+    "hash": "e29fdc74815a7bd7ed0799993667898c4ef849f5f229f12f7120de53826635a0"
   }
 }

@@ -30,10 +30,8 @@ test('main pages load and keep primary navigation in the expected order', async 
     await expect(page.locator('nav.top-nav')).toBeVisible();
     const labels = await page.locator('nav.top-nav > a, nav.top-nav .tools-nav-trigger > a').allTextContents();
     const normalized = labels.map((label) => label.trim());
-    expect(normalized).toEqual(['PDF & Documents', 'Images & Media', 'Developer & QA', 'QA', 'Learn']);
-    expect(normalized[normalized.length - 1]).toBe('Learn');
-    expect(normalized).toContain('Learn');
-    expect(normalized.indexOf('QA')).toBe(normalized.indexOf('Learn') - 1);
+    expect(normalized).toEqual(['PDF & Documents', 'Images & Media', 'Developer & QA', 'QA', 'Learn', 'Offline']);
+    await expect(page.locator('nav.top-nav').getByRole('link', {name:'Offline',exact:true})).toHaveAttribute('href','/tools/#offlineToolkitTitle');
   }
 });
 

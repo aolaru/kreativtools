@@ -7,7 +7,6 @@ const TOOL_EXPORTS = require('./tool-exports');
 const {
   FOOTER_SECTIONS,
   JOB_PATHS,
-  JOB_ROUTER_VARIANTS,
   SITE_URL,
 } = require('./site-content');
 
@@ -105,6 +104,7 @@ const NAV_ITEMS = [
   { label: 'Developer & QA', href: '/tools/#dataTools', key: 'data', icon: 'fa-code', categories: ['File Tools'] },
   { label: 'QA', href: '/resources/sample-files/', key: 'qa', icon: 'fa-flask' },
   { label: 'Learn', href: '/learn/', key: 'learn', icon: 'fa-book-open' },
+  { label: 'Offline', href: '/tools/#offlineToolkitTitle', key: 'offline', icon: 'fa-download' },
 ];
 
 function escapeAttr(value) {
@@ -410,6 +410,7 @@ function buildHead({ title, description, route, prefix }) {
   const robots = robotsForRoute(route);
   const structuredData = buildStructuredData({ title, description, route });
   const toolPage = isToolRoute(route) && !route.startsWith('/workflows/');
+  const finder = route === '/' || route === '/tools/' ? '' : `\n  <script src="${prefix}tool-finder.js" defer></script>`;
   const sessions = (toolPage || route === '/' || route === '/tools/')
     ? `\n  <script src="${prefix}saved-tools.js" defer></script>` : '';
   const transfers = (toolPage || route === '/')
@@ -443,7 +444,7 @@ function buildHead({ title, description, route, prefix }) {
   <link rel="stylesheet" href="${prefix}vendor/fontawesome/css/all.min.css" />
   <link rel="stylesheet" href="${prefix}styles.css" />
   ${structuredData}
-  <script src="${prefix}cloudflare-analytics.js" defer></script>${sessions}${transfers}
+  <script src="${prefix}cloudflare-analytics.js" defer></script>${finder}${sessions}${transfers}
 </head>`;
 }
 
@@ -480,24 +481,22 @@ function buildHeader(route) {
       <div class="brand-copy"><strong>Kreativ Tools</strong></div>
     </a>
 
-    <nav class="top-nav" aria-label="Primary">
+    <nav id="primaryNav" class="top-nav" aria-label="Primary">
 ${navLinks}
     </nav>
 
     <div class="header-actions">
+      <button id="quickSearch" type="button" class="icon-toggle" aria-label="Find a tool" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" hidden><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
       <button id="shareButton" type="button" class="icon-toggle" aria-label="Share this page" title="Share this page"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></button>
       <button id="themeToggle" type="button" class="icon-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+      <button id="navToggle" type="button" class="icon-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav" hidden><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
     </div>
   </header>`;
 }
 
 function buildBreadcrumbNav(route, title) {
   const data = breadcrumbData(route, title).itemListElement;
-  if (data.length < 2) {
-    return `<nav class="breadcrumbs breadcrumbs-home" aria-label="Breadcrumb">
-    <span aria-current="page">Kreativ Tools</span>
-  </nav>`;
-  }
+  if (data.length < 2) return '';
   const links = data.map((item, index) => {
     const label = escapeHtml(item.name);
     if (index === data.length - 1) return `<span aria-current="page">${label}</span>`;
@@ -561,26 +560,17 @@ ${listMarkup(FOOTER_SECTIONS.company)}
 }
 
 function buildJobRouter(variantKey) {
-  const variant = JOB_ROUTER_VARIANTS[variantKey];
-  if (!variant) return null;
-
-  const cards = JOB_PATHS.slice(0, variant.limit || JOB_PATHS.length).map((job) => {
-    const featured = job.featured ? ' is-featured' : '';
-    const tags = job.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('');
-    return `        <a class="job-router-card${featured}" href="${job.href}">
-          <span class="job-router-label"><i class="fa-solid ${job.icon}" aria-hidden="true"></i>${escapeHtml(job.label)}</span>
-          <strong>${escapeHtml(job.title)}</strong>
-          <span>${escapeHtml(job.description)}</span>
-          <span class="job-router-tags">${tags}</span>
-        </a>`;
-  }).join('\n');
-
-  return `<!-- job-router:start ${variantKey} -->
-    <section class="home-section job-router-section" aria-labelledby="${variantKey}JobRouterTitle">
-      <div class="home-section-heading">
-        <p class="eyebrow">${escapeHtml(variant.eyebrow)}</p>
-        <h2 id="${variantKey}JobRouterTitle">${escapeHtml(variant.title)}</h2>
-        <p>${escapeHtml(variant.description)}</p>
+  if (variantKey !== 'home') return null;
+  const cards = JOB_PATHS.map(job => `        <a class="job-router-card" href="${job.href}">
+          <span class="shortcut-icon" aria-hidden="true"><i class="fa-solid ${job.icon}"></i></span>
+          <span><strong>${escapeHtml(job.title)}</strong><small>${escapeHtml(job.description)}</small></span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </a>`).join('\n');
+  return `<!-- job-router:start home -->
+    <section class="job-router-section" aria-labelledby="homeJobRouterTitle">
+      <div class="shortcut-heading">
+        <h2 id="homeJobRouterTitle">Popular tools</h2>
+        <a href="/tools/">View all tools <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
       <div class="job-router-grid">
 ${cards}

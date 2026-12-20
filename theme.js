@@ -249,6 +249,10 @@
   };
 
   const setupToolsMenu = () => {
+    const primary = document.getElementById('primaryNav');
+    const navButton = document.getElementById('navToggle');
+    if (!primary || !navButton) return;
+    const compact = matchMedia('(max-width: 1160px)');
     const menus = Array.from(document.querySelectorAll('[data-tools-nav]')).map((nav) => ({
       nav, toggle: nav.querySelector('.tools-menu-toggle'), menu: nav.querySelector('.tools-menu'), timer: null,
     })).filter(({ toggle, menu }) => toggle && menu);
@@ -260,22 +264,45 @@
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', `${open ? 'Hide' : 'Show'} ${nav.dataset.menuLabel} menu`);
     };
+    const showNav = (open) => {
+      menus.forEach(entry => setOpen(entry, false));
+      primary.hidden = compact.matches && !open;
+      navButton.hidden = !compact.matches;
+      navButton.setAttribute('aria-expanded', String(open));
+      navButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      navButton.firstElementChild.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    };
+    showNav(false);
+    compact.addEventListener('change', () => showNav(false));
+    navButton.addEventListener('click', () => {
+      showNav(primary.hidden);
+      if (!primary.hidden) primary.querySelector('a').focus({ preventScroll: true });
+    });
+    primary.addEventListener('click', event => {
+      if (event.target.closest('a')) showNav(false);
+    });
+    document.addEventListener('focusin', event => {
+      if (compact.matches && !primary.hidden && !primary.contains(event.target) && !navButton.contains(event.target)) showNav(false);
+    });
     menus.forEach((entry) => {
       const { nav, toggle, menu } = entry;
       toggle.hidden = false;
       toggle.addEventListener('click', () => setOpen(entry, menu.hidden));
-      nav.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') setOpen(entry, true); });
+      nav.addEventListener('pointerenter', (event) => { if (!compact.matches && event.pointerType === 'mouse') setOpen(entry, true); });
       nav.addEventListener('pointerleave', (event) => {
-        if (event.pointerType === 'mouse') entry.timer = setTimeout(() => { if (!nav.contains(document.activeElement)) setOpen(entry, false); }, 200);
+        if (!compact.matches && event.pointerType === 'mouse') entry.timer = setTimeout(() => { if (!nav.contains(document.activeElement)) setOpen(entry, false); }, 200);
       });
-      nav.addEventListener('focusout', () => setTimeout(() => { if (!nav.contains(document.activeElement) && !nav.matches(':hover')) setOpen(entry, false); }, 0));
+      nav.addEventListener('focusout', () => setTimeout(() => { if (!compact.matches && !nav.contains(document.activeElement) && !nav.matches(':hover')) setOpen(entry, false); }, 0));
     });
     document.addEventListener('click', (event) => {
+      if (navButton.contains(event.target)) return;
+      if (compact.matches && !primary.contains(event.target)) showNav(false);
       menus.forEach((entry) => { if (!entry.nav.contains(event.target)) setOpen(entry, false); });
     });
     document.addEventListener('keydown', (event) => {
       const open = menus.find((entry) => !entry.menu.hidden);
       if (event.key === 'Escape' && open) { setOpen(open, false); open.toggle.focus(); }
+      else if (event.key === 'Escape' && compact.matches && !primary.hidden) { showNav(false); navButton.focus(); }
     });
   };
 

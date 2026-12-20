@@ -44,7 +44,7 @@
       <div class="brand-copy"><strong>Kreativ Tools</strong></div>
     </a>
 
-    <nav class="top-nav" aria-label="Primary">
+    <nav id="primaryNav" class="top-nav" aria-label="Primary">
       <div class="tools-nav" data-tools-nav data-menu-label="PDF &amp; Documents"><div class="tools-nav-trigger"><a href="/tools/#imagePdfTools"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>PDF &amp; Documents</span></a><button class="tools-menu-toggle" type="button" aria-label="Show PDF &amp; Documents menu" aria-expanded="false" aria-controls="toolsMenu-pdf" hidden><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div><div class="tools-menu" id="toolsMenu-pdf" hidden><div class="tools-menu-grid"><section class="tools-menu-group"><h2>PDF</h2><ul><li><a href="/pdf/image-to-pdf/">Image to PDF</a></li><li><a href="/pdf/to-docx/">PDF Text to DOCX</a></li><li><a href="/pdf/fill-sign/">PDF Fill &amp; Sign</a></li><li><a href="/pdf/split/">PDF Split</a></li><li><a href="/pdf/merge/">PDF Merge</a></li><li><a href="/pdf/compress/">PDF Compress</a></li><li><a href="/pdf/organize/">PDF Page Organizer</a></li><li><a href="/pdf/to-images/">PDF to Images</a></li></ul></section></div><a class="tools-menu-all" href="/tools/">View all tools <span aria-hidden="true">&rarr;</span></a></div></div>
       <div class="tools-nav" data-tools-nav data-menu-label="Images &amp; Media"><div class="tools-nav-trigger"><a href="/tools/#mediaFontTools"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Images &amp; Media</span></a><button class="tools-menu-toggle" type="button" aria-label="Show Images &amp; Media menu" aria-expanded="false" aria-controls="toolsMenu-media" hidden><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div><div class="tools-menu" id="toolsMenu-media" hidden><div class="tools-menu-grid"><section class="tools-menu-group"><h2>Images</h2><ul><li><a href="/image/crop/">Image Crop</a></li><li><a href="/image/compress/">Image Compress</a></li><li><a href="/image/resize/">Image Resize &amp; Convert</a></li><li><a href="/image/to-webp/">Image to WebP</a></li></ul></section>
 <section class="tools-menu-group"><h2>Audio</h2><ul><li><a href="/audio/to-wav/">Audio to WAV</a></li><li><a href="/audio/to-mp3/">Audio to MP3</a></li><li><a href="/audio/trim/">Audio Trim</a></li><li><a href="/audio/volume/">Audio Volume Booster</a></li></ul></section>
@@ -53,135 +53,103 @@
       <div class="tools-nav" data-tools-nav data-menu-label="Developer &amp; QA"><div class="tools-nav-trigger"><a href="/tools/#dataTools"><i class="fa-solid fa-code" aria-hidden="true"></i><span>Developer &amp; QA</span></a><button class="tools-menu-toggle" type="button" aria-label="Show Developer &amp; QA menu" aria-expanded="false" aria-controls="toolsMenu-data" hidden><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div><div class="tools-menu" id="toolsMenu-data" hidden><div class="tools-menu-grid"><section class="tools-menu-group"><h2>Data</h2><ul><li><a href="/file/base64/">Base64 Encoder and Decoder</a></li><li><a href="/file/xml-validator/">XML Validator and Formatter</a></li><li><a href="/file/json-validator/">JSON Validator and Formatter</a></li><li><a href="/file/xml-to-csv/">XML to CSV</a></li><li><a href="/file/json-to-csv/">JSON to CSV</a></li><li><a href="/file/csv-to-json/">CSV to JSON</a></li></ul></section><section class="tools-menu-group"><h2>QA resources</h2><p class="tools-menu-resources"><a href="/resources/sample-files/">Sample files</a></p></section></div><a class="tools-menu-all" href="/tools/">View all tools <span aria-hidden="true">&rarr;</span></a></div></div>
       <a href="/resources/sample-files/"><i class="fa-solid fa-flask" aria-hidden="true"></i><span>QA</span></a>
       <a href="/learn/"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Learn</span></a>
+      <a href="/tools/#offlineToolkitTitle"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Offline</span></a>
     </nav>
 
     <div class="header-actions">
+      <button id="quickSearch" type="button" class="icon-toggle" aria-label="Find a tool" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" hidden><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
       <button id="shareButton" type="button" class="icon-toggle" aria-label="Share this page" title="Share this page"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></button>
       <button id="themeToggle" type="button" class="icon-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+      <button id="navToggle" type="button" class="icon-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav" hidden><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
     </div>
   </header>
 
-  <nav class="breadcrumbs breadcrumbs-home" aria-label="Breadcrumb">
-    <span aria-current="page">Kreativ Tools</span>
-  </nav>
-
-  <main class="container">
-    <section class="hero hero-home">
-      <div class="hero-home-copy">
-        <p class="eyebrow">Free Browser Tools</p>
-        <h1>Get your files ready, right in your browser.</h1>
-        <p>Find a tool by task or choose a file for suggestions. No account required.</p>
-        <div class="home-finder" role="search" aria-label="Find a tool" hidden>
-          <input id="homeSearch" class="tool-directory-search" type="search" placeholder="Try merge PDF or validate JSON" aria-label="Search tools" autocomplete="off" />
-          <div id="homeMatches" aria-live="polite"></div>
+  <main class="container home-workbench">
+    <section class="hero-home" aria-labelledby="homeHeading">
+      <h1 id="homeHeading">What do you need to do?</h1>
+      <p class="home-privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i> Files stay on your device. No account needed.</p>
+      <div class="home-finder" role="search" aria-label="Find a tool" hidden>
+        <div class="finder-field">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="homeSearch" type="search" placeholder="Search tools or describe a task..." aria-label="Search tools" autocomplete="off" />
+          <kbd data-search-key aria-hidden="true">Ctrl K</kbd>
         </div>
-        <div class="hero-actions">
-          <a class="primary header-link" href="#homeJobRouterTitle">Choose a tool</a>
-          <a class="ghost header-link" href="/tools/">Browse all tools</a>
-        </div>
+        <div id="homeMatches" aria-live="polite"></div>
       </div>
-
-      <aside class="hero-rail" aria-label="File suggestions and offline use">
-        <section id="fileRouter" aria-label="Find tools for your files" hidden>
-          <input type="file" id="homeFiles" multiple aria-label="Upload file" hidden aria-label="Choose local files" />
-          <button type="button" class="file-target" id="fileTarget">
-            <i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i>
-            <strong>Drop files here</strong>
-            <span>or choose files</span>
-          </button>
-          <p id="fileSummary" role="status">PDFs, images, media, fonts, JSON, XML or CSV. Files stay on this device.</p>
-          <div id="fileSuggestions"></div>
-          <button type="button" class="ghost" id="forgetFiles" hidden>Clear selection</button>
-        </section>
-        <div class="hero-rail-card">
-          <p class="hero-rail-label">Private by design</p>
-          <h2>Your files stay in your browser.</h2>
-          <p>Tools process files on your device. Need to work without internet? <a href="/tools/#offlineToolkitTitle">Get the offline toolkit</a> for free, or explore <a href="/offline-converters-pro/">Offline Converters PRO</a>.</p>
-        </div>
-      </aside>
+      <section id="fileRouter" aria-label="Find tools for your files" hidden>
+        <input type="file" id="homeFiles" multiple aria-label="Upload file" hidden aria-label="Choose local files" />
+        <button type="button" class="file-target" id="fileTarget">
+          <span class="file-stack" aria-hidden="true">
+            <i class="fa-solid fa-image"></i><i class="fa-solid fa-code"></i><i class="fa-solid fa-file-arrow-up"></i>
+          </span>
+          <span class="drop-copy"><strong>Drop files here</strong><span>See which tools work with your files.</span></span>
+          <span class="choose-files">Choose files</span>
+        </button>
+        <p id="fileSummary" role="status">PDFs, images, audio, video, fonts and data files</p>
+        <div id="fileSuggestions"></div>
+        <button type="button" class="ghost" id="forgetFiles" hidden>Clear selection</button>
+      </section>
     </section>
 
 <!-- job-router:start home -->
-    <section class="home-section job-router-section" aria-labelledby="homeJobRouterTitle">
-      <div class="home-section-heading">
-        <p class="eyebrow">Popular Tasks</p>
-        <h2 id="homeJobRouterTitle">What do you need to do?</h2>
-        <p>Choose a task to open its tool.</p>
+    <section class="job-router-section" aria-labelledby="homeJobRouterTitle">
+      <div class="shortcut-heading">
+        <h2 id="homeJobRouterTitle">Popular tools</h2>
+        <a href="/tools/">View all tools <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
       <div class="job-router-grid">
+        <a class="job-router-card" href="/pdf/merge/">
+          <span class="shortcut-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+          <span><strong>PDF Merge</strong><small>Combine files in the right order.</small></span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </a>
         <a class="job-router-card" href="/image/compress/">
-          <span class="job-router-label"><i class="fa-solid fa-file-image" aria-hidden="true"></i>Image</span>
-          <strong>Make an image smaller</strong>
-          <span>Compress one image for web, email, ecommerce, or quick upload limits.</span>
-          <span class="job-router-tags"><span>JPG</span><span>PNG</span><span>WebP</span></span>
+          <span class="shortcut-icon" aria-hidden="true"><i class="fa-solid fa-file-image"></i></span>
+          <span><strong>Image Compress</strong><small>Shrink JPG, PNG and WebP files.</small></span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         </a>
         <a class="job-router-card" href="/pdf/fill-sign/">
-          <span class="job-router-label"><i class="fa-solid fa-signature" aria-hidden="true"></i>PDF</span>
-          <strong>Sign or fill a PDF</strong>
-          <span>Add names, dates, checkboxes, and signatures to an existing PDF.</span>
-          <span class="job-router-tags"><span>forms</span><span>signature</span></span>
-        </a>
-        <a class="job-router-card" href="/pdf/merge/">
-          <span class="job-router-label"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>PDF</span>
-          <strong>Combine PDF files</strong>
-          <span>Merge several PDFs into one ordered handoff document.</span>
-          <span class="job-router-tags"><span>merge</span><span>handoff</span></span>
+          <span class="shortcut-icon" aria-hidden="true"><i class="fa-solid fa-signature"></i></span>
+          <span><strong>PDF Fill &amp; Sign</strong><small>Add text, checkboxes and signatures.</small></span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         </a>
         <a class="job-router-card" href="/image/resize/">
-          <span class="job-router-label"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i>Image</span>
-          <strong>Resize an image for a website</strong>
-          <span>Set exact dimensions, convert formats, and export an image ready for web use.</span>
-          <span class="job-router-tags"><span>resize</span><span>WebP</span></span>
+          <span class="shortcut-icon" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+          <span><strong>Image Resize &amp; Convert</strong><small>Change dimensions or file types.</small></span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         </a>
         <a class="job-router-card" href="/audio/to-mp3/">
-          <span class="job-router-label"><i class="fa-solid fa-music" aria-hidden="true"></i>Audio</span>
-          <strong>Convert audio for sharing</strong>
-          <span>Turn heavier audio into MP3 or build a cleaner repeat audio export.</span>
-          <span class="job-router-tags"><span>MP3</span><span>WAV</span></span>
+          <span class="shortcut-icon" aria-hidden="true"><i class="fa-solid fa-music"></i></span>
+          <span><strong>Audio to MP3</strong><small>Convert audio for sharing.</small></span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         </a>
         <a class="job-router-card" href="/fonts/webfont-convert/">
-          <span class="job-router-label"><i class="fa-solid fa-font" aria-hidden="true"></i>Fonts</span>
-          <strong>Prepare fonts for a website</strong>
-          <span>Convert OTF or TTF files into webfont formats and CSS.</span>
-          <span class="job-router-tags"><span>WOFF2</span><span>CSS</span></span>
+          <span class="shortcut-icon" aria-hidden="true"><i class="fa-solid fa-font"></i></span>
+          <span><strong>Font to Webfont</strong><small>Turn TTF or OTF into WOFF or WOFF2.</small></span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         </a>
       </div>
     </section>
 <!-- job-router:end -->
 
-    <section class="home-panel compact-panel slim-panel">
-      <p class="eyebrow">All Tools</p>
-      <h2>Looking for something else?</h2>
-      <p>Search the full directory by task or file type.</p>
-      <div class="home-section-actions">
-        <a class="primary header-link" href="/tools/">Open Tools Directory</a>
-        <a class="ghost header-link" href="/learn/how-browser-based-file-tools-work/">How browser tools work</a>
+    <section class="home-resources" aria-label="More resources">
+      <div>
+        <i class="fa-solid fa-download" aria-hidden="true"></i>
+        <div><h2>Work offline</h2><p>Seven free PDF and image tools for your desktop.</p>
+          <a href="/tools/#offlineToolkitTitle">Get the offline toolkit</a>
+        </div>
+      </div>
+      <div>
+        <i class="fa-solid fa-flask" aria-hidden="true"></i>
+        <div><h2>Test with sample files</h2><p>Try uploads and error handling with synthetic files.</p>
+          <a href="/resources/sample-files/">Browse sample files</a>
+        </div>
       </div>
     </section>
+    <div class="home-more"><a href="/learn/how-browser-based-file-tools-work/">How browser tools work</a>
+      <span>Planned bundle: <a href="/offline-converters-pro/">Offline Converters PRO</a></span>
+    </div>
 
-    <section class="home-panel compact-panel slim-panel" aria-labelledby="sampleFilesTitle">
-      <div><p class="eyebrow">Free QA Resources</p><h2 id="sampleFilesTitle">Test with sample files</h2><p>Download synthetic files for upload, parsing, and error-handling checks.</p></div>
-      <a class="ghost header-link" href="/resources/sample-files/">Browse sample files</a>
-    </section>
-
-    <section class="article-section tool-guide" aria-labelledby="homeTrustTitle">
-      <h2 id="homeTrustTitle">What to expect from these tools</h2>
-      <p>Use a tool for a single task, then check your result before sharing it.</p>
-      <div class="tool-guide-grid">
-        <article class="tool-guide-card">
-          <h3>Private by default</h3>
-          <p>Files are processed on your device. Browser extensions and other apps have their own privacy practices.</p>
-        </article>
-        <article class="tool-guide-card">
-          <h3>Works offline</h3>
-          <p>Download seven PDF and image tools for offline use in a desktop browser.</p>
-        </article>
-        <article class="tool-guide-card">
-          <h3>Useful supporting guides</h3>
-          <p>Find practical guides for image compression, PDF preparation, fonts, and other file tasks.</p>
-        </article>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
