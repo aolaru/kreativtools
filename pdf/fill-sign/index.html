@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-bhoLYPGL/eHNX/Fx/AN6/KiehQ8e/O6I3J+5u5Xm4WM='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-3yAucJ+UWzPaRNgeX1hnxKEdI8VY9eUrhfrJEXBq8BU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Kreativ Tools | PDF Fill &amp; Sign</title>
@@ -31,6 +31,8 @@
   <link rel="stylesheet" href="../../styles.css" />
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PDF Fill & Sign","applicationCategory":"BrowserApplication","operatingSystem":"Any modern browser","url":"https://kreativtools.com/pdf/fill-sign/","description":"Fill fixed PDF forms by placing text, dates, checkboxes, and signature images over existing pages, then export the finished PDF locally.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"KREATIV","url":"https://madebykreativ.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kreativtools.com"},{"@type":"ListItem","position":2,"name":"PDF Tools","item":"https://kreativtools.com/pdf/"},{"@type":"ListItem","position":3,"name":"PDF Fill & Sign","item":"https://kreativtools.com/pdf/fill-sign/"}]}]</script>
   <script src="../../cloudflare-analytics.js" defer></script>
+  <script src="../../saved-tools.js" defer></script>
+  <script src="../../tool-session.js" defer></script>
 </head>
 <body class="tool-page">
   <div class="bg-glow bg-glow-1"></div>
@@ -355,6 +357,7 @@
     let pdfPreviewDoc = null;
     let sourceFileName = '';
     let outputBytes = null;
+    let exportRevision = 0;
     let outputName = '';
     let activeMode = 'text';
     let placements = [];
@@ -562,6 +565,7 @@
     }
 
     function resetExport() {
+      exportRevision++;
       outputBytes = null;
       outputName = '';
       pdfFillExportStatus.textContent = placements.length ? 'Ready to generate' : 'Waiting for changes';
@@ -994,6 +998,8 @@
 
     async function exportPdf() {
       if (!originalBytes || !placements.length) return;
+      resetExport();
+      const revision = exportRevision;
 
       const pdfDoc = await PDFLib.PDFDocument.load(new Uint8Array(originalBytes.slice(0)), { ignoreEncryption: true });
       pdfDoc.registerFontkit(window.fontkit);
@@ -1096,10 +1102,14 @@
       }
 
       for (const page of transformed) page.pushOperators(PDFLib.popGraphicsState());
-      outputBytes = await pdfDoc.save();
+      const bytes = await pdfDoc.save();
+      if (revision !== exportRevision) return;
+      outputBytes = bytes;
       outputName = `${sourceFileName || 'filled-document'}-filled.pdf`;
       pdfFillExportStatus.textContent = 'Filled PDF ready';
       pdfFillDownloadButton.disabled = false;
+      window.kreativSession?.offer(pdfFillDownloadButton,
+        () => new File([outputBytes], outputName, { type: 'application/pdf' }), ['/pdf/compress/', '/pdf/merge/']);
       setStatus(`Generated ${outputName}.`);
     }
 
@@ -1182,8 +1192,7 @@
       originalBytes = null;
       pdfPreviewDoc = null;
       sourceFileName = '';
-      outputBytes = null;
-      outputName = '';
+      resetExport();
       placements = [];
       selectedPlacementId = '';
       pdfFillWorkspace.classList.add('is-hidden');

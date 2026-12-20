@@ -222,6 +222,8 @@ prepare.addEventListener('click', async () => {
     if (request !== outputVersion) return;
     output = result.bytes;
     download.disabled = false;
+    window.kreativSession?.offer(download, () => new File([output], pdfOutputBase(source.name) + '-organized.pdf', { type: 'application/pdf' }),
+      ['/pdf/compress/', '/pdf/merge/']);
     $('Result').textContent = `${result.pages} pages / ${formatBytes(output.byteLength)}.${result.metadataRemoved ? ' Metadata removed.' : ''}`;
     status.textContent = 'Organized PDF ready. Review the page order, then download.';
   } catch (error) { if (error.name !== 'AbortError' && request === outputVersion) status.textContent = error.message; }

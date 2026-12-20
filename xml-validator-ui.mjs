@@ -36,9 +36,20 @@ function indent(element, depth = 0, inheritedPreserve = false) {
   for (const child of [...element.childNodes]) element.insertBefore(element.ownerDocument.createTextNode(`\n${'  '.repeat(depth + 1)}`), child);
   element.appendChild(element.ownerDocument.createTextNode(`\n${'  '.repeat(depth)}`));
 }
-function validate() { parse(editor.value); message('XML is well-formed. No schema validation was performed.'); }
+function offerCsv() {
+  window.kreativSession?.offer(status, () => new File([editor.value], filename, { type: 'application/xml' }), ['/file/xml-to-csv/']);
+}
+function changed() {
+  window.kreativSession?.clear();
+  return ++revision;
+}
+function validate() {
+  parse(editor.value);
+  message('XML is well-formed. No schema validation was performed.');
+  offerCsv();
+}
 function attempt(action, operation) { try { operation(); } catch (error) { message(`Could not ${action}: ${error.message}`, true); } }
-editor.addEventListener('input', () => { revision += 1; message('Text changed. Validate to check its syntax.'); });
+editor.addEventListener('input', () => { changed(); message('Text changed. Validate to check its syntax.'); });
 document.getElementById('validateXml').addEventListener('click', () => attempt('validate', validate));
 document.getElementById('formatXml').addEventListener('click', () => attempt('format', () => {
   const doc = parse(editor.value);
@@ -50,26 +61,28 @@ document.getElementById('formatXml').addEventListener('click', () => attempt('fo
   editor.value = output;
   revision += 1;
   message('XML formatted. Check whitespace-sensitive content before use.');
+  offerCsv();
 }));
 document.getElementById('openXml').addEventListener('click', () => fileInput.click());
 fileInput.addEventListener('change', async () => {
   const file = fileInput.files?.[0]; fileInput.value = '';
   if (!file) return;
-  const current = ++revision;
+  const current = changed();
   if (file.size > MAX_BYTES) { message('File exceeds the 2 MB input limit.', true); return; }
   try {
     const content = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
     if (current !== revision) return;
+    window.kreativSession?.clear();
     editor.value = content; filename = file.name.replace(/\.xml$/i, '') + '.xml';
     message(`Opened ${file.name}. Validate to check its syntax.`);
   } catch { if (current === revision) message('Could not read this UTF-8 file.', true); }
 });
 document.getElementById('exampleXml').addEventListener('click', () => {
   if (editor.value && !window.confirm('Replace the current XML with an example?')) return;
-  revision += 1; editor.value = '<catalog><item id="1">Example</item><item id="2">Another</item></catalog>'; filename = 'example.xml';
+  changed(); editor.value = '<catalog><item id="1">Example</item><item id="2">Another</item></catalog>'; filename = 'example.xml';
   message('Example loaded. Select Validate or Format.');
 });
-document.getElementById('clearXml').addEventListener('click', () => { revision += 1; editor.value = ''; filename = 'formatted.xml'; message('Enter XML to get started.'); editor.focus(); });
+document.getElementById('clearXml').addEventListener('click', () => { changed(); editor.value = ''; filename = 'formatted.xml'; message('Enter XML to get started.'); editor.focus(); });
 document.getElementById('copyXml').addEventListener('click', async () => {
   if (!editor.value) { message('Nothing to copy.', true); return; }
   try { await navigator.clipboard.writeText(editor.value); message('XML copied to clipboard.'); }

@@ -409,6 +409,11 @@ function buildHead({ title, description, route, prefix }) {
   const ogType = ogTypeForRoute(route);
   const robots = robotsForRoute(route);
   const structuredData = buildStructuredData({ title, description, route });
+  const toolPage = isToolRoute(route) && !route.startsWith('/workflows/');
+  const sessions = (toolPage || route === '/' || route === '/tools/')
+    ? `\n  <script src="${prefix}saved-tools.js" defer></script>` : '';
+  const transfers = (toolPage || route === '/')
+    ? `\n  <script src="${prefix}tool-session.js" defer></script>` : '';
   return `<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -438,7 +443,7 @@ function buildHead({ title, description, route, prefix }) {
   <link rel="stylesheet" href="${prefix}vendor/fontawesome/css/all.min.css" />
   <link rel="stylesheet" href="${prefix}styles.css" />
   ${structuredData}
-  <script src="${prefix}cloudflare-analytics.js" defer></script>
+  <script src="${prefix}cloudflare-analytics.js" defer></script>${sessions}${transfers}
 </head>`;
 }
 

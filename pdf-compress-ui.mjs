@@ -80,15 +80,18 @@ prepare.addEventListener('click', async () => {
     $('MetadataResult').textContent = clean ? 'Metadata removed. Visible content, annotations, form values, and attachments remain.' : 'Metadata cleanup was not selected.';
     $('SavingsRow').classList.toggle('result-savings-positive', difference > 0);
     download.disabled = false;
+    window.kreativSession?.offer(download, () => new File([output], compressedName(), { type: 'application/pdf' }),
+      ['/pdf/split/', '/pdf/organize/', '/pdf/fill-sign/']);
     status.textContent = difference > 0 ? `Compression complete.${clean ? ' Metadata removed.' : ''} Ready to download.` : clean
       ? 'Metadata removed. This PDF did not shrink, but you can download the cleaned version.' : 'Compression complete. This PDF did not shrink.';
   } catch (error) {
     if (error.name !== 'AbortError') { status.textContent = error.message; $('Summary').textContent = 'No output was created. Your original is unchanged.'; }
   }
 });
+const compressedName = () => source.name.replace(/\.[^.]+$/, '') + '.compressed.pdf';
 download.addEventListener('click', () => {
   if (!output || !source) return;
-  const filename = `${source.name.replace(/\.[^.]+$/, '')}.compressed.pdf`;
+  const filename = compressedName();
   downloadPdf(output, filename);
   status.textContent = `Downloaded ${filename}.${metadata.checked ? ' Metadata removed.' : ''}`;
 });

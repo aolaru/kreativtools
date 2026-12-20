@@ -115,7 +115,13 @@ Use `npm run sync:site` after shared layout or metadata changes. The sync script
 
 The shared Tools menu is generated from the tool cards in `tools/index.html`. Add or update a card there, then synchronize the site; the menu tests verify that every directory tool is present.
 
-The homepage and directory search use `tool-finder.js` for task keywords and the generated menu for names and links. `file-router.js` offers suggestions based on type, count and size. The homepage retains the selection in memory only. Selecting a suggestion opens a same-origin tab, which asks for the files at DOM readiness. The homepage checks the tab, origin and route before sending the files with `postMessage`. The receiver in `theme.js` passes them to the tool's primary file input, so normal validation still applies. No file data is placed in a URL or persisted for the handoff. If tabs are blocked, the original tool upload controls still work.
+The homepage and directory search use `tool-finder.js` for task keywords and the generated menu for names and links. `file-router.js` offers suggestions based on type, count and size.
+
+`tool-session.js` handles both homepage selections and **Continue with** actions. The selected tool opens in a new tab and asks for files at DOM readiness. The sender checks the requesting tab, origin and route before sending the files via `postMessage`. The receiver passes them through the tool's normal input validation. The handoff does not persist file data or include it in the URL. If popups are blocked, download and manual file selection still work.
+
+Merge, Compress, Page Organizer, Fill & Sign, Image Crop, single-image Resize & Convert, and CSV to JSON can pass prepared results to compatible tools. JSON and XML validators offer conversion after successful validation or formatting. Changes invalidate those actions. The standalone ZIPs omit the web-only transfer and preference scripts.
+
+`saved-tools.js` stores only known tool identifiers in `kt-favorites` and `kt-recent` on this browser. The latter lists the six most recently opened distinct tools, not completed exports. Clearing history leaves favorites intact. No filenames or file contents are included in these lists.
 
 Processing libraries, PDF previews, export/UI fonts, icons, the CSV parser, and the font converter are bundled under `vendor/`. After updating their pinned npm versions, run `npm run vendor:build` and include the generated assets and notices. The WOFF2 converter loads its encoder from the bundled WASM file.
 

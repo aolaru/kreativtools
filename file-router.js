@@ -35,11 +35,8 @@
   }
 
   let selected = [];
-  let pending = null;
-  let timeout;
   function reset(message = initial) {
-    clearTimeout(timeout);
-    pending = null;
+    window.kreativSession?.cancel();
     selected = [];
     picker.value = '';
     actions.replaceChildren();
@@ -47,29 +44,11 @@
     clear.hidden = true;
   }
 
-  // Keep the files only in memory. The child asks for them once its handlers are ready.
   function openTool(tool) {
-    const url = new URL(tool.href);
-    if (url.origin !== location.origin) return;
-    url.hash = 'open-local';
-    const child = window.open(url.href, '_blank');
-    if (!child) {
-      summary.textContent = 'The new tab was blocked. Allow this site to open tabs and choose a tool again.';
-      return;
-    }
-    pending = { child, path: url.pathname };
-    clearTimeout(timeout);
-    timeout = setTimeout(() => {
-      pending = null;
-      summary.textContent = 'The tool did not respond. Choose a tool again or open your file there.';
-    }, 30000);
+    window.kreativSession.open(tool.href, selected, summary, () => {
+      reset('Files sent to the tool in the new tab. Choose more files to start again.');
+    });
   }
-  window.addEventListener('message', event => {
-    if (!pending || event.origin !== location.origin || event.source !== pending.child ||
-        event.data?.type !== 'kt-ready' || event.data.path !== pending.path) return;
-    event.source.postMessage({ type: 'kt-files', files: selected }, location.origin);
-    reset('Files sent to the tool in the new tab. Choose more files to start again.');
-  });
 
   function suggest(list) {
     const files = Array.from(list);

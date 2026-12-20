@@ -69,7 +69,7 @@ async function main() {
     for (const [, attributes, originalBody] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
       if (/application\/ld\+json/.test(attributes)) continue;
       const src = attributes.match(/src="([^"]+)"/)?.[1];
-      if (src?.startsWith('https:') || src?.includes('github-pages-prefix') || src?.includes('offline-download-count') || src?.includes('cloudflare-analytics')) continue;
+      if (src?.startsWith('https:') || /github-pages-prefix|offline-download-count|cloudflare-analytics|saved-tools|tool-session/.test(src)) continue;
       if (src) {
         const source = path.resolve(path.dirname(file), src);
         if (!inside(root, source)) throw new Error(`Script outside checkout: ${src}`);

@@ -196,6 +196,8 @@ prepare.addEventListener('click', async () => {
     $('OutputStatus').textContent = `Ready to download: ${result.pages} pages / ${formatBytes(output.byteLength)}`;
     $('MetadataResult').textContent = clean ? 'Metadata removed. Page content and annotations are not redacted.' : 'Metadata cleanup was not selected.';
     download.disabled = false;
+    window.kreativSession?.offer(download, () => new File([output], 'merged.pdf', { type: 'application/pdf' }),
+      ['/pdf/compress/', '/pdf/organize/', '/pdf/fill-sign/']);
     status.textContent = clean ? 'Merge complete. Metadata removed. Download the cleaned PDF when ready.' : 'Merge complete. Review the order and download when ready.';
   } catch (error) {
     if (error.name !== 'AbortError') { status.textContent = error.message; $('OutputStatus').textContent = 'Merge failed'; }

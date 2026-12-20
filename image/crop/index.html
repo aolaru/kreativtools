@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-dWwgTytex1X7Z6uMbq8TL8eWor0Z9OMd5en86L9n+Cw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-4ZMxTfyXvSvwGJ2KVy3cWEueP/uDiJcMZmCg3N6mpME='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Kreativ Tools | Image Crop</title>
@@ -31,6 +31,8 @@
   <link rel="stylesheet" href="../../styles.css" />
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Image Crop","applicationCategory":"BrowserApplication","operatingSystem":"Any modern browser","url":"https://kreativtools.com/image/crop/","description":"Crop images in your browser with freeform selection, aspect-ratio presets, and export as JPG, PNG, WebP, or AVIF.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"KREATIV","url":"https://madebykreativ.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kreativtools.com"},{"@type":"ListItem","position":2,"name":"Image Tools","item":"https://kreativtools.com/image/"},{"@type":"ListItem","position":3,"name":"Image Crop","item":"https://kreativtools.com/image/crop/"}]}]</script>
   <script src="../../cloudflare-analytics.js" defer></script>
+  <script src="../../saved-tools.js" defer></script>
+  <script src="../../tool-session.js" defer></script>
 </head>
 <body class="tool-page">
   <div class="bg-glow bg-glow-1"></div>
@@ -281,6 +283,13 @@
     let sourceImage = null;
     let sourceName = 'cropped-image';
     let outputBlob = null;
+    let cropRevision = 0;
+    let loadRevision = 0;
+    const invalidateCrop = () => {
+      outputBlob = null;
+      cropDownloadButton.disabled = true;
+      return ++cropRevision;
+    };
     let activeRatio = null;
     let displayScale = 1;
     let selection = null;
@@ -396,8 +405,7 @@
       updateSelectionInputs();
       updateMeta();
       cropApplyButton.disabled = false;
-      outputBlob = null;
-      cropDownloadButton.disabled = true;
+      invalidateCrop();
     };
 
     const setPreset = (value) => {
@@ -473,14 +481,19 @@
       );
 
       const quality = Math.max(0.01, Math.min(1, Number(cropQualityInput.value) / 100));
+      const request = invalidateCrop();
       cropOutputCanvas.toBlob((blob) => {
+        if (request !== cropRevision) return;
         if (!blob) {
           setStatus('Could not generate the cropped image. Please try again.');
           return;
         }
 
-        outputBlob = blob;
+        const ext = imageFormats.extensionByMime[blob.type] || 'png';
+        outputBlob = new File([blob], sourceName + '-crop.' + ext, { type: blob.type });
         cropDownloadButton.disabled = false;
+        window.kreativSession?.offer(cropDownloadButton, () => outputBlob,
+          ['/image/resize/', '/image/compress/', '/image/to-webp/']);
         setStatus('Cropped image ready to download.');
         cropMeta.textContent = `Cropped result: ${selection.width} x ${selection.height}px • ${formatBytes(blob.size)}`;
       }, cropFormatInput.value, quality);
@@ -489,9 +502,8 @@
     const downloadCrop = () => {
       if (!outputBlob) return;
       const link = document.createElement('a');
-      const extension = imageFormats.extensionByMime[cropFormatInput.value] || 'png';
       link.href = URL.createObjectURL(outputBlob);
-      link.download = `${sourceName}-crop.${extension}`;
+      link.download = outputBlob.name;
       link.click();
       URL.revokeObjectURL(link.href);
     };
@@ -559,6 +571,8 @@
     };
 
     const loadImageFile = (file) => {
+      const request = ++loadRevision;
+      invalidateCrop();
       if (!imageFormats.isSupportedImageFile(file)) {
         setStatus('Please upload a valid image file. JPG, PNG, WebP, AVIF, GIF, BMP, and TIFF are supported when the browser can decode them.');
         return;
@@ -569,6 +583,7 @@
       const image = new Image();
 
       image.onload = () => {
+        if (request !== loadRevision) { URL.revokeObjectURL(imageUrl); return; }
         sourceImage = image;
         sourceName = normalizedFile.name.replace(/\.[^.]+$/, '');
         cropWorkspace.classList.remove('is-hidden');
@@ -580,6 +595,7 @@
       };
 
       image.onerror = () => {
+        if (request !== loadRevision) { URL.revokeObjectURL(imageUrl); return; }
         setStatus('Could not load this image. AVIF, GIF, BMP, and TIFF support depends on the current browser.');
         URL.revokeObjectURL(imageUrl);
       };
@@ -635,13 +651,11 @@
     cropApplyButton.addEventListener('click', applyCrop);
     cropDownloadButton.addEventListener('click', downloadCrop);
     cropFormatInput.addEventListener('change', () => {
-      outputBlob = null;
-      cropDownloadButton.disabled = true;
+      invalidateCrop();
       syncQualityUi();
     });
     cropQualityInput.addEventListener('input', () => {
-      outputBlob = null;
-      cropDownloadButton.disabled = true;
+      invalidateCrop();
       syncQualityUi();
     });
 

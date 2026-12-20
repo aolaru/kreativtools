@@ -42,7 +42,7 @@
   "/file/csv-to-json/": {
     "published": "2026-03-11",
     "modified": "2026-12-20",
-    "hash": "7aebe9b40b823a1d5ca6395c1724af1923efd7313482fd575e2066e0cc5a97b9"
+    "hash": "fa63807014572486d5116e53c329a2376fabba1574f190f5890ccc0f4c9ff047"
   },
   "/file/": {
     "published": "2026-03-09",
@@ -87,7 +87,7 @@
   "/image/crop/": {
     "published": "2026-03-22",
     "modified": "2026-12-20",
-    "hash": "b5702e7b475677ded0a639e25c7fee8c8ba20ac5ab5c379b4055fb4c053adfaa"
+    "hash": "1149f843826832b16bb9cc69c35085897daa257fd5956bf0268606d165edb7db"
   },
   "/image/": {
     "published": "2026-03-09",
@@ -292,7 +292,7 @@
   "/pdf/fill-sign/": {
     "published": "2026-04-24",
     "modified": "2026-12-20",
-    "hash": "fc034c531bdc5c72cb290d95227c42bec94b2d81de6c093f4ec81f6c423262e7"
+    "hash": "4f865584cac8a3c24254e704ee5cdcdaea862e000cda32eeb012f014415782de"
   },
   "/pdf/image-to-pdf/": {
     "published": "2026-03-09",
@@ -321,8 +321,8 @@
   },
   "/privacy/": {
     "published": "2026-03-09",
-    "modified": "2026-12-02",
-    "hash": "c37c4a052f06c03165cc5ba7375b7a90b3a139745fcaa33a604817a8bf58aa2b"
+    "modified": "2026-12-20",
+    "hash": "89c4a2be87935d997f5197332ecbbe698c7042f70b783976cff26f910f93b59a"
   },
   "/terms/": {
     "published": "2026-03-09",

@@ -279,34 +279,8 @@
     });
   };
 
-  function receiveLocalFiles() {
-    if (location.hash !== '#open-local' || !window.opener || location.origin === 'null') return;
-    const home = window.opener;
-    const input = document.querySelector('main input[type="file"]');
-    if (!input) return;
-    history.replaceState(null, '', location.pathname + location.search);
-    const stop = () => {
-      window.removeEventListener('message', receive);
-      window.opener = null;
-    };
-    function receive(event) {
-      if (event.origin !== location.origin || event.source !== home || event.data?.type !== 'kt-files') return;
-      stop();
-      const files = event.data.files;
-      if (!Array.isArray(files) || !files.length || (!input.multiple && files.length > 1)) return;
-      const transfer = new DataTransfer();
-      for (const file of files) transfer.items.add(file);
-      input.files = transfer.files;
-      input.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    window.addEventListener('message', receive);
-    input.addEventListener('change', stop, { once: true });
-    setTimeout(stop, 30000);
-    home.postMessage({ type: 'kt-ready', path: location.pathname }, location.origin);
-  }
 
   document.addEventListener('DOMContentLoaded', () => {
-    receiveLocalFiles();
     setTheme(getPreferredTheme());
     setupToolsMenu();
     updateShareButton('idle');

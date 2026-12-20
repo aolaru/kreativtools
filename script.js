@@ -39,12 +39,14 @@ let sourceBaseName = 'image';
 let activeTool = 'resize';
 let batchFiles = [];
 let batchZip = null;
+let preparedImage = null;
 let batchVersion = 0;
 let loadVersion = 0;
 
 const invalidateBatch = () => {
   batchVersion++;
   batchZip = null;
+  preparedImage = null;
   downloadButton.disabled = true;
   if (originalImage) applyButton.disabled = false;
 };
@@ -268,6 +270,27 @@ const prepareBatch = async () => {
   finally { if (request === batchVersion) applyButton.disabled = false; }
 };
 
+const prepareImage = () => {
+  invalidateBatch();
+  const request = batchVersion;
+  const mime = formatInput.value;
+  const quality = isQualityActive() ? getOutputQuality() : undefined;
+  applyButton.disabled = true;
+  canvas.toBlob(blob => {
+    if (request !== batchVersion) return;
+    applyButton.disabled = false;
+    if (!blob || blob.type !== mime) {
+      setStatus('Could not export image. Try a different format.');
+      return;
+    }
+    preparedImage = new File([blob], getOutputFilename(), { type: mime });
+    downloadButton.disabled = false;
+    window.kreativSession?.offer(downloadButton, () => preparedImage,
+      ['/image/compress/', '/image/to-webp/', '/pdf/image-to-pdf/']);
+    setStatus('Image ready to download.');
+  }, mime, quality);
+};
+
 const applyResize = () => {
   if (!originalImage) return;
 
@@ -283,15 +306,13 @@ const applyResize = () => {
   }
 
   drawImageToCanvas(originalImage, width, height);
-  downloadButton.disabled = false;
-  setStatus('Resize applied. Download when ready.');
+  prepareImage();
 };
 
 const prepareConvert = () => {
   if (!originalImage) return;
   drawImageToCanvas(originalImage, originalWidth, originalHeight);
-  downloadButton.disabled = false;
-  setStatus('Convert ready. Choose a format and download.');
+  prepareImage();
 };
 
 const preparePdf = () => {
@@ -459,33 +480,13 @@ downloadButton.addEventListener('click', () => {
     return;
   }
 
-  if (!canvas.width || !canvas.height) {
-    setStatus('Nothing to download yet.');
-    return;
-  }
-
-  const mimeType = formatInput.value;
-  const filename = getOutputFilename();
-  const quality = isQualityActive() ? getOutputQuality() : undefined;
-
-  canvas.toBlob(
-    (blob) => {
-      if (!blob) {
-        setStatus('Could not export image. Try a different format.');
-        return;
-      }
-
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = filename;
-      link.click();
-      URL.revokeObjectURL(url);
-      setStatus(`Downloaded ${filename}`);
-    },
-    mimeType,
-    quality
-  );
+  if (!preparedImage) return;
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(preparedImage);
+  link.download = preparedImage.name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  setStatus(`Downloaded ${preparedImage.name}`);
 });
 
 keepRatioInput.addEventListener('change', invalidateBatch);
