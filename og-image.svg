@@ -8,10 +8,6 @@
       <stop offset="0" stop-color="#2589d8"/>
       <stop offset="1" stop-color="#1d6fb0"/>
     </linearGradient>
-    <linearGradient id="markGradient" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#4aa9f5"/>
-      <stop offset="1" stop-color="#2589d8"/>
-    </linearGradient>
     <filter id="blurSoft" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="36" />
     </filter>
@@ -25,8 +21,10 @@
 
   <rect x="58" y="58" width="1084" height="514" rx="30" fill="#101b2d" stroke="#24354d" stroke-width="2" />
 
-  <rect x="96" y="94" width="122" height="122" rx="28" fill="#111e30" />
-  <path d="M136 119h18v44.85L191.2 119H214l-34.14 52.03L215 224h-24.01L154 177.83V224h-18z" fill="url(#markGradient)" />
+  <svg x="96" y="94" width="122" height="122" viewBox="0 0 100 100">
+    <rect x="3" y="3" width="94" height="94" rx="24" fill="#102039"/>
+    <path d="M25 21h13v23l20-23h17L51 48l25 31H59L38 53v26H25z" fill="#49a9f5"/>
+  </svg>
 
   <text x="260" y="148" fill="#e8f0fb" font-family="Space Grotesk, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-1.2">Kreativ Tools</text>
   <text x="260" y="198" fill="#a9bdd7" font-family="Space Grotesk, Arial, sans-serif" font-size="26" font-weight="500">Browser-based creative utilities for faster everyday workflows</text>
@@ -36,7 +34,7 @@
     <text x="30" y="52" fill="#4aa9f5" font-family="Space Grotesk, Arial, sans-serif" font-size="18" font-weight="700">IMAGE + PDF</text>
     <text x="30" y="98" fill="#e8f0fb" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="700">Compress, resize,</text>
     <text x="30" y="138" fill="#e8f0fb" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="700">merge, and export</text>
-    <text x="30" y="164" fill="#a9bdd7" font-family="Space Grotesk, Arial, sans-serif" font-size="18">Fast task pages for real production work.</text>
+    <text x="30" y="164" fill="#a9bdd7" font-family="Space Grotesk, Arial, sans-serif" font-size="18">Prepare files in your browser.</text>
   </g>
 
   <g transform="translate(441 276)">
@@ -44,7 +42,7 @@
     <text x="30" y="52" fill="#4aa9f5" font-family="Space Grotesk, Arial, sans-serif" font-size="18" font-weight="700">FONTS + FILES</text>
     <text x="30" y="98" fill="#e8f0fb" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="700">Convert webfonts</text>
     <text x="30" y="138" fill="#e8f0fb" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="700">and clean data</text>
-    <text x="30" y="164" fill="#a9bdd7" font-family="Space Grotesk, Arial, sans-serif" font-size="18">Focused browser tools without app overhead.</text>
+    <text x="30" y="164" fill="#a9bdd7" font-family="Space Grotesk, Arial, sans-serif" font-size="18">Prepare fonts and structured data.</text>
   </g>
 
   <g transform="translate(786 276)">
@@ -52,7 +50,7 @@
     <text x="30" y="52" fill="#4aa9f5" font-family="Space Grotesk, Arial, sans-serif" font-size="18" font-weight="700">LEARN</text>
     <text x="30" y="98" fill="#e8f0fb" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="700">Practical guides</text>
     <text x="30" y="138" fill="#e8f0fb" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="700">tied to tools</text>
-    <text x="30" y="164" fill="#a9bdd7" font-family="Space Grotesk, Arial, sans-serif" font-size="18">Search-friendly workflows for repeat problems.</text>
+    <text x="30" y="164" fill="#a9bdd7" font-family="Space Grotesk, Arial, sans-serif" font-size="18">Clear steps for common tasks.</text>
   </g>
 
   <text x="98" y="525" fill="#7d91aa" font-family="Space Grotesk, Arial, sans-serif" font-size="19" font-weight="500">Image · PDF · Fonts · Audio · Video · File</text>

@@ -39,6 +39,8 @@ test('all tools open without network requests or script errors', async ({ page }
     expect(href).toMatch(/^[a-z0-9-]+\.html$/);
     await page.goto(local(href));
     await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('header .brand-mark')).toBeVisible();
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /^data:image\/svg\+xml;base64,/);
     await expect(page.locator('header a[href="index.html"]')).toContainText('Offline PRO');
     await expect(page.locator('a[href^="http"], [data-online-pro-link]')).toHaveCount(0);
   }

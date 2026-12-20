@@ -5,6 +5,7 @@
   "version": "0.9.8",
   "scripts": {
     "vendor:build": "node scripts/vendor-dependencies.js",
+    "brand:icons": "node scripts/render-brand-icons.js",
     "sync:site": "node scripts/render-sample-pages.js && node scripts/sync-site.js",
     "samples:generate": "python3 scripts/generate-sample-files.py",
     "samples:validate": "node scripts/validate-samples.js && node scripts/render-sample-pages.js --check",

@@ -477,7 +477,7 @@ function buildHeader(route) {
 
   return `<header class="site-header">
     <a class="brand" href="/" aria-label="Kreativ Tools Home">
-      <div class="brand-mark">K</div>
+      <div class="brand-mark" aria-hidden="true"></div>
       <div class="brand-copy"><strong>Kreativ Tools</strong></div>
     </a>
 
@@ -525,7 +525,7 @@ function buildFooter() {
   <div class="footer-topline"></div>
   <div class="footer-inner">
     <section class="footer-about">
-      <h3>Kreativ<span>Tools</span></h3>
+      <h3>Kreativ Tools</h3>
       <p>Private browser tools for creative, document, media, font, and data jobs.</p>
     </section>
 
@@ -607,6 +607,8 @@ function syncCanonicalPage(file) {
   const route = routeForCanonicalFile(file);
   const prefix = prefixForFile(file);
   let content = fs.readFileSync(file, 'utf8');
+  const originalHeader = content.match(/<header class="site-header">[\s\S]*?<\/header>/)?.[0];
+  const originalFooter = content.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0];
   const rawTitle = extractMeta(content, /<title>([^<]+)<\/title>/, 'title', rel);
   const rawDescription = extractMeta(content, /<meta name="description" content="([^"]+)"\s*\/?>/, 'description', rel);
   const title = titleForRoute(route, rawTitle);
@@ -685,7 +687,12 @@ function syncCanonicalPage(file) {
     .replace(/<div class="article-trust-meta"[\s\S]*?<\/div>/g, '');
   const hash = createHash('sha256').update(stableContent).digest('hex');
   const oldDates = pageDates(route);
-  PAGE_DATES[route] = { published: oldDates.published, modified: PAGE_DATES[route]?.hash === hash ? oldDates.modified : RUN_DATE, hash };
+  // Shared chrome changes do not mean every article was editorially updated.
+  const priorChrome = stableContent
+    .replace(/<header class="site-header">[\s\S]*?<\/header>/, () => originalHeader)
+    .replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, () => originalFooter);
+  const unchanged = PAGE_DATES[route]?.hash === createHash('sha256').update(priorChrome).digest('hex');
+  PAGE_DATES[route] = { published: oldDates.published, modified: unchanged ? oldDates.modified : RUN_DATE, hash };
   content = content.replace(/<head>[\s\S]*?<\/head>/, buildHead({ title, description, route, prefix }));
   content = content.replace(/<div class="article-trust-meta"[\s\S]*?<\/div>/g, () => buildArticleTrustMeta(route));
   content = secureDocument(content);

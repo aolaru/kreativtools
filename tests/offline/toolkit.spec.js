@@ -30,6 +30,10 @@ test('standalone launcher contains only the expected local tools and makes no ne
   page.on('request', (request) => { if (/^https?:/.test(request.url())) requests.push(request.url()); });
   await page.goto(local('index.html'));
   await expect(page.locator('.tool-card')).toHaveCount(testInfo.config.metadata.edition === 'pro' ? 24 : 7);
+  await expect(page.locator('.brand-mark')).toBeVisible();
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /^data:image\/svg\+xml;base64,/);
+  const markImage = await page.locator('.brand-mark').evaluate(element => getComputedStyle(element).backgroundImage);
+  expect(markImage).toContain('data:image/svg+xml;base64,');
   for (const link of await page.locator('.tool-card').all()) expect(await link.getAttribute('href')).toMatch(/^[a-z0-9-]+\.html$/);
   expect(requests).toEqual([]);
 });

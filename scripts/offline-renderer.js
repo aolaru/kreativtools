@@ -6,6 +6,8 @@ const esbuild = require('esbuild');
 const root = path.resolve(__dirname, '..');
 const inside = (base, target) => target === base || target.startsWith(`${base}${path.sep}`);
 const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
+const iconData = `data:image/svg+xml;base64,${fs.readFileSync(path.join(root, 'favicon.svg')).toString('base64')}`;
+const iconLink = `<link rel="icon" type="image/svg+xml" href="${iconData}" />`;
 const script = (code) => `<script>${code.replace(/<\/script/gi, '<\\/script')}</script>`;
 const hash = (body) => `'sha256-${createHash('sha256').update(body).digest('base64')}'`;
 const styleFile = path.join(root, 'styles.css');
@@ -80,8 +82,8 @@ async function renderTools(entries, title, add) {
       }
     }
     html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
-      .replace(/<head>[\s\S]*?<\/head>/, () => `<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>${label} | ${title}</title>${styleTag}</head>`)
-      .replace(/<header class="site-header">[\s\S]*?<\/header>/, `<header class="site-header"><a class="brand" href="index.html"><strong>&larr; ${title}</strong></a><button id="themeToggle" type="button" class="ghost" aria-label="Toggle dark mode">Theme</button></header>`)
+      .replace(/<head>[\s\S]*?<\/head>/, () => `<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>${label} | ${title}</title>${iconLink}${styleTag}</head>`)
+      .replace(/<header class="site-header">[\s\S]*?<\/header>/, `<header class="site-header"><a class="brand" href="index.html" aria-label="Back to ${title}"><span class="brand-mark" aria-hidden="true"></span><span class="brand-copy"><strong>${title}</strong></span></a><button id="themeToggle" type="button" class="ghost" aria-label="Toggle dark mode">Theme</button></header>`)
       .replace(/<nav class="breadcrumbs[\s\S]*?<\/nav>/, '')
       .replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, '')
       .replace(/<p data-online-sample-link>[\s\S]*?<\/p>/g, '')
@@ -106,4 +108,4 @@ async function renderTools(entries, title, add) {
     }
   }
 }
-module.exports = { renderTools, script, secure, styleTag, read, inside };
+module.exports = { renderTools, script, secure, styleTag, iconLink, read, inside };

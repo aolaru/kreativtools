@@ -1,5 +1,5 @@
 const { groups, version } = require('./offline-catalog');
-const { read, script, secure, styleTag } = require('./offline-renderer');
+const { read, script, secure, styleTag, iconLink } = require('./offline-renderer');
 
 const descriptions = {
   'pdf-merge': 'Combine files and page ranges',
@@ -94,7 +94,7 @@ function launcher() {
   </div></section>`).join('');
   return secure(`<!doctype html>
 <html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Kreativ Tools Offline PRO</title>${styleTag}
+<title>Kreativ Tools Offline PRO</title>${iconLink}${styleTag}
 <style>
   body { margin: 0; background: radial-gradient(ellipse at 10% 0, var(--wash), transparent 650px),var(--bg); }
   main { width: min(1120px,92%); margin: auto; padding: 26px 0 42px; }
@@ -131,7 +131,7 @@ function launcher() {
   [hidden] { display:none !important; }
 </style></head>
 <body><main>
-<header><strong>Kreativ Tools</strong><span>OFFLINE PRO &nbsp; v${version}</span><button id="themeToggle">Theme</button></header>
+<header><span class="brand-mark" aria-hidden="true"></span><strong>Kreativ Tools</strong><span>OFFLINE PRO &nbsp; v${version}</span><button id="themeToggle">Theme</button></header>
 <div class="intro"><div><h1>Your offline toolkit</h1><p>No uploads, no account, no internet needed.</p></div>
 <input type="search" autocomplete="off" id="find" aria-label="Search tools" placeholder="Search tools, formats or tasks" /></div>
 <nav aria-label="Filter by category">${categories.map(name => `<button data-filter="${name}">${name}</button>`).join('')}<p role="status" id="count"></p></nav>

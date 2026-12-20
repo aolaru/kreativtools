@@ -431,8 +431,6 @@ body a { color: var(--accent-dark); }
   color: transparent;
   font-size: 0;
   flex: 0 0 36px;
-  box-shadow: var(--surface-shadow);
-  transform: translateZ(0);
 }
 
 .brand-copy strong {
@@ -3420,10 +3418,6 @@ input[type='range'] {
   margin: 0 0 12px;
   font-size: 1.72rem;
   line-height: 1;
-}
-
-.footer-about h3 span {
-  color: #2589d8;
 }
 
 .footer-about p {
