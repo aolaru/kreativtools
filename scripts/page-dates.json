@@ -11,8 +11,8 @@
   },
   "/audio/to-mp3/": {
     "published": "2026-03-08",
-    "modified": "2026-12-02",
-    "hash": "a7fb6c1c814e13d02a86b5168ee98a280e0096f46b208f97b1a5179ecd357f36"
+    "modified": "2026-12-20",
+    "hash": "6ac926c2c3a14bc34611facf019c9a629204ecb51b1871c1e88521fc7040d24b"
   },
   "/audio/to-wav/": {
     "published": "2026-03-08",
@@ -31,8 +31,8 @@
   },
   "/changes/": {
     "published": "2026-03-09",
-    "modified": "2026-12-02",
-    "hash": "d965afca6d013be832fdb792b9b94790bcd17a7a2c52483edcdfeb09c278e3b9"
+    "modified": "2026-12-20",
+    "hash": "c8c3889de96f2ca5ddb47c6e2b6f4d8a10540a5a600c14e13b7a6a6e8d6663b0"
   },
   "/contact/": {
     "published": "2026-03-09",
@@ -76,8 +76,8 @@
   },
   "/fonts/webfont-convert/": {
     "published": "2026-03-08",
-    "modified": "2026-12-02",
-    "hash": "90732ece4e74916357f4aaa9d5db69c5185f3fbef771b0bcca31f84c46e40c1a"
+    "modified": "2026-12-20",
+    "hash": "410d910b70f228d17a1780e1fac2dc9704e67efbf3c0256e49f242f5492ab344"
   },
   "/image/compress/": {
     "published": "2026-03-09",
@@ -101,13 +101,13 @@
   },
   "/image/to-webp/": {
     "published": "2026-03-09",
-    "modified": "2026-12-02",
-    "hash": "07d99327b0c736c277b4a86c9563dc78ce5c8795d6d0ebef17e048aa597ee731"
+    "modified": "2026-12-20",
+    "hash": "b5d4249ffe5fcbf6db2ea5a7345f9d8593b5cefe555cf2b60b33bdd9b47286a1"
   },
   "/": {
     "published": "2026-03-07",
     "modified": "2026-12-20",
-    "hash": "d643536e8f929689b08fe7db238ef40c720fa5beb195476772da15e49cba7934"
+    "hash": "ab071701984db55aa146519c52c12ed7b103e6f8676c3c7e2d86510ed4549766"
   },
   "/learn/choose-kreativ-workflows-or-single-tools/": {
     "published": "2026-03-13",
@@ -322,7 +322,7 @@
   "/privacy/": {
     "published": "2026-03-09",
     "modified": "2026-12-20",
-    "hash": "154ef0b8ba7c6cc62dde2bf804e3d202d682733b8e6c85f912f135f2cb344d3a"
+    "hash": "04c9c104d18df88379cc303eb73a44b0b9ac29d33a9545156d2544e77677d0b5"
   },
   "/terms/": {
     "published": "2026-03-09",
@@ -332,12 +332,12 @@
   "/tools/": {
     "published": "2026-03-09",
     "modified": "2026-12-20",
-    "hash": "14b4132b946b17a7ec04e0caea5e717341b2aa063acd621d426f6f8ce13e1f1b"
+    "hash": "7cb3787385fe79596646b2b49e0c77a14db22cac8ac13c6fda5a3c523a5ae910"
   },
   "/video/convert-webm/": {
     "published": "2026-03-08",
-    "modified": "2026-12-02",
-    "hash": "b298fff56675442689abd216c05057a6671540a2ead766136822d08d67dc83b7"
+    "modified": "2026-12-20",
+    "hash": "c45e64e960691f16d507e44665b0c1e60e2e0dd266197fedbdbee6b41ae5d4f7"
   },
   "/video/": {
     "published": "2026-03-09",
@@ -431,13 +431,13 @@
   },
   "/offline-app/": {
     "published": "2026-11-19",
-    "modified": "2026-12-02",
-    "hash": "23b22790861188a3cb2d0a5301a5bdb45633d5237866e665e7c074af28467d4f"
+    "modified": "2026-12-20",
+    "hash": "21ab4b55c841f05e3e29fdf23872c572674d79fc2593f9a464b967734b254dc6"
   },
   "/offline-converters-pro/": {
     "published": "2026-11-21",
-    "modified": "2026-12-02",
-    "hash": "4eeb48f23029851bd3f9adfe1ca8155e3fcec564cae25ed4d1fc860d9cb0151f"
+    "modified": "2026-12-20",
+    "hash": "d6456fb0cb35df4c22193c750a826c75c6bd1ab4a9bbb693da493937b712cdc8"
   },
   "/file/xml-validator/": {
     "published": "2026-12-01",

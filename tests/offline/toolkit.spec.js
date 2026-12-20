@@ -11,9 +11,12 @@ const other = path.join(root, 'tests/fixtures/merge-b.pdf');
 let unpacked;
 const local = (file) => pathToFileURL(path.join(unpacked, file)).href;
 
-test.beforeAll(async () => {
+test.beforeAll(async ({}, testInfo) => {
+  const pro = testInfo.config.metadata.edition === 'pro';
+  const archive = pro ? process.env.OFFLINE_PRO_ZIP : path.join(root, 'downloads/kreativ-pdf-offline.zip');
+  if (!archive) throw new Error('OFFLINE_PRO_ZIP is required for PRO.');
   unpacked = fs.mkdtempSync(path.join(os.tmpdir(), 'kreativ-offline-test-'));
-  const zip = await JSZip.loadAsync(fs.readFileSync(path.join(root, 'downloads/kreativ-pdf-offline.zip')));
+  const zip = await JSZip.loadAsync(fs.readFileSync(archive), { checkCRC32: true });
   for (const [name, file] of Object.entries(zip.files)) {
     if (file.dir || path.basename(name) !== name) throw new Error(`Unexpected archive entry: ${name}`);
     fs.writeFileSync(path.join(unpacked, name), await file.async('nodebuffer'));
@@ -22,12 +25,12 @@ test.beforeAll(async () => {
 
 test.afterAll(() => { if (unpacked) fs.rmSync(unpacked, { recursive: true, force: true }); });
 
-test('standalone launcher contains seven local tools and makes no network requests', async ({ page }) => {
+test('standalone launcher contains only the expected local tools and makes no network requests', async ({ page }, testInfo) => {
   const requests = [];
   page.on('request', (request) => { if (/^https?:/.test(request.url())) requests.push(request.url()); });
   await page.goto(local('index.html'));
-  await expect(page.locator('.tool-card')).toHaveCount(7);
-  for (const link of await page.locator('.tool-card').all()) expect(await link.getAttribute('href')).toMatch(/^[a-z-]+\.html$/);
+  await expect(page.locator('.tool-card')).toHaveCount(testInfo.config.metadata.edition === 'pro' ? 24 : 7);
+  for (const link of await page.locator('.tool-card').all()) expect(await link.getAttribute('href')).toMatch(/^[a-z0-9-]+\.html$/);
   expect(requests).toEqual([]);
 });
 

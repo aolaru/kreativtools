@@ -4073,6 +4073,14 @@ input[type='range'] {
 .sample-card .header-link { align-self: flex-start; margin-top: auto; max-width: 100%; overflow-wrap: anywhere; }
 
 .offline-app-page { padding-bottom: 4rem; }
+.offline-app-page.pro-page .offline-app-hero { padding-block: clamp(2rem, 5vw, 4rem); }
+.pro-page .offline-app-intro h1 { max-width: none; font-size: clamp(2.4rem, 5vw, 4.6rem); }
+.pro-page .offline-app-price { border-top: 4px solid var(--accent); }
+.pro-page .offline-app-price .header-link { margin-top: .5rem; }
+.pro-preview { display: block; width: 100%; height: auto; border: 1px solid var(--outline); border-radius: var(--radius); box-shadow: var(--surface-shadow); }
+.pro-page .offline-app-section { padding-bottom: 1.5rem; }
+.pro-page .offline-app-note, .pro-page .offline-app-signup { overflow-wrap: anywhere; }
+.pro-page .offline-app-signup a:not(.header-link) { color: var(--accent-dark); }
 .offline-app-hero { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(250px, .8fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; padding: clamp(3rem, 7vw, 6rem) 0; }
 .offline-app-intro h1 { max-width: 13ch; margin: .7rem 0 1.1rem; font-size: clamp(2.8rem, 6vw, 5.3rem); line-height: 1.02; letter-spacing: -.055em; }
 .offline-app-lede { max-width: 42rem; font-size: clamp(1.05rem, 1.7vw, 1.25rem); line-height: 1.6; color: var(--muted); }

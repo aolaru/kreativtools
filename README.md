@@ -89,16 +89,18 @@ Page Organizer uses the same PDF worker to copy, reorder, rotate, duplicate, and
 
 Image Compress can optionally fit within maximum dimensions without enlarging. Image Resize/Convert supports batches of up to 30 images and 100 MB input, with 16 million pixels per output image and 100 MB combined output; batch files are downloaded as a ZIP. PDF Merge accepts an optional page range per input. Page Organizer can export only the selected output pages, preserving their current order and rotation.
 
-## Offline converters PRO
+## Kreativ Tools Offline PRO
 
-The separate converters bundle includes 19 existing image, audio, video, font, and data tools. It opens from `file://` in a current desktop browser and does not include website analytics. It is not an installer, checkout, or access-control system. The intended one-time price is EUR 24; no payment or paid delivery is configured. The free toolkit remains separate.
+The EUR 24 one-time PRO edition combines the seven free tools with 17 additional tools for PDF, image, audio, video, font and data work. The free download remains unchanged in scope. Both use the same local-only renderer and catalog. The PRO launcher includes search, category filters and favorites. The product version lives in `scripts/offline-catalog.js`, independent of the website version. This is a prelaunch offer: there is no payment integration or automatic delivery.
 
 Build the ZIP at an absolute path **outside this website checkout** (the command refuses to overwrite an existing file), then test that exact archive:
 
 ```bash
-npm run build:offline:pro -- /absolute/private/path/kreativ-converters-pro.zip
-OFFLINE_PRO_ZIP=/absolute/private/path/kreativ-converters-pro.zip npm run test:offline:pro
+npm run build:offline:pro -- /absolute/private/path/Kreativ-Tools-Offline-PRO-1.0.0.zip
+OFFLINE_PRO_ZIP=/absolute/private/path/Kreativ-Tools-Offline-PRO-1.0.0.zip npm run test:offline:pro -- --workers=2
 ```
+
+The PRO test command also runs the free toolkit scenarios against the supplied PRO archive. Keep the ZIP, extracted preview, checksums and private store materials **outside the checkout**, including ignored directories. The Pages workflow uploads the site root. Only the free ZIP belongs under `downloads/`. Record the SHA-256 printed at build time, check it again after delivery and never overwrite an existing release. Update `offline-converters-pro/launcher.png` from the extracted launcher at 1240 x 760 when changing the UI.
 
 Browser codecs and file limits vary; the video conversion and trim tools produce silent output. Automated video export tests currently run in Chromium only, not Firefox or WebKit. Font licenses can restrict conversion and redistribution. Review third-party licenses and corresponding-source obligations, particularly LGPL-licensed LameJS, before commercial distribution. The repository is MIT-licensed and customers can reuse its source under that license; a private ZIP is not copy protection.
 

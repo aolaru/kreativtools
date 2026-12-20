@@ -4,6 +4,8 @@ Kreativ Tools is a static utility library in maintenance mode. Do not add tools,
 
 ## Approved exception
 
+On December 20, 2026, the maintainer requested launch preparation for the EUR 24 Offline PRO bundle. This covers combining existing offline tools, packaging, testing and prelaunch information. It does not enable checkout, publish the paid archive or change the free toolkit's availability.
+
 On October 28, 2026, the maintainer requested PDF Page Organizer and PDF to Images as targeted additions using the existing local PDF libraries. This exception covers those two tools and their offline packaging and tests, not a general catalogue expansion.
 
 On October 31, 2026, the maintainer requested targeted additions to four existing tools: optional image compression resizing, selected-page PDF export, per-file PDF merge ranges, and batch image resize/conversion. The exception includes their offline packaging and tests.

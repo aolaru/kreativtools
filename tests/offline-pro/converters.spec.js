@@ -3,6 +3,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { test, expect } = require('@playwright/test');
+const { entries, version } = require('../../scripts/offline-catalog');
 const JSZip = require('jszip');
 const root = path.resolve(__dirname, '../..');
 const fixture = (...parts) => path.join(root, 'test-files', ...parts);
@@ -27,12 +28,19 @@ test('all tools open without network requests or script errors', async ({ page }
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(local('index.html'));
   const links = await page.locator('.tool-card').evaluateAll((items) => items.map((item) => item.getAttribute('href')));
-  expect(links).toHaveLength(19);
-  expect(new Set(links).size).toBe(19);
+  expect(links).toHaveLength(24);
+  expect(links.sort()).toEqual(entries.map(([, file]) => file).sort());
+  expect(new Set(links).size).toBe(24);
+  for (const file of ['README.txt', 'LICENSE.txt', 'PDFJS-LICENSE.txt', 'PDF-LIB-LICENSE.txt', 'LGPL-3.0.txt']) {
+    expect(fs.statSync(path.join(unpacked, file)).size).toBeGreaterThan(0);
+  }
+  await expect(page.locator('header')).toContainText('v' + version);
   for (const href of links) {
     expect(href).toMatch(/^[a-z0-9-]+\.html$/);
     await page.goto(local(href));
     await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('header a[href="index.html"]')).toContainText('Offline PRO');
+    await expect(page.locator('a[href^="http"], [data-online-pro-link]')).toHaveCount(0);
   }
   expect(requests).toEqual([]);
   expect(errors).toEqual([]);
@@ -142,3 +150,22 @@ for (const [file, input, prepare, download] of [
     expect(fs.statSync(await (await pending).path()).size).toBeGreaterThan(0);
   });
 }
+
+test('launcher filters, stars, resets and opens local results by keyboard', async ({page}) => {
+  await page.goto(local('index.html'));
+  await page.click('[data-filter="PDF"]');
+  await expect(page.locator('.tool-card:visible')).toHaveCount(5);
+  await page.getByRole('button', {name:'Favorite PDF Merge'}).click();
+  await page.click('[data-filter="Favorites"]');
+  await expect(page.locator('.tool-card:visible')).toHaveCount(1);
+  await page.click('[data-filter="All"]');
+  await page.keyboard.press('Control+k');
+  await expect(page.locator('#find')).toBeFocused();
+  await page.fill('#find','no-result');
+  await expect(page.locator('#count')).toContainText('No matches');
+  await page.fill('#find','woff2');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(local('font-convert.html'));
+  await page.locator('header a').click();
+  await expect(page).toHaveURL(local('index.html'));
+});

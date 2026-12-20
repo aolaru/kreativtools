@@ -1,7 +1,9 @@
 const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
-  testDir: './tests/offline-pro',
+  testDir: './tests',
+  testMatch: /\/offline(?:-pro)?\/.*\.spec\.js$/,
+  metadata: { edition: 'pro' },
   timeout: 45_000,
   fullyParallel: true,
   workers: process.env.CI ? 2 : undefined,
