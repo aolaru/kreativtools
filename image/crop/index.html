@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-m4RSf5sMGD78lZyY206C5MiyLhhhTSFH91YTO66tMTU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-dWwgTytex1X7Z6uMbq8TL8eWor0Z9OMd5en86L9n+Cw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Kreativ Tools | Image Crop</title>
@@ -127,7 +127,7 @@
             Output format
             <select id="cropFormatInput">
               <option value="image/png" selected>PNG</option>
-              <option value="image/jpeg">JPG</option>
+              <option value="image/jpeg">JPG (white background)</option>
               <option value="image/webp">WEBP</option>
               <option value="image/avif">AVIF</option>
             </select>
@@ -459,7 +459,7 @@
 
       cropOutputCanvas.width = selection.width;
       cropOutputCanvas.height = selection.height;
-      cropOutputCtx.clearRect(0, 0, cropOutputCanvas.width, cropOutputCanvas.height);
+      imageFormats.setBackground(cropOutputCtx, cropFormatInput.value);
       cropOutputCtx.drawImage(
         sourceImage,
         selection.x,

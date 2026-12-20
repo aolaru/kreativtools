@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-o4F0pUfHnicoV2UVjSto6tc6knjdHHhj+B+NbGTfaTI='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://kreativtools-offline-click-counter.andrei-olaru.workers.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-KkrzfAJsWTZr6W+4+mfh7mT6FBQxF3BMMGs3fhmwU9I='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://kreativtools-offline-click-counter.andrei-olaru.workers.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Kreativ Tools Directory | Focused Browser Tools</title>
@@ -77,7 +77,7 @@
         </div>
         <div class="tool-directory-search-row">
           <input id="toolDirectorySearch" class="tool-directory-search" type="search" placeholder="Search PDF, image, MP3, WebP, CSV..." aria-label="Search browser tools" />
-          <p id="toolDirectorySummary" class="tool-directory-summary">Showing all 28 tools.</p>
+          <p id="toolDirectorySummary" class="tool-directory-summary" role="status">Showing all 28 tools.</p>
         </div>
         <div class="tool-filter-row" role="group" aria-label="Filter tools by type">
           <button class="tool-filter-button is-active" type="button" data-tool-filter="all" aria-pressed="true">All</button>
@@ -87,6 +87,7 @@
           <button id="toolDirectoryReset" class="ghost" type="button" hidden>Clear search and filters</button>
         </div>
         <p id="toolsEmptyState" class="tools-empty-state" hidden>No tools matched that filter. Try another keyword or reset back to all.</p>
+        <p id="sampleResult" hidden><a href="/resources/sample-files/">Browse sample files for QA testing</a></p>
       </div>
     </section>
 
@@ -345,6 +346,7 @@
   </div>
 </footer>
   <script src="../github-pages-prefix.js"></script>
+  <script src="../tool-finder.js"></script>
   <script>
     (() => {
       const searchInput = document.getElementById('toolDirectorySearch');
@@ -353,15 +355,15 @@
       const resetButton = document.getElementById('toolDirectoryReset');
       const shortcuts = document.querySelector('.common-jobs-section');
       const filterButtons = Array.from(document.querySelectorAll('[data-tool-filter]'));
-      const cards = Array.from(document.querySelectorAll('.category-grid .tool-card'));
+      const { tools, matches } = window.kreativFinder;
+      const entries = tools.filter(tool => tool.card);
+      const samples = tools.find(tool => tool.path === '/resources/sample-files/');
+      const sampleResult = document.getElementById('sampleResult');
       const blocks = Array.from(document.querySelectorAll('.category-block'));
-      if (!searchInput || !summary || !emptyState || cards.length === 0) return;
-
-      const totalTools = cards.length;
+      const totalTools = entries.length;
       let activeFilter = 'all';
 
-      const inferGroup = (card) => {
-        const href = card.getAttribute('href') || '';
+      const inferGroup = (href) => {
         if (href.startsWith('/image/')) return 'media';
         if (href.startsWith('/pdf/')) return 'pdf';
         if (href.startsWith('/audio/')) return 'media';
@@ -375,15 +377,11 @@
         const query = searchInput.value.trim().toLowerCase();
         let visibleCount = 0;
 
-        cards.forEach((card) => {
-          const text = [card.dataset.category || '', card.textContent || '', card.getAttribute('href') || '']
-            .join(' ')
-            .toLowerCase();
-          const group = inferGroup(card);
+        entries.forEach(tool => {
+          const group = inferGroup(tool.path);
           const matchesFilter = activeFilter === 'all' || group === activeFilter;
-          const matchesQuery = query === '' || text.includes(query);
-          const visible = matchesFilter && matchesQuery;
-          card.hidden = !visible;
+          const visible = matchesFilter && matches(tool, query);
+          tool.card.hidden = !visible;
           if (visible) visibleCount += 1;
         });
 
@@ -397,7 +395,10 @@
           summary.textContent = 'Showing ' + visibleCount + ' of ' + totalTools + ' entries.';
         }
 
-        emptyState.hidden = visibleCount > 0;
+        const showSample = (query || activeFilter === 'data') && ['data', 'all'].includes(activeFilter) && matches(samples, query);
+        sampleResult.hidden = !showSample;
+        if (showSample && !visibleCount) summary.textContent = 'Found the QA sample library.';
+        emptyState.hidden = visibleCount > 0 || showSample;
         resetButton.hidden = query === '' && activeFilter === 'all';
         shortcuts.hidden = query !== '' || activeFilter !== 'all';
       };
@@ -415,10 +416,22 @@
       });
 
       searchInput.addEventListener('input', updateDirectory);
-      resetButton.addEventListener('click', () => {
+      function clearFilters() {
         searchInput.value = '';
         filterButtons[0].click();
+      }
+      resetButton.addEventListener('click', () => {
+        clearFilters();
         searchInput.focus();
+      });
+      // Same-page links need the section visible before the browser scrolls.
+      document.querySelectorAll('.tools-nav-trigger a').forEach(link => link.addEventListener('click', clearFilters));
+      window.addEventListener('hashchange', () => {
+        const target = blocks.find(block => '#' + block.id === location.hash);
+        if (target) {
+          clearFilters();
+          target.scrollIntoView();
+        }
       });
       updateDirectory();
     })();

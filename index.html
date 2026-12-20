@@ -68,14 +68,29 @@
       <div class="hero-home-copy">
         <p class="eyebrow">Free Browser Tools</p>
         <h1>Get your files ready, right in your browser.</h1>
-        <p>Compress an image, combine PDFs, convert audio, and more. No account required.</p>
+        <p>Find a tool by task or choose a file for suggestions. No account required.</p>
+        <div class="home-finder" role="search" aria-label="Find a tool" hidden>
+          <input id="homeSearch" class="tool-directory-search" type="search" placeholder="Try merge PDF or validate JSON" aria-label="Search tools" autocomplete="off" />
+          <div id="homeMatches" aria-live="polite"></div>
+        </div>
         <div class="hero-actions">
           <a class="primary header-link" href="#homeJobRouterTitle">Choose a tool</a>
           <a class="ghost header-link" href="/tools/">Browse all tools</a>
         </div>
       </div>
 
-      <aside class="hero-rail" aria-label="Privacy and offline use">
+      <aside class="hero-rail" aria-label="File suggestions and offline use">
+        <section id="fileRouter" aria-label="Find tools for your files" hidden>
+          <input type="file" id="homeFiles" multiple aria-label="Upload file" hidden aria-label="Choose local files" />
+          <button type="button" class="file-target" id="fileTarget">
+            <i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i>
+            <strong>Drop files here</strong>
+            <span>or choose files</span>
+          </button>
+          <p id="fileSummary" role="status">PDFs, images, media, fonts, JSON, XML or CSV. Files stay on this device.</p>
+          <div id="fileSuggestions"></div>
+          <button type="button" class="ghost" id="forgetFiles" hidden>Clear selection</button>
+        </section>
         <div class="hero-rail-card">
           <p class="hero-rail-label">Private by design</p>
           <h2>Your files stay in your browser.</h2>
@@ -213,6 +228,8 @@
   </div>
 </footer>
   <script src="github-pages-prefix.js"></script>
+  <script src="tool-finder.js"></script>
+  <script src="file-router.js"></script>
   <script src="theme.js"></script>
 </body>
 </html>

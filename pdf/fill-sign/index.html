@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-62jr9hrJVIAx42n99YUiYQMriGc5PKxFeYnVuYaTjUo='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-bhoLYPGL/eHNX/Fx/AN6/KiehQ8e/O6I3J+5u5Xm4WM='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Kreativ Tools | PDF Fill &amp; Sign</title>
@@ -1002,9 +1002,21 @@
       const font = await pdfDoc.embedFont(await fontResponse.arrayBuffer(), { subset: true });
       const imageCache = new Map();
 
+      const pages = pdfDoc.getPages();
+      const transformed = new Set();
       for (const placement of placements) {
-        const page = pdfDoc.getPages()[placement.pageIndex];
-        const { width, height } = page.getSize();
+        const page = pages[placement.pageIndex];
+        const { viewport, pdfWidth: width, pdfHeight: height } = pageState[placement.pageIndex];
+        if (!transformed.has(page)) {
+          // Map the visible bottom-left and both axes back through PDF.js's crop and rotation.
+          const [x0, y0] = viewport.convertToPdfPoint(0, viewport.height);
+          const [x1, y1] = viewport.convertToPdfPoint(viewport.width, viewport.height);
+          const [x2, y2] = viewport.convertToPdfPoint(0, 0);
+          page.pushOperators(PDFLib.pushGraphicsState(), PDFLib.concatTransformationMatrix(
+            (x1 - x0) / width, (y1 - y0) / width, (x2 - x0) / height, (y2 - y0) / height, x0, y0
+          ));
+          transformed.add(page);
+        }
         const x = placement.xRatio * width;
 
         if (placement.type === 'text') {
@@ -1083,6 +1095,7 @@
         });
       }
 
+      for (const page of transformed) page.pushOperators(PDFLib.popGraphicsState());
       outputBytes = await pdfDoc.save();
       outputName = `${sourceFileName || 'filled-document'}-filled.pdf`;
       pdfFillExportStatus.textContent = 'Filled PDF ready';

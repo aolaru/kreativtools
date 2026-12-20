@@ -893,6 +893,67 @@ button:disabled {
   display: grid;
   gap: 14px;
   align-content: start;
+  min-width: 0;
+}
+
+.hero-home-copy { min-width: 0; }
+.home-finder { margin-top: 20px; }
+#homeMatches:not(:empty), #fileSuggestions:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+#homeMatches a, #fileSuggestions button {
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--accent-dark);
+  font-size: .95rem;
+  font-weight: 700;
+  padding: 11px 14px;
+  text-decoration: none;
+}
+#homeMatches a:hover, #fileSuggestions button:hover { border-color: var(--accent); }
+#fileRouter {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, var(--panel)), var(--panel));
+  border: 1px solid var(--outline);
+  border-radius: 26px;
+  padding: 16px;
+}
+.file-target {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 20px;
+  color: var(--text);
+  background: transparent;
+  border: 2px dashed color-mix(in srgb, var(--accent) 55%, var(--outline));
+  border-radius: 16px;
+  font-size: 1.15rem;
+}
+.file-target i { font-size: 1.7rem; color: var(--accent-dark); }
+.file-target span { color: var(--accent-dark); text-decoration: underline; font-size: 1rem; }
+.file-target:hover, #fileRouter.drag-over .file-target {
+  background: color-mix(in srgb, var(--accent) 13%, var(--panel));
+  border-color: var(--accent);
+}
+#fileSummary { font-size: .92rem; margin: 12px 4px 0; overflow-wrap: anywhere; }
+#forgetFiles { margin-top: 12px; }
+#fileRouter [hidden], .tools-directory [hidden], #jsonArrayChoice[hidden] { display: none; }
+.category-samples { margin-block: 22px; }
+.category-samples a, #sampleResult a { color: var(--accent-dark); }
+.tools-grid + .tool-guide { margin-top: 24px; }
+@media (max-width: 620px) {
+  .hero-home { gap: 12px; }
+  .hero-home .hero-home-copy { min-height: 0; padding: 16px; }
+  .hero-home .hero-home-copy h1 { font-size: 1.85rem; }
+  .hero-home .hero-home-copy > p:not(.eyebrow) { font-size: .95rem; }
+  .hero-home .hero-actions { flex-wrap: wrap; gap: 8px; }
+  .home-finder { margin-top: 12px; }
+  .file-target { padding: 14px; }
+  .hero-rail .hero-rail-card { padding: 14px 18px; }
 }
 
 .hero-rail-card-premium {

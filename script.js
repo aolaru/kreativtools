@@ -72,7 +72,7 @@ const uploadUi = window.kreativUploadUi?.init({
 const drawImageToCanvas = (img, width, height) => {
   canvas.width = width;
   canvas.height = height;
-  ctx.clearRect(0, 0, width, height);
+  imageFormats.setBackground(ctx, activeTool === 'pdf' ? 'image/jpeg' : formatInput.value);
   ctx.drawImage(img, 0, 0, width, height);
   dimensionsEl.textContent = `${width} x ${height}px`;
 };
@@ -246,7 +246,9 @@ const prepareBatch = async () => {
         if (w > MAX_DIMENSION || h > MAX_DIMENSION || w * h > 16000000) throw new Error(`${file.name}: dimensions are too large for batch processing.`);
         const outputCanvas = document.createElement('canvas');
         outputCanvas.width = w; outputCanvas.height = h;
-        outputCanvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        const outputCtx = outputCanvas.getContext('2d');
+        imageFormats.setBackground(outputCtx, mime);
+        outputCtx.drawImage(img, 0, 0, w, h);
         const blob = await new Promise((resolve) => outputCanvas.toBlob(resolve, mime, quality));
         outputCanvas.width = outputCanvas.height = 0;
         if (request !== batchVersion) return;
@@ -397,7 +399,11 @@ toolPdfButton.addEventListener('click', () => {
   syncToolUi();
 });
 
-formatInput.addEventListener('change', () => { invalidateBatch(); syncQualityUi(); });
+formatInput.addEventListener('change', () => {
+  invalidateBatch();
+  syncQualityUi();
+  if (originalImage) drawImageToCanvas(originalImage, canvas.width, canvas.height);
+});
 qualityInput.addEventListener('input', () => {
   invalidateBatch();
   qualityValue.textContent = qualityInput.value;

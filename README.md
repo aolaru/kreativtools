@@ -19,7 +19,7 @@ This project is available under the [MIT License](LICENSE). You may use, modify,
 ## Current scope
 
 ### Main sections
-- Home: simplified job-first router into the right focused tool or Learn path
+- Home: search by task, choose a shortcut, or drop files to see compatible tools
 - Tools directory: primary action hub for focused browser tools
 - Sample files: synthetic downloads for testing uploads, file handling, and error cases
 - Learn: compact start-here guide hub with focused follow-up articles in an archive
@@ -33,7 +33,7 @@ This project is available under the [MIT License](LICENSE). You may use, modify,
 - Video: convert to WEBM, extract thumbnail, trim video
 - Fonts: webfont convert, preview, CSS generator
 - Audio: convert to WAV, convert to MP3, trim audio, adjust volume
-- File: XML to CSV, JSON to CSV, CSV to JSON
+- Developer and data: JSON and XML validators, Base64 text encoding and decoding, XML to CSV, JSON to CSV, CSV to JSON
 
 ### Hero Learn workflows
 - Compress a PDF for email
@@ -115,6 +115,8 @@ Use `npm run sync:site` after shared layout or metadata changes. The sync script
 
 The shared Tools menu is generated from the tool cards in `tools/index.html`. Add or update a card there, then synchronize the site; the menu tests verify that every directory tool is present.
 
+The homepage and directory search use `tool-finder.js` for task keywords and the generated menu for names and links. `file-router.js` offers suggestions based on type, count and size. The homepage retains the selection in memory only. Selecting a suggestion opens a same-origin tab, which asks for the files at DOM readiness. The homepage checks the tab, origin and route before sending the files with `postMessage`. The receiver in `theme.js` passes them to the tool's primary file input, so normal validation still applies. No file data is placed in a URL or persisted for the handoff. If tabs are blocked, the original tool upload controls still work.
+
 Processing libraries, PDF previews, export/UI fonts, icons, the CSV parser, and the font converter are bundled under `vendor/`. After updating their pinned npm versions, run `npm run vendor:build` and include the generated assets and notices. The WOFF2 converter loads its encoder from the bundled WASM file.
 
 PDF Merge and Compress use `pdf-operations.mjs` for loading, validation, and export, `pdf-job.mjs` for cancellable worker lifecycle, and `pdf-tool-ui.mjs` for shared upload, download, warning, and thumbnail helpers. Keep heavy operations in `pdf-worker.mjs`, not in page event handlers. Tool-page help is collapsed by the generator; the shared export UI adds a mobile action bar only when the original action is outside the viewport.
@@ -124,6 +126,8 @@ Shared tool UI lives in `tool-upload-ui.js` and `tool-export-ui.js`. Keep live f
 The JSON, XML, and CSV converters share the 5 MB input and 1 million table-cell limits and CSV escaping in `file-data-utils.js`. Spreadsheet-risk reduction is enabled by default for CSV export and changes formula-like values; raw mode is for trusted data or programmatic consumers. It is not a universal guarantee across spreadsheet applications. JSON-to-CSV rejects unsafe integers and high-precision literals that are likely to lose precision; exact decimal and identifier values should be supplied as strings.
 
 Do not manually edit generated headers, footers, metadata, or top-level `*.html` redirect aliases. Change the source layout or metadata in `scripts/sync-site.js`, then run `npm run sync:site` and include the generated files in the same pull request.
+
+JSON to CSV lets users select an array property, rejects mixed non-object records and serializes nested objects and arrays as JSON text in individual cells. Missing properties produce blank cells. CSV to JSON preserves empty rows by default, keeps values as strings and accepts single columns, optional headers and explicit separators.
 
 ## Contributing
 

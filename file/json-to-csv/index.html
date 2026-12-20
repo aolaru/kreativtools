@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-HlevozGSWtrv4vwyh8GPZIqbZZ6RLx1zWUQvmB9ayHo='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-DZbNd4gfrX8OoVjkJlf1p7p+mvVwY7ivD1l8L3t2sxw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Kreativ Tools | JSON to CSV</title>
@@ -64,7 +64,10 @@
   <main class="container">
     <section class="hero"><p class="eyebrow">File Tools</p><h1>JSON to CSV</h1><p>Upload a JSON file containing an array of objects and export CSV.</p></section>
     <section class="upload-card"><input id="jsonInput" type="file" accept=".json,application/json,text/json" aria-label="Upload file" hidden /><div id="jsonDropzone" class="dropzone" role="group" aria-label="Upload JSON"><div class="drop-icon" aria-hidden="true"></div><button id="jsonUploadButton" type="button" class="primary upload-trigger">Upload JSON</button><p>or drag and drop a JSON file here (maximum 5 MB)</p><p id="jsonStatus" class="status status-empty">No JSON file selected yet.</p></div></section>
-    <section id="jsonWorkspace" class="workspace is-hidden"><div class="controls"><label><input id="jsonSpreadsheetSafe" type="checkbox" checked /> Reduce spreadsheet formula risk</label><p class="status">Adds a tab to formula-like cells and headers. This changes data and is not guaranteed in every spreadsheet or after re-saving. Turn off only for trusted data or programmatic imports.</p><button id="jsonConvertButton" type="button" class="primary" disabled data-export-prepare>Prepare CSV</button><button id="jsonDownloadButton" type="button" class="primary" disabled data-export-download>Download CSV</button></div><div class="preview-panel"><h2>CSV Preview</h2><pre id="jsonPreview" class="code-preview empty-note">Upload JSON to preview CSV.</pre><p id="jsonMeta" class="dimensions"></p></div></section>
+    <section id="jsonWorkspace" class="workspace is-hidden"><div class="controls">
+      <label id="jsonArrayChoice" hidden>Rows from <select id="jsonArray"></select></label>
+      <p class="status">Nested objects and arrays stay together as JSON text in a cell. Missing fields are blank.</p>
+      <label><input id="jsonSpreadsheetSafe" type="checkbox" checked /> Reduce spreadsheet formula risk</label><p class="status">Adds a tab to formula-like cells and headers. This changes data and is not guaranteed in every spreadsheet or after re-saving. Turn off only for trusted data or programmatic imports.</p><button id="jsonConvertButton" type="button" class="primary" disabled data-export-prepare>Prepare CSV</button><button id="jsonDownloadButton" type="button" class="primary" disabled data-export-download>Download CSV</button></div><div class="preview-panel"><h2>CSV Preview</h2><pre id="jsonPreview" class="code-preview empty-note">Upload JSON to preview CSV.</pre><p id="jsonMeta" class="dimensions"></p></div></section>
 
     <details class="tool-help"><summary>JSON to CSV guide</summary>
 <section class="article-section tool-guide" aria-labelledby="jsonCsvGuideTitle">
@@ -81,7 +84,7 @@
         </article>
         <article class="tool-guide-card">
           <h3>How it works</h3>
-          <p>The tool parses the JSON, finds an object array or the first array inside a parent object, collects the available keys, then writes them as CSV columns.</p>
+          <p>The tool parses the JSON, lets you choose an array of records inside a parent object, collects the available keys, then writes them as CSV columns.</p>
         </article>
         <article class="tool-guide-card">
           <h3>Supported files</h3>
@@ -191,20 +194,33 @@
     });
     const esc = (value) => escapeCsv(value, spreadsheetSafe.checked);
 
-    const normalizeRows = (json) => {
-      if (Array.isArray(json)) return json;
-      if (json && typeof json === 'object') {
-        const firstArray = Object.values(json).find((v) => Array.isArray(v));
-        if (firstArray) return firstArray;
-      }
-      return [];
+    const arrayInput = document.getElementById('jsonArray');
+    let arrays = [];
+    const selectRows = () => {
+      csv = '';
+      downloadButton.disabled = true;
+      preview.textContent = '';
+      rows = arrays[arrayInput.selectedIndex]?.[1] || [];
+      const invalid = rows.findIndex(row => !row || typeof row !== 'object' || Array.isArray(row));
+      convertButton.disabled = !rows.length || invalid !== -1;
+      metaEl.textContent = rows.length + ' rows in this array.';
+      if (!rows.length) return setStatus('This array is empty. Choose an array of objects.');
+      if (invalid !== -1) return setStatus('Row ' + (invalid + 1) + ' is not an object. Choose another array or fix the source. No rows were skipped.');
+      preview.textContent = 'Select Prepare CSV to preview the result.';
+      setStatus('Ready to convert ' + rows.length + ' rows.');
     };
+    arrayInput.addEventListener('change', selectRows);
 
     const buildCsv = (items) => {
       const headers = Array.from(items.reduce((set, item) => { Object.keys(item || {}).forEach((k) => set.add(k)); return set; }, new Set()));
       checkTableSize(items.length + 1, headers.length);
+      if (!headers.length) throw new Error('No columns found. Include at least one field.');
       const lines = [headers.map(esc).join(',')];
-      for (const item of items) lines.push(headers.map((h) => esc(item?.[h] ?? '')).join(','));
+      for (const item of items) lines.push(headers.map((h) => {
+        if (!Object.hasOwn(item, h)) return '';
+        const value = item[h];
+        return esc(typeof value === 'object' ? JSON.stringify(value) : value);
+      }).join(','));
       return lines.join('\n');
     };
 
@@ -212,6 +228,8 @@
       if (!file) return;
       const version = ++loadVersion;
       rows = [];
+      arrays = [];
+      arrayInput.replaceChildren();
       csv = '';
       sourceName = 'data';
       convertButton.disabled = true;
@@ -225,28 +243,27 @@
         const text = await file.text();
         if (version !== loadVersion) return;
         const json = parseJsonSafely(text);
-        rows = normalizeRows(json).filter((x) => x && typeof x === 'object' && !Array.isArray(x));
-        if (!rows.length) { setStatus('No object array found in this JSON file.'); return; }
+        arrays = Array.isArray(json) ? [['Root', json]] : Object.entries(json || {}).filter(([, value]) => Array.isArray(value));
+        if (!arrays.length) { setStatus('No object array found in this JSON file.'); return; }
+        if (arrays.length > 1000) { setStatus('Too many arrays. Export just the array you want to convert.'); return; }
+        for (const [key, values] of arrays) arrayInput.add(new Option(key + ' (' + values.length + ')', key));
+        document.getElementById('jsonArrayChoice').hidden = Array.isArray(json);
         sourceName = file.name.replace(/\.[^.]+$/, '');
         workspace.classList.remove('is-hidden');
-        convertButton.disabled = false;
-        downloadButton.disabled = true;
-        preview.textContent = 'Click Convert to CSV.';
-        metaEl.textContent = `${rows.length} object rows detected.`;
-        setStatus(`Loaded JSON: ${file.name}`);
+        selectRows();
         uploadUi?.setLoaded({ name: file.name, size: file.size });
       } catch (error) { if (version === loadVersion) setStatus(error instanceof SyntaxError ? 'Invalid JSON file.' : error.message); }
     };
 
     const convert = () => {
-      if (!rows.length) return;
+      if (!rows.length || convertButton.disabled) return;
       csv = '';
       downloadButton.disabled = true;
       try {
         csv = buildCsv(rows);
         preview.textContent = csv.split('\n').slice(0, 14).join('\n');
         downloadButton.disabled = false;
-        setStatus('CSV generated.');
+        setStatus('CSV generated. ' + rows.length + ' rows converted.');
       } catch (error) { preview.textContent = ''; setStatus(error.message); }
     };
 

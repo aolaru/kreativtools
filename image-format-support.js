@@ -97,7 +97,17 @@
     }
   };
 
+  const setBackground = (ctx, mime) => {
+    const { width, height } = ctx.canvas;
+    ctx.clearRect(0, 0, width, height);
+    if (mime === 'image/jpeg') {
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, width, height);
+    }
+  };
+
   window.kreativImageFormats = {
+    setBackground,
     extensionByMime,
     inferMimeFromName,
     isSupportedImageFile,

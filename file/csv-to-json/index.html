@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-XMK/UxvPZbm43ztLrYfGhZt0h05ATXRcsnktQdoqEDo='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com 'sha256-/gUr6XqD6SZws96emjNJ1csxAWfiVtWQLOu7UC6EbjQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Kreativ Tools | CSV to JSON</title>
@@ -64,7 +64,12 @@
   <main class="container">
     <section class="hero"><p class="eyebrow">File Tools</p><h1>CSV to JSON</h1><p>Upload CSV and export row-based JSON objects.</p></section>
     <section class="upload-card"><input id="csvInput" type="file" accept=".csv,text/csv" aria-label="Upload file" hidden /><div id="csvDropzone" class="dropzone" role="group" aria-label="Upload CSV"><div class="drop-icon" aria-hidden="true"></div><button id="csvUploadButton" type="button" class="primary upload-trigger">Upload CSV</button><p>or drag and drop a CSV file here (maximum 5 MB)</p><p id="csvStatus" class="status status-empty">No CSV file selected yet.</p></div></section>
-    <section id="csvWorkspace" class="workspace is-hidden"><div class="controls"><button id="csvConvertButton" type="button" class="primary" disabled data-export-prepare>Prepare JSON</button><button id="csvDownloadButton" type="button" class="primary" disabled data-export-download>Download JSON</button></div><div class="preview-panel"><h2>JSON Preview</h2><pre id="csvPreview" class="code-preview empty-note">Upload CSV to preview JSON.</pre><p id="csvMeta" class="dimensions"></p></div></section>
+    <section id="csvWorkspace" class="workspace is-hidden"><div class="controls">
+      <label>Separator <select id="csvDelimiter"><option value="auto">Detect automatically</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option><option value="|">Pipe</option></select></label>
+      <label><input id="csvHeaders" type="checkbox" checked /> First row contains headers</label>
+      <label><input id="csvSkipEmpty" type="checkbox" /> Skip empty rows</label>
+      <p class="status">Values stay as text, including leading zeros. Without headers, fields are named column1, column2, and so on.</p>
+      <button id="csvConvertButton" type="button" class="primary" disabled data-export-prepare>Prepare JSON</button><button id="csvDownloadButton" type="button" class="primary" disabled data-export-download>Download JSON</button></div><div class="preview-panel"><h2>JSON Preview</h2><pre id="csvPreview" class="code-preview empty-note">Upload CSV to preview JSON.</pre><p id="csvMeta" class="dimensions"></p></div></section>
 
     <details class="tool-help"><summary>CSV to JSON guide</summary>
 <section class="article-section tool-guide" aria-labelledby="csvJsonGuideTitle">
@@ -85,7 +90,7 @@
         </article>
         <article class="tool-guide-card">
           <h3>Supported files</h3>
-          <p>Use comma-separated CSV files with a header row. Quoted values and commas inside quoted cells are supported by the browser parser.</p>
+          <p>Choose a separator if automatic detection does not match your file. Quoted values and commas inside quoted cells are supported by the browser parser.</p>
         </article>
         <article class="tool-guide-card">
           <h3>Privacy and limits</h3>
@@ -94,7 +99,7 @@
         <article class="tool-guide-card">
           <h3>Common issues</h3>
           <ul class="tool-guide-list">
-            <li>A header row is required so the tool can name each JSON field.</li>
+            <li>If the file has no header row, turn off First row contains headers.</li>
             <li>Duplicate header names can overwrite values, so keep column names unique.</li>
             <li>Blank rows are ignored to keep the JSON output clean.</li>
           </ul>
@@ -186,10 +191,24 @@
       jsonText = '';
       downloadButton.disabled = true;
       preview.textContent = '';
-      const parsed = Papa.parse(csvText, { skipEmptyLines: 'greedy' });
-      const [headers, ...records] = parsed.data;
+      metaEl.textContent = '';
+      const separator = document.getElementById('csvDelimiter').value;
+      const delimiter = separator === 'tab' ? '\t' : separator === 'auto' ? '' : separator;
+      const parsed = Papa.parse(csvText, { delimiter });
+      // Papa reports an undetectable delimiter for valid single-column files.
+      if (parsed.errors.some(error => error.code !== 'UndetectableDelimiter')) {
+        setStatus('CSV could not be converted. Check the quotes and separator.');
+        return;
+      }
+      const data = parsed.data;
+      if (/[\r\n]$/.test(csvText) && data.at(-1)?.length === 1 && data.at(-1)[0] === '') data.pop();
+      const skipEmpty = document.getElementById('csvSkipEmpty').checked;
+      const kept = skipEmpty ? data.filter(row => row.some(value => value !== '')) : data;
+      const hasHeaders = document.getElementById('csvHeaders').checked;
+      const headers = hasHeaders ? kept[0] : kept[0]?.map((_, i) => 'column' + (i + 1));
+      const records = hasHeaders ? kept.slice(1) : kept;
       const headerNames = headers?.map((header) => header.trim()) || [];
-      if (parsed.errors.length || !records.length || !headers?.length) {
+      if (!records.length || !headers?.length) {
         setStatus('CSV could not be converted. Check the quotes, headers, and rows.');
         return;
       }
@@ -197,16 +216,16 @@
         setStatus('CSV headers must be non-empty and unique.');
         return;
       }
-      if (records.some((record) => record.length !== headers.length)) {
+      if (records.some(record => record.length !== headers.length && !(record.length === 1 && record[0] === ''))) {
         setStatus('CSV rows must have the same number of columns as the headers.');
         return;
       }
       try { window.kreativFileData.checkTableSize(records.length + 1, headers.length); }
       catch (error) { setStatus(error.message); return; }
-      const rows = records.map((record) => Object.fromEntries(headers.map((header, index) => [header, record[index]])));
+      const rows = records.map((record) => Object.fromEntries(headers.map((header, index) => [header, record[index] ?? ''])));
       jsonText = JSON.stringify(rows, null, 2);
       preview.textContent = jsonText.split('\n').slice(0, 40).join('\n');
-      metaEl.textContent = `${rows.length} rows converted.`;
+      metaEl.textContent = rows.length + ' rows converted. ' + headers.length + ' columns. ' + (data.length - kept.length) + ' empty rows skipped.';
       downloadButton.disabled = false;
       setStatus('JSON generated.');
     };
@@ -231,7 +250,7 @@
         workspace.classList.remove('is-hidden');
         convertButton.disabled = false;
         downloadButton.disabled = true;
-        preview.textContent = 'Click Convert to JSON.';
+        preview.textContent = 'Select Prepare JSON to preview the result.';
         setStatus(`Loaded CSV: ${file.name}`);
         uploadUi?.setLoaded({ name: file.name, size: file.size });
       } catch { if (version === loadVersion) setStatus('Could not read this CSV file.'); }
@@ -256,6 +275,13 @@
     dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
     dropzone.addEventListener('drop', (event) => { event.preventDefault(); dropzone.classList.remove('drag-over'); const [file] = event.dataTransfer?.files || []; if (file) loadCsv(file); });
     convertButton.addEventListener('click', convert);
+    workspace.querySelector('.controls').addEventListener('change', () => {
+      jsonText = '';
+      downloadButton.disabled = true;
+      preview.textContent = '';
+      metaEl.textContent = '';
+      setStatus('Settings changed. Prepare JSON again.');
+    });
     downloadButton.addEventListener('click', download);
   </script><script src="../../github-pages-prefix.js"></script>
   <script src="../../theme.js"></script>
