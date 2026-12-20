@@ -91,7 +91,7 @@ Image Compress can optionally fit within maximum dimensions without enlarging. I
 
 ## Kreativ Tools Offline PRO
 
-The USD 24.95 one-time PRO edition combines the seven free tools with 17 additional tools for PDF, image, audio, video, font and data work. The free download remains unchanged in scope. Both use the same local-only renderer and catalog. The PRO launcher includes search, category filters and favorites. The product version lives in `scripts/offline-catalog.js`, independent of the website version. This is a prelaunch offer: there is no payment integration or automatic delivery.
+The proposed USD 24.95 one-time PRO edition combines the seven free tools with 17 additional tools for PDF, image, audio, video, font and data work. The free download remains unchanged in scope. Both use the same local-only renderer and catalog. The PRO launcher includes search, category filters and favorites. The product version lives in `scripts/offline-catalog.js`, independent of the website version. This remains a prelaunch offer: checkout is not linked, VAT treatment and final pricing require confirmation, and delivery is planned manually within one business day after completed payment. A 14-day refund on request is planned without limiting statutory rights.
 
 Build the ZIP at an absolute path **outside this website checkout** (the command refuses to overwrite an existing file), then test that exact archive:
 

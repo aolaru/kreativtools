@@ -326,8 +326,8 @@
   },
   "/terms/": {
     "published": "2026-03-09",
-    "modified": "2026-12-02",
-    "hash": "1a3d7ce06e8255fc95d1eccc989a0285148739d9060c9c4e0a2c06528c2a303b"
+    "modified": "2026-12-20",
+    "hash": "d0a888ce9baef3c743eb9347aad912e34636ebfd1abf3d381485745d3ab60a1d"
   },
   "/tools/": {
     "published": "2026-03-09",
@@ -437,7 +437,7 @@
   "/offline-converters-pro/": {
     "published": "2026-11-21",
     "modified": "2026-12-20",
-    "hash": "57e82ddcd7d053a20dba054320d690843f0bf9c33e429fc9e8cb283d72c3031d"
+    "hash": "14bd350673c978ad438679e0bd972d0a871447cacbeb8b1b737ff5d99525e7de"
   },
   "/file/xml-validator/": {
     "published": "2026-12-01",
