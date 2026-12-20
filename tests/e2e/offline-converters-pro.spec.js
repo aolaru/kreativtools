@@ -6,7 +6,7 @@ test('PRO information presents the price without a fake checkout', async ({ page
   await page.goto('/offline-converters-pro/');
   await expect(page.getByRole('heading', { level: 1, name: 'Offline PRO' })).toBeVisible();
   await expect(page.getByText(/Coming soon .* Desktop browsers/)).toBeVisible();
-  await expect(page.getByText('€24', { exact: true })).toBeVisible();
+  await expect(page.getByText('$24.95', { exact: true })).toBeVisible();
   await expect(page.getByText(/Not yet for sale/)).toBeVisible();
   await expect(page.getByText(/do not retain audio/).first()).toBeVisible();
   await expect(page.getByRole('link', { name: /buy|checkout|purchase/i })).toHaveCount(0);
