@@ -163,7 +163,10 @@ test("DOCX extraction handles real Word files and ignores linked relationships",
   zip.file("word/document.xml", '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Report</w:t></w:r></w:p><w:p><w:r><w:t>Sample content</w:t></w:r></w:p><w:tbl><w:tr><w:tc><w:p><w:r><w:t>Cell A</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>Cell B</w:t></w:r></w:p></w:tc></w:tr></w:tbl></w:body></w:document>');
   zip.file("word/_rels/document.xml.rels", '<Relationships><Relationship Target="https://example.invalid/external-docx" TargetMode="External"/></Relationships>');
   await page.goto("/ai-tools/document-text-extractor/");
-  await page.locator("#aiFile").setInputFiles(["test-files/documents/basic.docx", { name: "heading.docx", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", buffer: await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }) }]);
+  const mimeType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+  const basic = { name: "basic.docx", mimeType, buffer: await fs.readFile("test-files/documents/basic.docx") };
+  const heading = { name: "heading.docx", mimeType, buffer: await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }) };
+  await page.locator("#aiFile").setInputFiles([basic, heading]);
   await page.locator("#aiRun").click();
   await expect(page.locator("#aiResults")).toBeVisible();
   expect(await page.locator("#aiPreview").textContent()).toContain("Synthetic test document");

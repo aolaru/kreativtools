@@ -4134,9 +4134,9 @@ input[type='range'] {
 .lab-file { border: 1px solid var(--outline); padding: 1rem; border-radius: 12px; min-width: 0; overflow-wrap: anywhere; }
 .lab-file p { margin: .4rem 0; }
 .lab-file code { font-size: .78rem; }
-.lab-drop { display: grid; gap: .75rem; border: 2px dashed var(--outline); padding: 1.5rem; border-radius: 12px; }
+.lab-drop { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: .75rem; border: 2px dashed var(--outline); padding: 1.5rem; border-radius: 12px; }
 .lab-drop.is-dragging { border-color: var(--accent); }
-.lab-drop input { max-width: 100%; }
+.lab-drop input[type='file'] { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
 .lab-facts { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 3fr); gap: .65rem 1rem; }
 .lab-facts dt { font-weight: 700; }
 .lab-facts dd { margin: 0; overflow-wrap: anywhere; }

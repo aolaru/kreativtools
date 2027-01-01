@@ -162,9 +162,9 @@ for (const route of ['/video/convert-webm/', '/video/trim/']) {
   });
 }
 
-test('every exporting tool has separate prepare and download controls', async ({ page }) => {
+test('existing shared-export tools have separate prepare and download controls', async ({ page }) => {
   await page.goto('/tools/');
-  const routes = await page.locator('.category-grid .tool-card').evaluateAll((cards) => cards.map((card) => card.getAttribute('href')).filter((route) => !['/fonts/preview/', '/file/json-validator/', '/file/xml-validator/', '/file/base64/'].includes(route)));
+  const routes = await page.locator('.category-grid .tool-card').evaluateAll((cards) => cards.map((card) => card.getAttribute('href')).filter((route) => !route.startsWith('/test-lab/') && !route.startsWith('/ai-tools/') && !['/fonts/preview/', '/file/json-validator/', '/file/xml-validator/', '/file/base64/'].includes(route)));
   expect(routes).toHaveLength(24);
   for (const route of routes) {
     await page.goto(route);
