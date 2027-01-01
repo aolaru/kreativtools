@@ -124,7 +124,7 @@ test('favorites sync across tabs, history is bounded, deduplicated and independe
   await expect(page.locator('.your-tools')).toBeHidden();
   const directory = await context.newPage();
   await directory.goto(new URL('/tools/', page.url()).href);
-  await expect(directory.locator('.starred-card .tool-star')).toHaveCount(28);
+  await expect(directory.locator('.starred-card .tool-star')).toHaveCount(38);
   const star = directory.getByRole('button',{name:'Favorite PDF Merge',exact:true});
   await star.click();
   await expect(page.locator('.your-tools a')).toHaveText('PDF Merge');

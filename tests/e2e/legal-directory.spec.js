@@ -40,7 +40,7 @@ const pages = [
 test('all tools directory shows cards that link to tools', async ({ page }) => {
   await page.goto('/tools');
   const cards = page.locator('.tool-card');
-  await expect(cards).toHaveCount(28);
+  await expect(cards).toHaveCount(38);
 
   await expect(page.locator('.tools-upsell').getByRole('link', { name: 'Read the chooser guide' })).toBeVisible();
   await expect(page.locator('.tool-card[href="/image/crop/"]')).toBeVisible();
@@ -74,7 +74,7 @@ test('all tools directory supports search and media filters', async ({ page }) =
   await page.goto('/tools');
   const visibleCards = page.locator('.category-grid .tool-card:not([hidden])');
 
-  await expect(visibleCards).toHaveCount(28);
+  await expect(visibleCards).toHaveCount(38);
   await expect(page.locator('.tool-filter-button')).toHaveCount(4);
   await page.getByRole('button', { name: 'Images & Media', exact: true }).click();
   await expect(visibleCards).toHaveCount(14);
@@ -89,7 +89,7 @@ test('all tools directory supports search and media filters', async ({ page }) =
   await page.fill('#toolDirectorySearch', 'signature');
   await expect(visibleCards).toHaveCount(1);
   await expect(page.locator('.tool-card[href="/pdf/fill-sign/"]')).toBeVisible();
-  await expect(page.locator('#toolDirectorySummary')).toContainText('Showing 1 of 28');
+  await expect(page.locator('#toolDirectorySummary')).toContainText('Showing 1 of 38');
 
   await page.getByRole('button', { name: 'All' }).click();
   await page.fill('#toolDirectorySearch', 'zzz-no-match');

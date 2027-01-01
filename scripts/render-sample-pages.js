@@ -20,13 +20,15 @@ const checkOnly = process.argv.includes('--check');
 
 function card(sample) {
   const label = sample.validity === 'invalid' ? 'Intentionally invalid' : sample.validity === 'edge' ? 'Edge case' : 'Valid';
+  const ext = sample.filename.split('.').pop().toLowerCase();
+  const generate = sample.validity === 'valid' && ['txt','csv','json','xml','md','html','pdf','png','svg','zip','bin'].includes(ext) ? `<a href="/test-lab/file-generator/?format=${ext}">Generate new ${ext.toUpperCase()}</a>` : '';
   return `<article class="sample-card" data-sample-card data-category="${esc(sample.category)}" data-tags="${esc(sample.tags.join(' '))}">
   <div class="sample-card-top"><span class="sample-type">${esc(sample.format)}</span><span class="sample-validity sample-validity-${esc(sample.validity)}">${label}</span></div>
   <h3>${esc(sample.title)}</h3><p>${esc(sample.description)}</p>
   <p class="sample-file-meta"><code>${esc(sample.filename)}</code> · ${size(sample.sizeBytes)} · ${esc(sample.mimeType)}</p>
   <p><strong>Test:</strong> ${esc(sample.testScenario)}<br /><strong>Expected:</strong> ${esc(sample.expectedResult)}</p>
   <details><summary>Checksum and details</summary><p>SHA-256: <code class="sample-hash">${esc(sample.sha256)}</code></p><p>Content type is an intended or detected type; HTTP headers can differ for extension-mismatch samples.</p></details>
-  <a class="ghost header-link" href="${esc(sample.downloadUrl)}" download aria-label="Download ${esc(sample.title)} (${esc(sample.filename)})">Download ${esc(sample.filename)}</a>
+  <div class="sample-card-actions"><a class="ghost header-link" href="${esc(sample.downloadUrl)}" download aria-label="Download ${esc(sample.title)} (${esc(sample.filename)})">Download ${esc(sample.filename)}</a><a href="/test-lab/file-inspector/?sample=${encodeURIComponent(sample.id)}">Inspect sample</a>${generate}</div>
 </article>`;
 }
 
@@ -47,6 +49,7 @@ function content(category) {
   const intro = category ? definitions[category].intro : 'Download small, synthetic files for upload checks, parsers, previews, and error handling. Each sample includes its scenario, expected result, and checksum.';
   const info = category ? `<section class="article-section"><h2>Testing ${esc(definitions[category].name.toLowerCase())} files</h2><p>Check both successful handling and clear error messages. Expected results are starting points: your application may have stricter rules for size, encryption, or supported formats.</p><p>Related: <a href="${definitions[category].tool}">${esc(definitions[category].toolName)}</a>.</p></section>` : `<section class="article-section"><h2>How to use these samples</h2><p>Start with a valid file, then try edge cases and intentionally invalid examples to verify rejection and error messages. Compare file size and SHA-256 to confirm the fixture was transferred unchanged. These files contain synthetic content and are not security exploit payloads.</p><p>For related utilities, use <a href="/pdf/">PDF tools</a>, <a href="/image/">image tools</a>, or <a href="/file/">data converters</a>.</p></section>`;
   return `<section class="hero"><p class="eyebrow">Developer &amp; QA Resources</p><h1>${esc(title)}</h1><p>${esc(intro)}</p></section>
+  <p>Need a custom fixture? <a href="/test-lab/file-generator/">Generate a test file</a>, <a href="/test-lab/test-data-generator/">create test data</a>, or <a href="/test-lab/file-inspector/">inspect a downloaded sample</a>.</p>
   ${listing(category)}
   ${info}
   <section class="home-panel compact-panel slim-panel"><div><p class="eyebrow">Planned</p><h2>Kreativ QA File Test Kit PRO</h2><p>A possible future collection of extended test cases and checklists. The free files on this page are available now; no purchase is available yet.</p></div><a class="ghost header-link" href="/resources/sample-files/pro/">About the planned kit</a></section>`;

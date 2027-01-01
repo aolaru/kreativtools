@@ -2,7 +2,7 @@
 
 Kreativ Tools is a privacy-first static website of browser-based utilities for image, PDF, video, font, audio, and file workflows. Files are processed locally in the browser by the tools; Cloudflare measures aggregate visits and offline download-link clicks. There is no file-upload backend.
 
-The project is in maintenance mode. It is a good base for a private tool library, a client-facing utility site, or a focused fork that keeps only the tools you need. Small fixes, compatibility improvements, accessibility work, and documentation corrections are welcome.
+The existing tool catalogue remains in maintenance mode, with a targeted restart for [Kreativ Test Lab and AI Tools](TEST-LAB.md). It is a good base for a private tool library, a client-facing utility site, or a focused fork that keeps only the tools you need. Small fixes, compatibility improvements, accessibility work, and documentation corrections are welcome.
 
 **Live site:** [kreativtools.com](https://kreativtools.com/)
 
@@ -14,7 +14,7 @@ This project is available under the [MIT License](LICENSE). You may use, modify,
 
 - Current product version: `v0.9.8`
 - Version source of truth: `package.json`
-- Current release stage: maintenance mode; stable tools remain online without planned catalogue expansion
+- Current release stage: targeted Test Lab and AI Tools development; other stable tools remain in maintenance mode
 
 ## Current scope
 
@@ -34,6 +34,8 @@ This project is available under the [MIT License](LICENSE). You may use, modify,
 - Fonts: webfont convert, preview, CSS generator
 - Audio: convert to WAV, convert to MP3, trim audio, adjust volume
 - Developer and data: JSON and XML validators, Base64 text encoding and decoding, XML to CSV, JSON to CSV, CSV to JSON
+- Test Lab: QA Package Builder, Test File Generator, Test Data Generator, File Inspector, and the existing synthetic sample-file library
+- AI Tools: HTML to Markdown, PDF to Markdown, Document Text Extractor (PDF/DOCX/HTML/text), Token Counter, Text Splitter, AI Context Builder (local redaction, task templates, exclusions and context budgeting; no AI service)
 
 ### Hero Learn workflows
 - Compress a PDF for email
@@ -182,9 +184,9 @@ Both the web analytics loader and download-click counter run only on `https://kr
 
 Kreativ Tools does not load Google Analytics. Cloudflare Web Analytics measures aggregate page visits and performance. Kreativ Tools does not add uploaded files, file contents, or conversion results to its analytics implementation. Theme selection and some workflow settings can be stored locally in the visitor's browser. Saving a signature in PDF Fill & Sign also stores its image on that device until the visitor removes it or clears site storage; Start Over does not delete saved signatures.
 
-## Maintenance mode
+## Maintenance and targeted development
 
-Kreativ Tools is kept online as a free, privacy-first utility library. Do not add generic tools, Learn articles, workflows, monetization, or further analytics/tracking unless the project is deliberately restarted.
+Kreativ Tools is a free, privacy-first utility library. The maintainer has authorized Test Lab Phase 1, AI Tools Phase 2 and targeted Context Builder workflow improvements as a focused restart. See [TEST-LAB.md](TEST-LAB.md) for implementation and limits. Do not add unrelated generic tools, Learn articles, workflows, monetization, or further analytics/tracking. Subsequent advanced utilities and offline packaging remain roadmap items.
 
 Prioritize these existing tools when another Kreativ project needs a practical utility:
 
@@ -215,17 +217,17 @@ Follow the review and archive decision rule in [MAINTENANCE.md](MAINTENANCE.md).
 Use lightweight semantic versioning for the product:
 
 - Patch: security, compatibility, or break/fix maintenance only
-- Minor: a deliberate restart of active product development
+- Minor: a deliberate restart of active product development or a new targeted feature release
 - Major: a deliberate product repositioning or ownership transfer
 
 For Kreativ Tools right now:
 
-- keep the current version unless a maintenance release must be published
-- restart active versioning only if the project leaves maintenance mode
+- keep the current version until a maintenance or targeted feature release is approved
+- use a minor version for the first verified Test Lab and AI Tools release; the current version stays until release preparation
 
 ## Release workflow
 
-1. Make only a security, dependency, compatibility, or break/fix change.
+1. Make a maintenance fix or a specifically authorized Test Lab or AI Tools change.
 2. Update the Updates page only when the change affects visitors.
 3. Bump the version only when a release is necessary:
    - `npm run version:patch`

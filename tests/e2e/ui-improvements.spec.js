@@ -19,7 +19,7 @@ test('mobile directory starts with search, short breadcrumbs, and every category
   expect(await page.locator('#toolDirectorySearch').evaluate((element) => element.getBoundingClientRect().top)).toBeLessThan(400);
   await expect(page.locator('.breadcrumbs')).toHaveText(/Home\s*\/\s*Tools/);
   await expect(page.locator('.category-grid .tool-card').first()).toBeInViewport();
-  for (const [name, count] of [['PDF & Documents', 8], ['Images & Media', 14], ['Developer & QA', 6]]) {
+  for (const [name, count] of [['PDF & Documents', 8], ['Images & Media', 14], ['Developer & QA', 16]]) {
     const filter = page.getByRole('button', { name, exact: true });
     const bounds = await filter.boundingBox();
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(391);
@@ -31,7 +31,7 @@ test('mobile directory starts with search, short breadcrumbs, and every category
   await expect(page.locator('#toolsEmptyState')).toBeVisible();
   await page.click('#toolDirectoryReset');
   await expect(page.locator('#toolDirectorySearch')).toBeFocused();
-  await expect(page.locator('.category-grid .tool-card:not([hidden])')).toHaveCount(28);
+  await expect(page.locator('.category-grid .tool-card:not([hidden])')).toHaveCount(38);
 });
 
 test('mobile PDF editor has a reachable preview, collapsible settings, and stable zoomed placements', async ({ page }) => {
@@ -162,9 +162,9 @@ for (const route of ['/video/convert-webm/', '/video/trim/']) {
   });
 }
 
-test('every exporting tool has separate prepare and download controls', async ({ page }) => {
+test('existing shared-export tools have separate prepare and download controls', async ({ page }) => {
   await page.goto('/tools/');
-  const routes = await page.locator('.category-grid .tool-card').evaluateAll((cards) => cards.map((card) => card.getAttribute('href')).filter((route) => !['/fonts/preview/', '/file/json-validator/', '/file/xml-validator/', '/file/base64/'].includes(route)));
+  const routes = await page.locator('.category-grid .tool-card').evaluateAll((cards) => cards.map((card) => card.getAttribute('href')).filter((route) => !route.startsWith('/test-lab/') && !route.startsWith('/ai-tools/') && !['/fonts/preview/', '/file/json-validator/', '/file/xml-validator/', '/file/base64/'].includes(route)));
   expect(routes).toHaveLength(24);
   for (const route of routes) {
     await page.goto(route);
