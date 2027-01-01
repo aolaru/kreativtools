@@ -26,12 +26,24 @@
     '/file/json-to-csv/': 'convert spreadsheet excel',
     '/file/xml-to-csv/': 'convert spreadsheet excel',
     '/file/csv-to-json/': 'convert spreadsheet excel',
+    '/ai-tools/': 'ai context document preparation private local',
+    '/ai-tools/html-to-markdown/': 'convert html markdown text article',
+    '/ai-tools/pdf-to-markdown/': 'extract pdf text markdown document',
+    '/ai-tools/document-text-extractor/': 'extract combine documents plaintext text pdf docx word html files',
+    '/ai-tools/token-counter/': 'estimate ai tokens context word character byte count',
+    '/ai-tools/text-splitter/': 'split chunks fragment divide large text overlap markdown tokens',
+    '/ai-tools/context-builder/': 'assemble project source code files context prompt ai assistant docx redaction anonymize privacy budget template codex chatgpt claude',
+    '/test-lab/': 'software developer QA testing tools fixtures',
+    '/test-lab/qa-package/': 'qa testing package test suite synthetic data registration boundary invalid edge cases upload fixture manifest',
+    '/test-lab/file-generator/': 'generate synthetic dummy sample test files binary blank empty size fixture checksum',
+    '/test-lab/test-data-generator/': 'generate synthetic mock data dataset schema records json csv xml jsonl test fixture',
+    '/test-lab/file-inspector/': 'inspect identify file format mime type magic bytes checksum sha256 metadata hex',
     '/resources/sample-files/': 'qa samples files testing test download fixture pdf image data csv json xml video audio zip spreadsheet excel',
   };
   const cards = new Map(Array.from(document.querySelectorAll('.category-grid .tool-card'), card => [card.href, card]));
   const links = [...document.querySelectorAll('.tools-menu li a, .tools-menu-resources a')];
   const tools = links.map(link => {
-    const path = new URL(link.href).pathname.replace(/^\/[^/]+(?=\/(?:pdf|video|image|audio|fonts|file|resources)\/)/, '');
+    const path = new URL(link.href).pathname.replace(/^\/[^/]+(?=\/(?:pdf|video|image|audio|fonts|file|resources|test-lab|ai-tools)\/)/, '');
     const name = link.textContent.trim();
     const card = cards.get(link.href);
     const description = card?.querySelector('p')?.textContent || '';

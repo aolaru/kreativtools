@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>AI Context Builder | Kreativ Tools</title>
+  <meta name="description" content="Prepare PDF, DOCX and project files for AI with local text extraction, redaction, reusable templates and context budgets." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kreativtools.com/ai-tools/context-builder/" />
+  <meta property="og:title" content="AI Context Builder | Kreativ Tools" />
+  <meta property="og:description" content="Prepare PDF, DOCX and project files for AI with local text extraction, redaction, reusable templates and context budgets." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kreativtools.com/ai-tools/context-builder/" />
+  <meta property="og:image" content="https://kreativtools.com/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kreativ Tools social preview card with the K mark and focused browser-based creative tools" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Context Builder | Kreativ Tools" />
+  <meta name="twitter:description" content="Prepare PDF, DOCX and project files for AI with local text extraction, redaction, reusable templates and context budgets." />
+  <meta name="twitter:image" content="https://kreativtools.com/og-image.png" />
+  <meta name="twitter:image:alt" content="Kreativ Tools social preview card with the K mark and focused browser-based creative tools" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="../../favicon-16x16.png" sizes="16x16" type="image/png" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AI Context Builder","applicationCategory":"BrowserApplication","operatingSystem":"Any modern browser","url":"https://kreativtools.com/ai-tools/context-builder/","description":"Prepare PDF, DOCX and project files for AI with local text extraction, redaction, reusable templates and context budgets.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"KREATIV","url":"https://madebykreativ.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kreativtools.com"},{"@type":"ListItem","position":2,"name":"AI Tools","item":"https://kreativtools.com/ai-tools/"},{"@type":"ListItem","position":3,"name":"AI Context Builder","item":"https://kreativtools.com/ai-tools/context-builder/"}]}]</script>
+  <script src="../../cloudflare-analytics.js" defer></script>
+  <script src="../../tool-finder.js" defer></script>
+  <script src="../../saved-tools.js" defer></script>
+  <script src="../../tool-session.js" defer></script>
+</head>
+<body class="tool-page"><div class="bg-glow bg-glow-1"></div><div class="bg-glow bg-glow-2"></div><header class="site-header">
+    <a class="brand" href="/" aria-label="Kreativ Tools Home">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div class="brand-copy"><strong>Kreativ Tools</strong></div>
+    </a>
+
+    <nav id="primaryNav" class="top-nav" aria-label="Primary">
+      <div class="tools-nav" data-tools-nav data-menu-label="PDF &amp; Documents"><div class="tools-nav-trigger"><a href="/tools/#imagePdfTools"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>PDF &amp; Documents</span></a><button class="tools-menu-toggle" type="button" aria-label="Show PDF &amp; Documents menu" aria-expanded="false" aria-controls="toolsMenu-pdf" hidden><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div><div class="tools-menu" id="toolsMenu-pdf" hidden><div class="tools-menu-grid"><section class="tools-menu-group"><h2>PDF</h2><ul><li><a href="/pdf/image-to-pdf/">Image to PDF</a></li><li><a href="/pdf/to-docx/">PDF Text to DOCX</a></li><li><a href="/pdf/fill-sign/">PDF Fill &amp; Sign</a></li><li><a href="/pdf/split/">PDF Split</a></li><li><a href="/pdf/merge/">PDF Merge</a></li><li><a href="/pdf/compress/">PDF Compress</a></li><li><a href="/pdf/organize/">PDF Page Organizer</a></li><li><a href="/pdf/to-images/">PDF to Images</a></li></ul></section></div><a class="tools-menu-all" href="/tools/">View all tools <span aria-hidden="true">&rarr;</span></a></div></div>
+      <div class="tools-nav" data-tools-nav data-menu-label="Images &amp; Media"><div class="tools-nav-trigger"><a href="/tools/#mediaFontTools"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Images &amp; Media</span></a><button class="tools-menu-toggle" type="button" aria-label="Show Images &amp; Media menu" aria-expanded="false" aria-controls="toolsMenu-media" hidden><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div><div class="tools-menu" id="toolsMenu-media" hidden><div class="tools-menu-grid"><section class="tools-menu-group"><h2>Images</h2><ul><li><a href="/image/crop/">Image Crop</a></li><li><a href="/image/compress/">Image Compress</a></li><li><a href="/image/resize/">Image Resize &amp; Convert</a></li><li><a href="/image/to-webp/">Image to WebP</a></li></ul></section>
+<section class="tools-menu-group"><h2>Audio</h2><ul><li><a href="/audio/to-wav/">Audio to WAV</a></li><li><a href="/audio/to-mp3/">Audio to MP3</a></li><li><a href="/audio/trim/">Audio Trim</a></li><li><a href="/audio/volume/">Audio Volume Booster</a></li></ul></section>
+<section class="tools-menu-group"><h2>Video</h2><ul><li><a href="/video/convert-webm/">Video to WEBM</a></li><li><a href="/video/thumbnail/">Video Thumbnail</a></li><li><a href="/video/trim/">Video Trim</a></li></ul></section>
+<section class="tools-menu-group"><h2>Fonts</h2><ul><li><a href="/fonts/webfont-convert/">Font to Webfont</a></li><li><a href="/fonts/preview/">Font Preview</a></li><li><a href="/fonts/css-generator/">Font CSS Generator</a></li></ul></section></div><a class="tools-menu-all" href="/tools/">View all tools <span aria-hidden="true">&rarr;</span></a></div></div>
+      <div class="tools-nav" data-tools-nav data-menu-label="Developer &amp; QA"><div class="tools-nav-trigger"><a href="/tools/#dataTools" aria-current="page"><i class="fa-solid fa-code" aria-hidden="true"></i><span>Developer &amp; QA</span></a><button class="tools-menu-toggle" type="button" aria-label="Show Developer &amp; QA menu" aria-expanded="false" aria-controls="toolsMenu-data" hidden><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div><div class="tools-menu" id="toolsMenu-data" hidden><div class="tools-menu-grid"><section class="tools-menu-group"><h2>Data</h2><ul><li><a href="/file/base64/">Base64 Encoder and Decoder</a></li><li><a href="/file/xml-validator/">XML Validator and Formatter</a></li><li><a href="/file/json-validator/">JSON Validator and Formatter</a></li><li><a href="/file/xml-to-csv/">XML to CSV</a></li><li><a href="/file/json-to-csv/">JSON to CSV</a></li><li><a href="/file/csv-to-json/">CSV to JSON</a></li></ul></section>
+<section class="tools-menu-group"><h2>Test Lab</h2><ul><li><a href="/test-lab/qa-package/">QA Package Builder</a></li><li><a href="/test-lab/file-generator/">Test File Generator</a></li><li><a href="/test-lab/test-data-generator/">Test Data Generator</a></li><li><a href="/test-lab/file-inspector/">File Inspector</a></li></ul></section>
+<section class="tools-menu-group"><h2>AI preparation</h2><ul><li><a href="/ai-tools/context-builder/">AI Context Builder</a></li><li><a href="/ai-tools/html-to-markdown/">HTML to Markdown</a></li><li><a href="/ai-tools/pdf-to-markdown/">PDF to Markdown</a></li><li><a href="/ai-tools/document-text-extractor/">Document Text Extractor</a></li><li><a href="/ai-tools/token-counter/">Token Counter</a></li><li><a href="/ai-tools/text-splitter/">Text Splitter</a></li></ul></section><section class="tools-menu-group"><h2>QA resources</h2><p class="tools-menu-resources"><a href="/test-lab/">Test Lab overview</a></p><p class="tools-menu-resources"><a href="/ai-tools/">AI Tools overview</a></p><p class="tools-menu-resources"><a href="/resources/sample-files/">Sample files</a></p></section></div><a class="tools-menu-all" href="/tools/">View all tools <span aria-hidden="true">&rarr;</span></a></div></div>
+      <a href="/resources/sample-files/"><i class="fa-solid fa-flask" aria-hidden="true"></i><span>QA</span></a>
+      <a href="/learn/"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Learn</span></a>
+      <a href="/tools/#offlineToolkitTitle"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Offline</span></a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="quickSearch" type="button" class="icon-toggle" aria-label="Find a tool" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" hidden><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      <button id="shareButton" type="button" class="icon-toggle" aria-label="Share this page" title="Share this page"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></button>
+      <button id="themeToggle" type="button" class="icon-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+      <button id="navToggle" type="button" class="icon-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav" hidden><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span><a href="/ai-tools/">AI Tools</a><span aria-hidden="true">/</span><span aria-current="page">AI Context Builder</span>
+  </nav>
+
+  <main class="container lab-page ai-page" data-ai-tool="context-builder">
+    <section class="hero"><p class="eyebrow">AI Tools</p><h1>AI Context Builder</h1><p>Prepare project files, documents and instructions into context you can review and share with any AI assistant.</p></section>
+    <section class="json-editor-card lab-card" aria-labelledby="contextSourcesTitle">
+      <h2 id="contextSourcesTitle">1. Add and review sources</h2>
+      <details class="ai-options" id="exclusionDetails">
+        <summary>File exclusion rules</summary>
+        <label for="contextExclusions">Additional exclusions (one per line)</label>
+        <textarea id="contextExclusions" rows="3" maxlength="4000" placeholder="*.lock&#10;docs/internal&#10;drafts"></textarea>
+        <p class="lab-note">Match file or folder names at any depth, without case sensitivity. Use * within a name. Built-in credential and dependency exclusions always apply.</p>
+        <button type="button" class="secondary-button" id="applyExclusions">Apply rules</button>
+        <p class="lab-note" id="exclusionStatus" role="status">No additional rules applied.</p>
+      </details>
+      <div class="lab-drop ai-drop" id="aiDrop">
+        <label for="aiFile">Select or drop up to 30 local files (25 MiB combined)</label>
+        <input id="aiFile" type="file" multiple />
+        <p id="aiFileInfo" class="lab-note">No sources loaded.</p>
+      </div>
+      <div class="ai-directory" id="directoryControl" hidden><label for="contextDirectory">Or select a project folder</label><input id="contextDirectory" type="file" webkitdirectory multiple /></div>
+      <p class="lab-note">PDF, DOCX, HTML, UTF-8 documents and source code. Common credential files and dependency folders are excluded. Detected secret-like text and duplicates are deselected by default.</p>
+      <p class="lab-note" id="sourceOverview" hidden></p>
+      <div id="contextSources" class="ai-source-list"></div>
+      <p id="sourceSummary" role="status" class="lab-note">No sources loaded.</p>
+      <div id="sourcePreviewBlock" hidden><h3>Original source preview (local only)</h3><p id="sourcePreviewTitle"></p><pre id="sourcePreview" class="lab-preview ai-preview" tabindex="0" aria-label="Original source preview"></pre></div>
+    </section>
+    <section class="json-editor-card lab-card" aria-labelledby="aiSettings">
+      <h2 id="aiSettings">2. Set your task</h2>
+      <div class="ai-template-bar">
+        <label for="contextProfile">Task preset<select id="contextProfile"><option value="general">General AI assistant</option><option value="chatgpt">ChatGPT · document analysis</option><option value="claude">Claude · document synthesis</option><option value="codex">Codex · project review</option></select></label>
+        <button type="button" class="secondary-button" id="applyProfile">Apply preset</button>
+        <button type="button" class="secondary-button" id="saveTemplate">Save template</button>
+        <label for="contextTemplate" class="ai-template-import">Load template<input type="file" id="contextTemplate" accept=".json,application/json" /></label>
+      </div>
+      <p class="lab-note" id="templateStatus" role="status">Presets replace instructions and constraints. Saved JSON templates contain your task fields and settings, not source files or custom private phrases.</p>
+      <form id="aiForm" class="lab-form">
+        <div class="lab-grid">
+          <label>Project name<input id="contextProject" type="text" maxlength="200" placeholder="Optional project name" /></label>
+          <label>Project description<textarea id="contextDescription" rows="3" maxlength="20000" placeholder="What is this project about?"></textarea></label>
+          <label>Task instructions<textarea id="contextInstructions" rows="4" maxlength="20000" placeholder="What should the AI assistant do?"></textarea></label>
+          <label>Constraints<textarea id="contextConstraints" rows="4" maxlength="20000" placeholder="Requirements or constraints"></textarea></label>
+          <label>Additional notes<textarea id="contextNotes" rows="3" maxlength="20000" placeholder="Optional notes"></textarea></label>
+        </div>
+        <div class="ai-options">
+          <h3>Protect sensitive information</h3>
+          <label class="ai-check"><input id="contextRedact" type="checkbox" /> Replace detected sensitive text in exports</label>
+          <fieldset id="redactionOptions" class="ai-redaction-fields" disabled>
+            <legend class="sr-only">Redaction categories</legend>
+            <div class="ai-check-grid">
+              <label class="ai-check"><input id="redactEmails" type="checkbox" checked /> Email addresses</label>
+              <label class="ai-check"><input id="redactPhones" type="checkbox" checked /> Common phone formats</label>
+              <label class="ai-check"><input id="redactIps" type="checkbox" checked /> IPv4 addresses</label>
+              <label class="ai-check"><input id="redactSecrets" type="checkbox" checked /> Recognizable credentials</label>
+            </div>
+            <label for="redactLiterals">Other sensitive phrases (exact text, one per line)</label>
+            <textarea id="redactLiterals" rows="3" maxlength="4000" placeholder="Company name&#10;Customer reference"></textarea>
+          </fieldset>
+          <label class="ai-check"><input id="contextHidePaths" type="checkbox" /> Use neutral source names in export metadata</label>
+          <p class="lab-note">Redaction applies to prepared source text, filenames and task fields, not originals. Neutral source names replace path metadata only; document text may still mention filenames. Detection is incomplete and may change code or structured data. Review the final output; no replacement dictionary is exported.</p>
+        </div>
+        <div class="ai-options">
+          <h3>Context budget</h3>
+          <div class="lab-grid">
+            <label>Context window (estimated tokens)<input id="contextLimit" type="number" min="256" max="10000000" step="1" value="32000" required /></label>
+            <label>Reserve for response (tokens)<input id="contextReserve" type="number" min="0" max="9999999" step="1" value="4000" required /></label>
+          </div>
+          <p class="lab-note" id="contextBudgetSummary" role="status"></p>
+          <button type="button" id="fitContext" class="secondary-button">Fit selected sources to budget</button>
+          <p class="lab-note">Fits Markdown using the current source order, removing sources from the selection (not deleting them). Estimates are not model-specific. Split an oversized source using Text Splitter.</p>
+        </div>
+        <p class="lab-note">Nothing is sent to an AI service automatically. Review the generated context before sharing.</p>
+        <div class="json-editor-actions"><button class="primary" id="aiRun" type="submit">Build context</button><button type="button" id="aiCancel" disabled>Cancel</button><button type="button" id="aiClear">Clear</button></div>
+      </form>
+      <p id="aiStatus" class="json-result" role="status">Ready when you are.</p>
+    </section>
+    <section class="json-editor-card lab-card" id="aiResults" aria-labelledby="aiResultsTitle" hidden>
+      <h2 id="aiResultsTitle">3. Review prepared context</h2>
+      <p id="aiSummary" class="lab-note"></p>
+      <p id="contextExportBudget" class="lab-note" role="status"></p>
+      <p id="contextRedactionReport" class="lab-note"></p>
+      <ul id="aiWarnings" class="ai-warnings" hidden></ul>
+      <label for="contextFormat">Export format <select id="contextFormat"><option value="md">Markdown</option><option value="txt">Plain text</option><option value="json">JSON</option></select></label>
+      <pre id="aiPreview" class="lab-preview ai-preview" tabindex="0" aria-label="Output preview"></pre>
+      <div class="json-editor-actions"><button class="primary" type="button" id="aiDownload">Download</button><button type="button" id="aiCopy">Copy output</button><button type="button" id="aiZip" hidden>Download ZIP</button><button type="button" id="aiManifest" hidden>Download manifest</button></div>
+    </section>
+    <details class="tool-help"><summary>Context Builder guide</summary><section class="article-section"><p>Review and order sources, apply exclusions, set a task, optionally redact sensitive text and fit your selection to a context budget. Export Markdown, plain text, JSON or a ZIP with prepared sources and SHA-256 checksums of the exported text. DOCX extraction covers the main document body, not embedded media or OCR. Templates can be reused by importing your saved JSON file.</p><p><a href="/ai-tools/text-splitter/">Text Splitter</a> · <a href="/ai-tools/">All AI preparation tools</a> · <a href="/test-lab/">Test Lab</a></p></section></details>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-topline"></div>
+  <div class="footer-inner">
+    <section class="footer-about">
+      <h3>Kreativ Tools</h3>
+      <p>Private browser tools for creative, document, media, font, and data jobs.</p>
+    </section>
+
+    <section>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/test-lab/">Test Lab</a></li>
+        <li><a href="/ai-tools/">AI Tools</a></li>
+        <li><a href="/resources/sample-files/">Sample Files</a></li>
+        <li><a href="/learn/">Learn</a></li>
+        <li><a href="/changes/">Updates</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h4>Popular</h4>
+      <ul>
+        <li><a href="/pdf/fill-sign/">PDF Fill & Sign</a></li>
+        <li><a href="/image/compress/">Image Compress</a></li>
+        <li><a href="/pdf/merge/">PDF Merge</a></li>
+        <li><a href="/fonts/webfont-convert/">Font to Webfont</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-brand-links"><a href="https://kreativfont.com/" target="_blank" rel="noopener noreferrer">Kreativ Font</a><span aria-hidden="true">·</span><a href="https://kreativsound.com/" target="_blank" rel="noopener noreferrer">Kreativ Sound</a><span aria-hidden="true">·</span><a href="https://kreativwp.com/" target="_blank" rel="noopener noreferrer">Kreativ WP</a><span aria-hidden="true">·</span><a href="/">Kreativ Tools</a></p>
+    <p>© 2026 <a href="https://madebykreativ.com/" target="_blank" rel="noopener noreferrer">Made by KREATIV</a> · Independent creative tools and assets by Andrei Olaru</p>
+    <p class="footer-meta-actions"></p>
+  </div>
+</footer>
+<script src="../../github-pages-prefix.js"></script><script src="../../theme.js"></script><script type="module" src="../ui.mjs"></script></body></html>

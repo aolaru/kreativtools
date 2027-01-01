@@ -1,8 +1,16 @@
 # Maintenance Review
 
-Kreativ Tools is a static utility library in maintenance mode. Do not add tools, articles, monetization, or new workflows while this review is active.
+Kreativ Tools is a static utility library in maintenance mode except for targeted development approved below. Do not add unrelated tools, articles, monetization, or workflows.
 
-## Approved exception
+## Approved exceptions
+
+On December 31, 2026, the maintainer authorized a targeted QA Package Builder workflow that composes synthetic datasets, registration boundary cases and upload fixtures within Test Lab. This does not authorize deployment, release packaging or unrelated catalogue additions.
+
+On December 29, 2026, the maintainer authorized the next targeted AI Context Builder workflow enhancement: local DOCX extraction, custom source exclusions, task presets and portable templates, heuristic redaction and context-budget fitting. This does not authorize unrelated catalogue additions, offline packaging, a version bump or deployment.
+
+On December 28, 2026, the maintainer also authorized **Phase 2 — Kreativ AI Tools**: local HTML/PDF to Markdown, document text extraction, approximate token counting, splitting and AI Context Builder with source review. No AI API, backend, new tracking, offline product changes or deployment is authorized. See [AI-TOOLS.md](AI-TOOLS.md).
+
+On December 28, 2026, the maintainer authorized implementing **Kreativ Test Lab Phase 1**: Test File Generator, Test Data Generator, File Inspector, sample-library integration, navigation and tests. This is a focused restart, not general catalogue expansion; Subsequent targeted development is described below. Preserve local processing, existing products, existing analytics, and the deployment quality gates. See [TEST-LAB.md](TEST-LAB.md).
 
 On December 20, 2026, the maintainer requested launch preparation for the EUR 24 Offline PRO bundle. This covers combining existing offline tools, packaging, testing and prelaunch information. It does not enable checkout, publish the paid archive or change the free toolkit's availability.
 
@@ -24,7 +32,7 @@ Set up Search Console as a `kreativtools.com` Domain property with the TXT recor
 
 ## Decision rule
 
-Keep the site unchanged if it has a clear strategic use for another Kreativ product or shows meaningful non-branded search or referral traffic. Otherwise, freeze it permanently: keep the domain and repository online, apply only security or compatibility fixes, and do not resume catalogue expansion.
+Keep the site unchanged if it has a clear strategic use for another Kreativ product or shows meaningful non-branded search or referral traffic. Otherwise, freeze it permanently: keep the domain and repository online, apply only security or compatibility fixes, and do not resume unrelated catalogue expansion. The explicitly approved Test Lab work is exempt.
 
 ## Cross-link checklist
 

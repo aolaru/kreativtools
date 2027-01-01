@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const categories = [
   { label: 'PDF & Documents', id: 'pdf', prefix: '/pdf/' },
   { label: 'Images & Media', id: 'media', prefix: /^\/(image|audio|video|fonts)\// },
-  { label: 'Developer & QA', id: 'data', prefix: '/file/' },
+  { label: 'Developer & QA', id: 'data', prefix: /^\/(file|test-lab|ai-tools)\// },
 ];
 
 test('hover opens each category and contains the corresponding tools', async ({ page }) => {

@@ -101,7 +101,7 @@ const LEGACY_DIRECTORY_REDIRECTS = {
 const NAV_ITEMS = [
   { label: 'PDF & Documents', href: '/tools/#imagePdfTools', key: 'pdf', icon: 'fa-file-pdf', categories: ['PDF Tools'] },
   { label: 'Images & Media', href: '/tools/#mediaFontTools', key: 'media', icon: 'fa-image', categories: ['Image Tools', 'Audio Tools', 'Video Tools', 'Font Tools'] },
-  { label: 'Developer & QA', href: '/tools/#dataTools', key: 'data', icon: 'fa-code', categories: ['File Tools'] },
+  { label: 'Developer & QA', href: '/tools/#dataTools', key: 'data', icon: 'fa-code', categories: ['File Tools', 'Test Lab', 'AI Tools'] },
   { label: 'QA', href: '/resources/sample-files/', key: 'qa', icon: 'fa-flask' },
   { label: 'Learn', href: '/learn/', key: 'learn', icon: 'fa-book-open' },
   { label: 'Offline', href: '/tools/#offlineToolkitTitle', key: 'offline', icon: 'fa-download' },
@@ -183,7 +183,7 @@ function navKeyForRoute(route) {
   if (route.startsWith('/learn')) return 'learn';
   if (route.startsWith('/pdf/')) return 'pdf';
   if (['/image/', '/video/', '/fonts/', '/audio/'].some((prefix) => route.startsWith(prefix))) return 'media';
-  if (route.startsWith('/file/')) return 'data';
+  if (route.startsWith('/file/') || route.startsWith('/test-lab/') || route.startsWith('/ai-tools/')) return 'data';
   return '';
 }
 
@@ -215,6 +215,8 @@ function sectionLabelForRoute(route) {
   if (route.startsWith('/video/')) return 'Video Tools';
   if (route.startsWith('/fonts/')) return 'Font Tools';
   if (route.startsWith('/audio/')) return 'Audio Tools';
+  if (route.startsWith('/test-lab/')) return 'Test Lab';
+  if (route.startsWith('/ai-tools/')) return 'AI Tools';
   if (route.startsWith('/file/')) return 'File Tools';
   if (route.startsWith('/resources/sample-files/')) return 'Sample Files';
   if (route.startsWith('/tools/')) return 'Tools';
@@ -231,6 +233,8 @@ function sectionRouteForRoute(route) {
   if (route.startsWith('/video/')) return '/video/';
   if (route.startsWith('/fonts/')) return '/fonts/';
   if (route.startsWith('/audio/')) return '/audio/';
+  if (route.startsWith('/test-lab/')) return '/test-lab/';
+  if (route.startsWith('/ai-tools/')) return '/ai-tools/';
   if (route.startsWith('/file/')) return '/file/';
   if (route.startsWith('/tools/')) return '/tools/';
   if (route.startsWith('/changes/')) return '/changes/';
@@ -238,7 +242,7 @@ function sectionRouteForRoute(route) {
 }
 
 function isCategoryRoute(route) {
-  return ['/image/', '/pdf/', '/video/', '/fonts/', '/audio/', '/file/', '/tools/', '/learn/', '/workflows/'].includes(route);
+  return ['/image/', '/pdf/', '/video/', '/fonts/', '/audio/', '/file/', '/test-lab/', '/ai-tools/', '/tools/', '/learn/', '/workflows/'].includes(route);
 }
 
 function isToolRoute(route) {
@@ -249,6 +253,8 @@ function isToolRoute(route) {
     route !== '/fonts/' &&
     route !== '/audio/' &&
     route !== '/file/' &&
+    route !== '/test-lab/' &&
+    route !== '/ai-tools/' &&
     (
       route.startsWith('/image/') ||
       route.startsWith('/pdf/') ||
@@ -256,6 +262,8 @@ function isToolRoute(route) {
       route.startsWith('/fonts/') ||
       route.startsWith('/audio/') ||
       route.startsWith('/file/') ||
+      route.startsWith('/test-lab/') ||
+      route.startsWith('/ai-tools/') ||
       route.startsWith('/workflows/')
     )
   );
@@ -451,7 +459,7 @@ function buildHead({ title, description, route, prefix }) {
 function buildHeader(route) {
   const activeKey = navKeyForRoute(route);
   const directory = fs.readFileSync(path.join(ROOT, 'tools/index.html'), 'utf8');
-  const groups = new Map([['PDF Tools', 'PDF'], ['Image Tools', 'Images'], ['Audio Tools', 'Audio'], ['Video Tools', 'Video'], ['Font Tools', 'Fonts'], ['File Tools', 'Data']].map(([category, label]) => [category, { label, tools: [] }]));
+  const groups = new Map([['PDF Tools', 'PDF'], ['Image Tools', 'Images'], ['Audio Tools', 'Audio'], ['Video Tools', 'Video'], ['Font Tools', 'Fonts'], ['File Tools', 'Data'], ['Test Lab', 'Test Lab'], ['AI Tools', 'AI preparation']].map(([category, label]) => [category, { label, tools: [] }]));
   const cards = directory.matchAll(/<a class="tool-card" data-category="([^"]+)" href="([^"]+)">[\s\S]*?<h3>([^<]+)<\/h3>/g);
   for (const [, category, href, title] of cards) {
     const group = groups.get(category);
@@ -469,7 +477,7 @@ function buildHeader(route) {
         const group = groups.get(category);
         return `<section class="tools-menu-group"><h2>${escapeHtml(group.label)}</h2><ul>${group.tools.map((tool) => `<li><a href="${escapeAttr(tool.href)}">${escapeHtml(tool.title)}</a></li>`).join('')}</ul></section>`;
       }).join('\n');
-      const qa = item.key === 'data' ? '<section class="tools-menu-group"><h2>QA resources</h2><p class="tools-menu-resources"><a href="/resources/sample-files/">Sample files</a></p></section>' : '';
+      const qa = item.key === 'data' ? '<section class="tools-menu-group"><h2>QA resources</h2><p class="tools-menu-resources"><a href="/test-lab/">Test Lab overview</a></p><p class="tools-menu-resources"><a href="/ai-tools/">AI Tools overview</a></p><p class="tools-menu-resources"><a href="/resources/sample-files/">Sample files</a></p></section>' : '';
       return `      <div class="tools-nav" data-tools-nav data-menu-label="${escapeAttr(item.label)}"><div class="tools-nav-trigger"><a href="${item.href}"${current}><i class="fa-solid ${item.icon}" aria-hidden="true"></i><span>${escapeHtml(item.label)}</span></a><button class="tools-menu-toggle" type="button" aria-label="Show ${escapeAttr(item.label)} menu" aria-expanded="false" aria-controls="${menuId}" hidden><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div><div class="tools-menu" id="${menuId}" hidden><div class="tools-menu-grid">${toolGroups}${qa}</div><a class="tools-menu-all" href="/tools/">View all tools <span aria-hidden="true">&rarr;</span></a></div></div>`;
     }
     return `      <a href="${item.href}"${current}><i class="fa-solid ${item.icon}" aria-hidden="true"></i><span>${escapeHtml(item.label)}</span></a>`;

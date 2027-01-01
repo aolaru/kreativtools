@@ -17,7 +17,7 @@ Kreativ Tools is maintained as a stable, privacy-first browser utility library. 
 - Repositioning the product, changing its privacy model, or widening its maintenance scope.
 - Major visual redesigns or dependency replacements.
 
-Open an issue before investing time in one of these changes. The project is intentionally not pursuing catalogue growth by default.
+Open an issue before investing time in one of these changes. The project is intentionally not pursuing catalogue growth by default. The maintainer-approved Test Lab Phase 1 and AI Tools Phase 2 are targeted exceptions; see [TEST-LAB.md](TEST-LAB.md) and [AI-TOOLS.md](AI-TOOLS.md).
 
 ## Local workflow
 

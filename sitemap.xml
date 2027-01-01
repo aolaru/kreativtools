@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kreativtools.com/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://kreativtools.com/tools/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://kreativtools.com/changes/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://kreativtools.com/image/</loc>
@@ -274,31 +274,31 @@
   </url>
   <url>
     <loc>https://kreativtools.com/resources/sample-files/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://kreativtools.com/resources/sample-files/archives/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://kreativtools.com/resources/sample-files/audio-video/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://kreativtools.com/resources/sample-files/data/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://kreativtools.com/resources/sample-files/documents/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://kreativtools.com/resources/sample-files/images/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://kreativtools.com/resources/sample-files/pdf/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://kreativtools.com/offline-app/</loc>
@@ -315,5 +315,53 @@
   <url>
     <loc>https://kreativtools.com/file/base64/</loc>
     <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://kreativtools.com/test-lab/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://kreativtools.com/test-lab/file-generator/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://kreativtools.com/test-lab/file-inspector/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://kreativtools.com/test-lab/test-data-generator/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://kreativtools.com/ai-tools/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://kreativtools.com/ai-tools/context-builder/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://kreativtools.com/ai-tools/document-text-extractor/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://kreativtools.com/ai-tools/html-to-markdown/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://kreativtools.com/ai-tools/pdf-to-markdown/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://kreativtools.com/ai-tools/text-splitter/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://kreativtools.com/ai-tools/token-counter/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://kreativtools.com/test-lab/qa-package/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>
